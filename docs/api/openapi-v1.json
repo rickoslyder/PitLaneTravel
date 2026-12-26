@@ -1,0 +1,5263 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Pit Lane Travel API",
+    "version": "1.0",
+    "description": "Read-only access to the same sourced race weekend records that the Pit Lane Travel site shows.\n\n**Keys.** Every endpoint except this document needs an API key, sent as `Authorization: Bearer <key>` or in the `X-API-Key` header. There is no self-serve signup: request a key through https://www.pitlanetravel.com/contact. The free tier covers everything in this version. Keep your key out of web pages and public code; the API is meant to be called from a server or a command line.\n\n**Limits.** 60 requests per 60 seconds per key (provisional, and counted per server instance). Responses carry `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset` (seconds) and `RateLimit-Policy`; a 429 also carries `Retry-After`.\n\n**Freshness.** Every success body has `schema_version`, `generated_at` and `provenance`, with sources, check dates or fetch times, and a `stale` flag. A fact we have not sourced is left out rather than estimated.\n\n**Errors.** Failures use one envelope with a stable `error.code`, a `message` and a `next_action`.\n\n**Versioning.** Fields may be added within `schema_version` 1.0. Removing, renaming or redefining a field means a new URL version."
+  },
+  "servers": [
+    {
+      "url": "https://www.pitlanetravel.com"
+    }
+  ],
+  "security": [
+    {
+      "bearerKey": []
+    },
+    {
+      "headerKey": []
+    }
+  ],
+  "paths": {
+    "/api/v1/races": {
+      "get": {
+        "operationId": "listRaces",
+        "summary": "List and find races",
+        "description": "Race weekends on the calendar, earliest first. Filter by series, season, host country and date range.",
+        "tags": [
+          "Races"
+        ],
+        "parameters": [
+          {
+            "name": "series",
+            "in": "query",
+            "required": false,
+            "description": "Series slug: f1, wec, motogp, formula-e, indycar or nascar.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "f1",
+                "wec",
+                "motogp",
+                "formula-e",
+                "indycar",
+                "nascar"
+              ]
+            }
+          },
+          {
+            "name": "season",
+            "in": "query",
+            "required": false,
+            "description": "Calendar year the race weekend starts in.",
+            "schema": {
+              "type": "integer",
+              "minimum": 2000,
+              "maximum": 2100
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Host country: an ISO 3166-1 alpha-2 code such as GB, or a common name such as United Kingdom.",
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 60
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "description": "Races whose weekend ends on or after this day, YYYY-MM-DD.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "description": "Races whose weekend starts on or before this day, YYYY-MM-DD.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "source": "curl -H \"Authorization: Bearer $PITLANE_API_KEY\" \"https://www.pitlanetravel.com/api/v1/races?series=f1&season=2027&limit=2\""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema_version": {
+                      "const": "1.0"
+                    },
+                    "generated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "races": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Race"
+                          }
+                        },
+                        "filters": {
+                          "type": "object",
+                          "properties": {
+                            "series": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "f1",
+                                    "wec",
+                                    "motogp",
+                                    "formula-e",
+                                    "indycar",
+                                    "nascar"
+                                  ],
+                                  "description": "Series slug: f1, wec, motogp, formula-e, indycar or nascar."
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "Series slug: f1, wec, motogp, formula-e, indycar or nascar."
+                            },
+                            "season": {
+                              "anyOf": [
+                                {
+                                  "type": "integer"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "country": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "pattern": "^[A-Z]{2}$"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "from": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "format": "date"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "to": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "format": "date"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "series",
+                            "season",
+                            "country",
+                            "from",
+                            "to"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "races",
+                        "filters"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "provenance": {
+                      "$ref": "#/components/schemas/Provenance"
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "count": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "offset": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "next_offset": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "total",
+                        "count",
+                        "limit",
+                        "offset",
+                        "next_offset"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "schema_version",
+                    "generated_at",
+                    "data",
+                    "provenance"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "invalid_parameter",
+                    "status": 400,
+                    "message": "A parameter is not valid.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "missing_api_key",
+                    "status": 401,
+                    "message": "Missing, invalid or expired API key.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Only GET is accepted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "method_not_allowed",
+                    "status": 405,
+                    "message": "Only GET is accepted.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "rate_limited",
+                    "status": 429,
+                    "message": "Rate limit reached.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "internal_error",
+                    "status": 500,
+                    "message": "Unexpected failure.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Data or key checking is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "api_keys_not_configured",
+                    "status": 503,
+                    "message": "Data or key checking is temporarily unavailable.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/races/{slug}": {
+      "get": {
+        "operationId": "getRace",
+        "summary": "Get one race",
+        "description": "One race weekend with its host country basics.",
+        "tags": [
+          "Races"
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "description": "Race slug, as returned by GET /api/v1/races.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "source": "curl -H \"Authorization: Bearer $PITLANE_API_KEY\" \"https://www.pitlanetravel.com/api/v1/races/bahrain-grand-prix-2027-f1-2027\""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema_version": {
+                      "const": "1.0"
+                    },
+                    "generated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "race": {
+                          "$ref": "#/components/schemas/Race"
+                        },
+                        "country": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string",
+                                  "pattern": "^[A-Z]{2}$"
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "currency": {
+                                  "type": "object",
+                                  "properties": {
+                                    "code": {
+                                      "type": "string",
+                                      "pattern": "^[A-Z]{3}$"
+                                    },
+                                    "name": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "symbol": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "required": [
+                                    "code",
+                                    "name",
+                                    "symbol"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "time_zones": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "minItems": 1
+                                }
+                              },
+                              "required": [
+                                "code",
+                                "name",
+                                "currency",
+                                "time_zones"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "race",
+                        "country"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "provenance": {
+                      "$ref": "#/components/schemas/Provenance"
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "count": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "offset": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "next_offset": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "total",
+                        "count",
+                        "limit",
+                        "offset",
+                        "next_offset"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "schema_version",
+                    "generated_at",
+                    "data",
+                    "provenance"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "invalid_parameter",
+                    "status": 400,
+                    "message": "A parameter is not valid.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "missing_api_key",
+                    "status": 401,
+                    "message": "Missing, invalid or expired API key.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such record.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "race_not_found",
+                    "status": 404,
+                    "message": "No such record.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Only GET is accepted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "method_not_allowed",
+                    "status": 405,
+                    "message": "Only GET is accepted.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "rate_limited",
+                    "status": 429,
+                    "message": "Rate limit reached.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "internal_error",
+                    "status": 500,
+                    "message": "Unexpected failure.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Data or key checking is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "api_keys_not_configured",
+                    "status": 503,
+                    "message": "Data or key checking is temporarily unavailable.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/races/{slug}/practicalities": {
+      "get": {
+        "operationId": "getRacePracticalities",
+        "summary": "Country facts, plugs, connectivity and venue notes",
+        "description": "Host country facts, sockets and adapter guidance for UK, US and EU travelers, money, connectivity and app notes, and the venue's notes where verified. Anything not sourced is left out.",
+        "tags": [
+          "Race companion"
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "description": "Race slug, as returned by GET /api/v1/races.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "source": "curl -H \"Authorization: Bearer $PITLANE_API_KEY\" \"https://www.pitlanetravel.com/api/v1/races/bahrain-grand-prix-2027-f1-2027/practicalities\""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema_version": {
+                      "const": "1.0"
+                    },
+                    "generated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "race": {
+                          "$ref": "#/components/schemas/Race"
+                        },
+                        "country": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/components/schemas/Country"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "plugs": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "code": {
+                                  "type": "string",
+                                  "pattern": "^[A-Z]{2}$"
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "plug_types": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "letter": {
+                                        "type": "string",
+                                        "enum": [
+                                          "A",
+                                          "B",
+                                          "C",
+                                          "D",
+                                          "E",
+                                          "F",
+                                          "G",
+                                          "H",
+                                          "I",
+                                          "J",
+                                          "K",
+                                          "L",
+                                          "M",
+                                          "N",
+                                          "O"
+                                        ]
+                                      },
+                                      "diagrams": {
+                                        "type": "object",
+                                        "properties": {
+                                          "socket": {
+                                            "type": "string"
+                                          },
+                                          "pair": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "socket",
+                                          "pair"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "note": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "letter",
+                                      "diagrams",
+                                      "note"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "voltage": {
+                                  "type": "object",
+                                  "properties": {
+                                    "raw": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "minItems": 1
+                                    },
+                                    "nominal_v": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "integer"
+                                      },
+                                      "minItems": 1
+                                    },
+                                    "min_v": {
+                                      "type": "integer"
+                                    },
+                                    "max_v": {
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "required": [
+                                    "raw",
+                                    "nominal_v",
+                                    "min_v",
+                                    "max_v"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "frequency": {
+                                  "type": "object",
+                                  "properties": {
+                                    "raw": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "minItems": 1
+                                    },
+                                    "hz": {
+                                      "type": "array",
+                                      "items": {
+                                        "anyOf": [
+                                          {
+                                            "const": 50
+                                          },
+                                          {
+                                            "const": 60
+                                          }
+                                        ]
+                                      },
+                                      "minItems": 1
+                                    }
+                                  },
+                                  "required": [
+                                    "raw",
+                                    "hz"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "adapter_guidance": {
+                                  "type": "object",
+                                  "properties": {
+                                    "UK": {
+                                      "type": "object",
+                                      "properties": {
+                                        "adapter_needed": {
+                                          "type": "boolean"
+                                        },
+                                        "adapter_plug_types": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string",
+                                            "enum": [
+                                              "A",
+                                              "B",
+                                              "C",
+                                              "D",
+                                              "E",
+                                              "F",
+                                              "G",
+                                              "H",
+                                              "I",
+                                              "J",
+                                              "K",
+                                              "L",
+                                              "M",
+                                              "N",
+                                              "O"
+                                            ]
+                                          }
+                                        },
+                                        "voltage": {
+                                          "type": "string",
+                                          "enum": [
+                                            "same",
+                                            "check_device_rating"
+                                          ]
+                                        },
+                                        "frequency": {
+                                          "type": "string",
+                                          "enum": [
+                                            "same",
+                                            "check_device_rating"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "adapter_needed",
+                                        "adapter_plug_types",
+                                        "voltage",
+                                        "frequency"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "US": {
+                                      "type": "object",
+                                      "properties": {
+                                        "adapter_needed": {
+                                          "type": "boolean"
+                                        },
+                                        "adapter_plug_types": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string",
+                                            "enum": [
+                                              "A",
+                                              "B",
+                                              "C",
+                                              "D",
+                                              "E",
+                                              "F",
+                                              "G",
+                                              "H",
+                                              "I",
+                                              "J",
+                                              "K",
+                                              "L",
+                                              "M",
+                                              "N",
+                                              "O"
+                                            ]
+                                          }
+                                        },
+                                        "voltage": {
+                                          "type": "string",
+                                          "enum": [
+                                            "same",
+                                            "check_device_rating"
+                                          ]
+                                        },
+                                        "frequency": {
+                                          "type": "string",
+                                          "enum": [
+                                            "same",
+                                            "check_device_rating"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "adapter_needed",
+                                        "adapter_plug_types",
+                                        "voltage",
+                                        "frequency"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "EU": {
+                                      "type": "object",
+                                      "properties": {
+                                        "adapter_needed": {
+                                          "type": "boolean"
+                                        },
+                                        "adapter_plug_types": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string",
+                                            "enum": [
+                                              "A",
+                                              "B",
+                                              "C",
+                                              "D",
+                                              "E",
+                                              "F",
+                                              "G",
+                                              "H",
+                                              "I",
+                                              "J",
+                                              "K",
+                                              "L",
+                                              "M",
+                                              "N",
+                                              "O"
+                                            ]
+                                          }
+                                        },
+                                        "voltage": {
+                                          "type": "string",
+                                          "enum": [
+                                            "same",
+                                            "check_device_rating"
+                                          ]
+                                        },
+                                        "frequency": {
+                                          "type": "string",
+                                          "enum": [
+                                            "same",
+                                            "check_device_rating"
+                                          ]
+                                        }
+                                      },
+                                      "required": [
+                                        "adapter_needed",
+                                        "adapter_plug_types",
+                                        "voltage",
+                                        "frequency"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "UK",
+                                    "US",
+                                    "EU"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "verification": {
+                                  "type": "object",
+                                  "properties": {
+                                    "basis": {
+                                      "type": "string",
+                                      "enum": [
+                                        "world_plugs_mirror",
+                                        "cross_checked"
+                                      ]
+                                    },
+                                    "cross_check": {
+                                      "anyOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "edition_year": {
+                                              "type": "integer"
+                                            },
+                                            "plug_types": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string",
+                                                "enum": [
+                                                  "A",
+                                                  "B",
+                                                  "C",
+                                                  "D",
+                                                  "E",
+                                                  "F",
+                                                  "G",
+                                                  "H",
+                                                  "I",
+                                                  "J",
+                                                  "K",
+                                                  "L",
+                                                  "M",
+                                                  "N",
+                                                  "O"
+                                                ]
+                                              },
+                                              "minItems": 1
+                                            },
+                                            "frequency_hz": {
+                                              "type": "array",
+                                              "items": {
+                                                "anyOf": [
+                                                  {
+                                                    "const": 50
+                                                  },
+                                                  {
+                                                    "const": 60
+                                                  }
+                                                ]
+                                              },
+                                              "minItems": 1
+                                            },
+                                            "note": {
+                                              "type": "string",
+                                              "minLength": 1
+                                            }
+                                          },
+                                          "required": [
+                                            "edition_year",
+                                            "plug_types",
+                                            "frequency_hz"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "adapter_guidance_disputed_origins": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "enum": [
+                                          "UK",
+                                          "US",
+                                          "EU"
+                                        ]
+                                      }
+                                    },
+                                    "curated_additions": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "enum": [
+                                          "A",
+                                          "B",
+                                          "C",
+                                          "D",
+                                          "E",
+                                          "F",
+                                          "G",
+                                          "H",
+                                          "I",
+                                          "J",
+                                          "K",
+                                          "L",
+                                          "M",
+                                          "N",
+                                          "O"
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "basis",
+                                    "cross_check",
+                                    "adapter_guidance_disputed_origins",
+                                    "curated_additions"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "sources": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "url": {
+                                        "type": "string",
+                                        "format": "uri"
+                                      },
+                                      "publisher": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "licence": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "fetched_at": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    },
+                                    "required": [
+                                      "url",
+                                      "publisher",
+                                      "licence"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "minItems": 1
+                                },
+                                "verified_at": {
+                                  "type": "string",
+                                  "format": "date"
+                                },
+                                "review_by": {
+                                  "type": "string",
+                                  "format": "date"
+                                },
+                                "voltage_text": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "frequency_text": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "by_origin": {
+                                  "type": "object",
+                                  "properties": {
+                                    "UK": {
+                                      "type": "object",
+                                      "properties": {
+                                        "adapter_needed": {
+                                          "type": "boolean"
+                                        },
+                                        "adapter_plug_types": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string",
+                                            "enum": [
+                                              "A",
+                                              "B",
+                                              "C",
+                                              "D",
+                                              "E",
+                                              "F",
+                                              "G",
+                                              "H",
+                                              "I",
+                                              "J",
+                                              "K",
+                                              "L",
+                                              "M",
+                                              "N",
+                                              "O"
+                                            ]
+                                          }
+                                        },
+                                        "voltage": {
+                                          "type": "string",
+                                          "enum": [
+                                            "same",
+                                            "check_device_rating"
+                                          ]
+                                        },
+                                        "frequency": {
+                                          "type": "string",
+                                          "enum": [
+                                            "same",
+                                            "check_device_rating"
+                                          ]
+                                        },
+                                        "headline": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "disputed": {
+                                          "type": "boolean"
+                                        }
+                                      },
+                                      "required": [
+                                        "adapter_needed",
+                                        "adapter_plug_types",
+                                        "voltage",
+                                        "frequency",
+                                        "headline",
+                                        "disputed"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "US": {
+                                      "type": "object",
+                                      "properties": {
+                                        "adapter_needed": {
+                                          "type": "boolean"
+                                        },
+                                        "adapter_plug_types": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string",
+                                            "enum": [
+                                              "A",
+                                              "B",
+                                              "C",
+                                              "D",
+                                              "E",
+                                              "F",
+                                              "G",
+                                              "H",
+                                              "I",
+                                              "J",
+                                              "K",
+                                              "L",
+                                              "M",
+                                              "N",
+                                              "O"
+                                            ]
+                                          }
+                                        },
+                                        "voltage": {
+                                          "type": "string",
+                                          "enum": [
+                                            "same",
+                                            "check_device_rating"
+                                          ]
+                                        },
+                                        "frequency": {
+                                          "type": "string",
+                                          "enum": [
+                                            "same",
+                                            "check_device_rating"
+                                          ]
+                                        },
+                                        "headline": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "disputed": {
+                                          "type": "boolean"
+                                        }
+                                      },
+                                      "required": [
+                                        "adapter_needed",
+                                        "adapter_plug_types",
+                                        "voltage",
+                                        "frequency",
+                                        "headline",
+                                        "disputed"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "EU": {
+                                      "type": "object",
+                                      "properties": {
+                                        "adapter_needed": {
+                                          "type": "boolean"
+                                        },
+                                        "adapter_plug_types": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string",
+                                            "enum": [
+                                              "A",
+                                              "B",
+                                              "C",
+                                              "D",
+                                              "E",
+                                              "F",
+                                              "G",
+                                              "H",
+                                              "I",
+                                              "J",
+                                              "K",
+                                              "L",
+                                              "M",
+                                              "N",
+                                              "O"
+                                            ]
+                                          }
+                                        },
+                                        "voltage": {
+                                          "type": "string",
+                                          "enum": [
+                                            "same",
+                                            "check_device_rating"
+                                          ]
+                                        },
+                                        "frequency": {
+                                          "type": "string",
+                                          "enum": [
+                                            "same",
+                                            "check_device_rating"
+                                          ]
+                                        },
+                                        "headline": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        },
+                                        "disputed": {
+                                          "type": "boolean"
+                                        }
+                                      },
+                                      "required": [
+                                        "adapter_needed",
+                                        "adapter_plug_types",
+                                        "voltage",
+                                        "frequency",
+                                        "headline",
+                                        "disputed"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "UK",
+                                    "US",
+                                    "EU"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "code",
+                                "name",
+                                "plug_types",
+                                "voltage",
+                                "frequency",
+                                "adapter_guidance",
+                                "verification",
+                                "sources",
+                                "verified_at",
+                                "review_by",
+                                "voltage_text",
+                                "frequency_text",
+                                "by_origin"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "notes": {
+                          "type": "object",
+                          "properties": {
+                            "money": {
+                              "type": "array",
+                              "items": {
+                                "$ref": "#/components/schemas/PracticalityNote"
+                              }
+                            },
+                            "connectivity": {
+                              "type": "array",
+                              "items": {
+                                "$ref": "#/components/schemas/PracticalityNote"
+                              }
+                            },
+                            "apps": {
+                              "type": "array",
+                              "items": {
+                                "$ref": "#/components/schemas/PracticalityNote"
+                              }
+                            }
+                          },
+                          "required": [
+                            "money",
+                            "connectivity",
+                            "apps"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "venue": {
+                          "anyOf": [
+                            {
+                              "$ref": "#/components/schemas/VenueNotes"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "race",
+                        "country",
+                        "plugs",
+                        "notes",
+                        "venue"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "provenance": {
+                      "$ref": "#/components/schemas/Provenance"
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "count": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "offset": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "next_offset": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "total",
+                        "count",
+                        "limit",
+                        "offset",
+                        "next_offset"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "schema_version",
+                    "generated_at",
+                    "data",
+                    "provenance"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "invalid_parameter",
+                    "status": 400,
+                    "message": "A parameter is not valid.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "missing_api_key",
+                    "status": 401,
+                    "message": "Missing, invalid or expired API key.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such record.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "race_not_found",
+                    "status": 404,
+                    "message": "No such record.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Only GET is accepted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "method_not_allowed",
+                    "status": 405,
+                    "message": "Only GET is accepted.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "rate_limited",
+                    "status": 429,
+                    "message": "Rate limit reached.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "internal_error",
+                    "status": 500,
+                    "message": "Unexpected failure.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Data or key checking is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "api_keys_not_configured",
+                    "status": 503,
+                    "message": "Data or key checking is temporarily unavailable.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/races/{slug}/packing": {
+      "get": {
+        "operationId": "getRacePacking",
+        "summary": "Packing list for a race",
+        "description": "The composed packing list with a reason for every item, and the climate normals it was built from. A `draft` list has not been reviewed yet.",
+        "tags": [
+          "Race companion"
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "description": "Race slug, as returned by GET /api/v1/races.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "source": "curl -H \"Authorization: Bearer $PITLANE_API_KEY\" \"https://www.pitlanetravel.com/api/v1/races/bahrain-grand-prix-2027-f1-2027/packing\""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema_version": {
+                      "const": "1.0"
+                    },
+                    "generated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "race": {
+                          "$ref": "#/components/schemas/Race"
+                        },
+                        "list": {
+                          "$ref": "#/components/schemas/PackingList"
+                        },
+                        "climate": {
+                          "type": "object",
+                          "properties": {
+                            "circuit_slug": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "month": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 12
+                            },
+                            "month_name": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "kind": {
+                              "const": "historical_normals"
+                            },
+                            "disclaimer": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "basis": {
+                              "type": "string",
+                              "enum": [
+                                "station_normals",
+                                "modelled_reanalysis"
+                              ]
+                            },
+                            "reference_period": {
+                              "type": "string",
+                              "pattern": "^\\d{4}-\\d{4}$"
+                            },
+                            "station": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "name": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "lat": {
+                                  "type": "number"
+                                },
+                                "lng": {
+                                  "type": "number"
+                                },
+                                "elevation_m": {
+                                  "type": "number"
+                                },
+                                "distance_km": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "lat",
+                                "lng",
+                                "elevation_m",
+                                "distance_km"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "normals": {
+                              "type": "object",
+                              "properties": {
+                                "month": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 12
+                                },
+                                "mean_c": {
+                                  "type": "number"
+                                },
+                                "mean_max_c": {
+                                  "type": "number"
+                                },
+                                "mean_min_c": {
+                                  "type": "number"
+                                },
+                                "precipitation_mm": {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                "rain_days_1mm": {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                "rain_days_10mm": {
+                                  "type": "number",
+                                  "minimum": 0
+                                }
+                              },
+                              "required": [
+                                "month",
+                                "mean_c",
+                                "mean_max_c",
+                                "mean_min_c",
+                                "precipitation_mm",
+                                "rain_days_1mm",
+                                "rain_days_10mm"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "caveat": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "sources": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "url": {
+                                    "type": "string",
+                                    "format": "uri"
+                                  },
+                                  "publisher": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "licence": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "fetched_at": {
+                                    "type": "string",
+                                    "format": "date"
+                                  }
+                                },
+                                "required": [
+                                  "url",
+                                  "publisher",
+                                  "licence"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "minItems": 1
+                            },
+                            "verified_at": {
+                              "type": "string",
+                              "format": "date"
+                            },
+                            "review_by": {
+                              "type": "string",
+                              "format": "date"
+                            }
+                          },
+                          "required": [
+                            "circuit_slug",
+                            "month",
+                            "month_name",
+                            "kind",
+                            "disclaimer",
+                            "basis",
+                            "reference_period",
+                            "station",
+                            "normals",
+                            "caveat",
+                            "sources",
+                            "verified_at",
+                            "review_by"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "race",
+                        "list",
+                        "climate"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "provenance": {
+                      "$ref": "#/components/schemas/Provenance"
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "count": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "offset": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "next_offset": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "total",
+                        "count",
+                        "limit",
+                        "offset",
+                        "next_offset"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "schema_version",
+                    "generated_at",
+                    "data",
+                    "provenance"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "invalid_parameter",
+                    "status": 400,
+                    "message": "A parameter is not valid.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "missing_api_key",
+                    "status": 401,
+                    "message": "Missing, invalid or expired API key.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such record.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "race_not_found",
+                    "status": 404,
+                    "message": "No such record.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Only GET is accepted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "method_not_allowed",
+                    "status": 405,
+                    "message": "Only GET is accepted.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "rate_limited",
+                    "status": 429,
+                    "message": "Rate limit reached.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "internal_error",
+                    "status": 500,
+                    "message": "Unexpected failure.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Data or key checking is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "api_keys_not_configured",
+                    "status": 503,
+                    "message": "Data or key checking is temporarily unavailable.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/races/{slug}/weather": {
+      "get": {
+        "operationId": "getRaceWeather",
+        "summary": "Weather outlook for a race",
+        "description": "A forecast, labeled with its fetch time, when the day is at most 14 days away and a usable forecast is stored. Otherwise long-run climate normals, labeled as not a forecast. Temperatures are in Celsius and precipitation in millimeters.",
+        "tags": [
+          "Race companion"
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "description": "Race slug, as returned by GET /api/v1/races.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "description": "A day of the race weekend, YYYY-MM-DD. Defaults to the last day of the weekend.",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "source": "curl -H \"Authorization: Bearer $PITLANE_API_KEY\" \"https://www.pitlanetravel.com/api/v1/races/bahrain-grand-prix-2027-f1-2027/weather\""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema_version": {
+                      "const": "1.0"
+                    },
+                    "generated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "race": {
+                          "$ref": "#/components/schemas/Race"
+                        },
+                        "for_date": {
+                          "type": "string",
+                          "format": "date"
+                        },
+                        "date_basis": {
+                          "type": "string",
+                          "enum": [
+                            "weekend_end",
+                            "requested"
+                          ]
+                        },
+                        "weather": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "const": "forecast"
+                                },
+                                "is_forecast": {
+                                  "const": true
+                                },
+                                "race_date": {
+                                  "type": "string"
+                                },
+                                "days_until_race": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 14
+                                },
+                                "source": {
+                                  "const": "Visual Crossing"
+                                },
+                                "source_url": {
+                                  "const": "https://www.visualcrossing.com/weather-api"
+                                },
+                                "fetched_at": {
+                                  "type": "string",
+                                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+                                },
+                                "as_of": {
+                                  "type": "string",
+                                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+                                },
+                                "age_hours": {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                "stale": {
+                                  "type": "boolean"
+                                },
+                                "stale_after_hours": {
+                                  "const": 36
+                                },
+                                "days": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "date": {
+                                        "type": "string"
+                                      },
+                                      "temp_max_c": {
+                                        "type": "number"
+                                      },
+                                      "temp_min_c": {
+                                        "type": "number"
+                                      },
+                                      "precip_mm": {
+                                        "type": "number",
+                                        "minimum": 0
+                                      },
+                                      "precip_probability_pct": {
+                                        "anyOf": [
+                                          {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 100
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "conditions": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      }
+                                    },
+                                    "required": [
+                                      "date",
+                                      "temp_max_c",
+                                      "temp_min_c",
+                                      "precip_mm",
+                                      "precip_probability_pct",
+                                      "conditions"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "minItems": 1
+                                },
+                                "label": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "is_forecast",
+                                "race_date",
+                                "days_until_race",
+                                "source",
+                                "source_url",
+                                "fetched_at",
+                                "as_of",
+                                "age_hours",
+                                "stale",
+                                "stale_after_hours",
+                                "days",
+                                "label"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "kind": {
+                                  "const": "climatology"
+                                },
+                                "is_forecast": {
+                                  "const": false
+                                },
+                                "circuit_slug": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "race_date": {
+                                  "type": "string"
+                                },
+                                "month": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 12
+                                },
+                                "reference_period": {
+                                  "type": "string",
+                                  "pattern": "^\\d{4}-\\d{4}$"
+                                },
+                                "station": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "mean_c": {
+                                  "type": "number"
+                                },
+                                "mean_max_c": {
+                                  "type": "number"
+                                },
+                                "mean_min_c": {
+                                  "type": "number"
+                                },
+                                "precipitation_mm": {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                "rain_days_1mm": {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                "rain_days_10mm": {
+                                  "type": "number",
+                                  "minimum": 0
+                                },
+                                "sources": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "url": {
+                                        "type": "string",
+                                        "format": "uri"
+                                      },
+                                      "publisher": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "licence": {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      "fetched_at": {
+                                        "type": "string",
+                                        "format": "date"
+                                      }
+                                    },
+                                    "required": [
+                                      "url",
+                                      "publisher",
+                                      "licence"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "minItems": 1
+                                },
+                                "verified_at": {
+                                  "type": "string"
+                                },
+                                "review_by": {
+                                  "type": "string"
+                                },
+                                "stale": {
+                                  "type": "boolean"
+                                },
+                                "forecast_fallback_reason": {
+                                  "type": "string",
+                                  "enum": [
+                                    "outside_forecast_window",
+                                    "no_forecast_rows",
+                                    "forecast_too_old",
+                                    "forecast_unreadable",
+                                    "forecast_store_unavailable"
+                                  ]
+                                },
+                                "label": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              },
+                              "required": [
+                                "kind",
+                                "is_forecast",
+                                "circuit_slug",
+                                "race_date",
+                                "month",
+                                "reference_period",
+                                "station",
+                                "mean_c",
+                                "mean_max_c",
+                                "mean_min_c",
+                                "precipitation_mm",
+                                "rain_days_1mm",
+                                "rain_days_10mm",
+                                "sources",
+                                "verified_at",
+                                "review_by",
+                                "stale",
+                                "forecast_fallback_reason",
+                                "label"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "race",
+                        "for_date",
+                        "date_basis",
+                        "weather"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "provenance": {
+                      "$ref": "#/components/schemas/Provenance"
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "count": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "offset": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "next_offset": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "total",
+                        "count",
+                        "limit",
+                        "offset",
+                        "next_offset"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "schema_version",
+                    "generated_at",
+                    "data",
+                    "provenance"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "invalid_parameter",
+                    "status": 400,
+                    "message": "A parameter is not valid.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "missing_api_key",
+                    "status": 401,
+                    "message": "Missing, invalid or expired API key.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such record.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "race_not_found",
+                    "status": 404,
+                    "message": "No such record.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Only GET is accepted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "method_not_allowed",
+                    "status": 405,
+                    "message": "Only GET is accepted.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "rate_limited",
+                    "status": 429,
+                    "message": "Rate limit reached.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "internal_error",
+                    "status": 500,
+                    "message": "Unexpected failure.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Data or key checking is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "api_keys_not_configured",
+                    "status": 503,
+                    "message": "Data or key checking is temporarily unavailable.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/exchange-rate": {
+      "get": {
+        "operationId": "getExchangeRate",
+        "summary": "Exchange rate between two currencies",
+        "description": "The latest stored rate, with provider, fetch time and a stale flag. Covers the currencies of race host countries plus GBP, USD and EUR. It is a reference rate; a bank or card rate will differ.",
+        "tags": [
+          "Money"
+        ],
+        "parameters": [
+          {
+            "name": "base",
+            "in": "query",
+            "required": true,
+            "description": "ISO 4217 code to convert from, upper case.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AED",
+                "ARS",
+                "AUD",
+                "AZN",
+                "BHD",
+                "BRL",
+                "CAD",
+                "CNY",
+                "CZK",
+                "EUR",
+                "GBP",
+                "HUF",
+                "IDR",
+                "JPY",
+                "MXN",
+                "MYR",
+                "QAR",
+                "SAR",
+                "SGD",
+                "THB",
+                "TRY",
+                "USD"
+              ]
+            }
+          },
+          {
+            "name": "target",
+            "in": "query",
+            "required": true,
+            "description": "ISO 4217 code to convert to, upper case.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "AED",
+                "ARS",
+                "AUD",
+                "AZN",
+                "BHD",
+                "BRL",
+                "CAD",
+                "CNY",
+                "CZK",
+                "EUR",
+                "GBP",
+                "HUF",
+                "IDR",
+                "JPY",
+                "MXN",
+                "MYR",
+                "QAR",
+                "SAR",
+                "SGD",
+                "THB",
+                "TRY",
+                "USD"
+              ]
+            }
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "source": "curl -H \"Authorization: Bearer $PITLANE_API_KEY\" \"https://www.pitlanetravel.com/api/v1/exchange-rate?base=GBP&target=EUR\""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema_version": {
+                      "const": "1.0"
+                    },
+                    "generated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "const": "rate"
+                        },
+                        "base_currency": {
+                          "type": "string",
+                          "pattern": "^[A-Z]{3}$"
+                        },
+                        "target_currency": {
+                          "type": "string",
+                          "pattern": "^[A-Z]{3}$"
+                        },
+                        "rate": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "derivation": {
+                          "type": "string",
+                          "enum": [
+                            "identity",
+                            "direct",
+                            "inverse",
+                            "triangulated"
+                          ]
+                        },
+                        "via_currency": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^[A-Z]{3}$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "provider": {
+                          "const": "Free Currency Exchange Rates API"
+                        },
+                        "source_url": {
+                          "const": "https://github.com/fawazahmed0/exchange-api"
+                        },
+                        "fetched_at": {
+                          "type": "string",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+                        },
+                        "as_of": {
+                          "type": "string",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+                        },
+                        "age_hours": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "stale": {
+                          "type": "boolean"
+                        },
+                        "stale_after_hours": {
+                          "const": 36
+                        },
+                        "label": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "base_currency",
+                        "target_currency",
+                        "rate",
+                        "derivation",
+                        "via_currency",
+                        "provider",
+                        "source_url",
+                        "fetched_at",
+                        "as_of",
+                        "age_hours",
+                        "stale",
+                        "stale_after_hours",
+                        "label"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "provenance": {
+                      "$ref": "#/components/schemas/Provenance"
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "count": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "offset": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "next_offset": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "total",
+                        "count",
+                        "limit",
+                        "offset",
+                        "next_offset"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "schema_version",
+                    "generated_at",
+                    "data",
+                    "provenance"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "invalid_parameter",
+                    "status": 400,
+                    "message": "A parameter is not valid.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "missing_api_key",
+                    "status": 401,
+                    "message": "Missing, invalid or expired API key.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Only GET is accepted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "method_not_allowed",
+                    "status": 405,
+                    "message": "Only GET is accepted.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "rate_limited",
+                    "status": 429,
+                    "message": "Rate limit reached.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "internal_error",
+                    "status": 500,
+                    "message": "Unexpected failure.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Data or key checking is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "api_keys_not_configured",
+                    "status": 503,
+                    "message": "Data or key checking is temporarily unavailable.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/circuits/{slug}/grandstands": {
+      "get": {
+        "operationId": "getCircuitGrandstands",
+        "summary": "Compare the grandstands at a circuit",
+        "description": "The same stands as the circuit's grandstand guide, best view first, with optional filters. Price bands compare stands at one circuit and are not ticket prices. Listed prices are what the official seller showed on the check date, not live quotes.",
+        "tags": [
+          "Grandstands"
+        ],
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "description": "Circuit slug, the `circuit_slug` of a race record.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            }
+          },
+          {
+            "name": "cover",
+            "in": "query",
+            "required": false,
+            "description": "Keep stands with this roof or sun exposure.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "covered",
+                "partly",
+                "uncovered",
+                "unconfirmed",
+                "shaded",
+                "full",
+                "morning",
+                "afternoon"
+              ]
+            }
+          },
+          {
+            "name": "price",
+            "in": "query",
+            "required": false,
+            "description": "Keep stands in this relative price band.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "budget",
+                "mid",
+                "premium"
+              ]
+            }
+          },
+          {
+            "name": "best_for",
+            "in": "query",
+            "required": false,
+            "description": "A value from `filter_options.best_for`.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "source": "curl -H \"Authorization: Bearer $PITLANE_API_KEY\" \"https://www.pitlanetravel.com/api/v1/circuits/silverstone-circuit/grandstands?price=mid\""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "schema_version": {
+                      "const": "1.0"
+                    },
+                    "generated_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "circuit": {
+                          "type": "object",
+                          "properties": {
+                            "slug": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "name": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "location": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "country": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "slug",
+                            "name",
+                            "location",
+                            "country"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "filters": {
+                          "type": "object",
+                          "properties": {
+                            "cover": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "covered",
+                                    "partly",
+                                    "uncovered",
+                                    "unconfirmed",
+                                    "shaded",
+                                    "full",
+                                    "morning",
+                                    "afternoon"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "price": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "budget",
+                                    "mid",
+                                    "premium"
+                                  ]
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "best_for": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "cover",
+                            "price",
+                            "best_for"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "filter_options": {
+                          "type": "object",
+                          "properties": {
+                            "cover": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "type": "string"
+                                  },
+                                  "label": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "value",
+                                  "label"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "price": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "type": "string"
+                                  },
+                                  "label": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "value",
+                                  "label"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "best_for": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "type": "string"
+                                  },
+                                  "label": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "value",
+                                  "label"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "cover",
+                            "price",
+                            "best_for"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "count": {
+                          "type": "object",
+                          "properties": {
+                            "shown": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "total": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          },
+                          "required": [
+                            "shown",
+                            "total"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "method_note": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "stands": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "slug": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "name": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "description": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "view_rating": {
+                                "anyOf": [
+                                  {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 5
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "roof": {
+                                "type": "string",
+                                "enum": [
+                                  "yes",
+                                  "no",
+                                  "partly",
+                                  "unconfirmed"
+                                ]
+                              },
+                              "big_screen": {
+                                "type": "string",
+                                "enum": [
+                                  "yes",
+                                  "no",
+                                  "unconfirmed"
+                                ]
+                              },
+                              "price_band": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "sun_exposure": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "best_for": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "views_of": {
+                                "anyOf": [
+                                  {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "pros": {
+                                "anyOf": [
+                                  {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "cons": {
+                                "anyOf": [
+                                  {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "note": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "official": {
+                                "anyOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "official_name": {
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "location": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "value": {
+                                                "type": "string",
+                                                "minLength": 1
+                                              },
+                                              "source_url": {
+                                                "type": "string",
+                                                "format": "uri"
+                                              },
+                                              "source_label": {
+                                                "type": "string",
+                                                "minLength": 1
+                                              }
+                                            },
+                                            "required": [
+                                              "value",
+                                              "source_url",
+                                              "source_label"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "cover": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "value": {
+                                                "type": "string",
+                                                "minLength": 1
+                                              },
+                                              "source_url": {
+                                                "type": "string",
+                                                "format": "uri"
+                                              },
+                                              "source_label": {
+                                                "type": "string",
+                                                "minLength": 1
+                                              }
+                                            },
+                                            "required": [
+                                              "value",
+                                              "source_url",
+                                              "source_label"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "screen": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "value": {
+                                                "type": "string",
+                                                "minLength": 1
+                                              },
+                                              "source_url": {
+                                                "type": "string",
+                                                "format": "uri"
+                                              },
+                                              "source_label": {
+                                                "type": "string",
+                                                "minLength": 1
+                                              }
+                                            },
+                                            "required": [
+                                              "value",
+                                              "source_url",
+                                              "source_label"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      },
+                                      "listed_price": {
+                                        "anyOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "amount": {
+                                                "type": "number",
+                                                "exclusiveMinimum": 0
+                                              },
+                                              "currency": {
+                                                "type": "string",
+                                                "pattern": "^[A-Z]{3}$"
+                                              },
+                                              "ticket": {
+                                                "type": "string",
+                                                "minLength": 1
+                                              },
+                                              "year": {
+                                                "anyOf": [
+                                                  {
+                                                    "type": "integer"
+                                                  },
+                                                  {
+                                                    "type": "null"
+                                                  }
+                                                ]
+                                              },
+                                              "from": {
+                                                "type": "boolean"
+                                              },
+                                              "edition_note": {
+                                                "anyOf": [
+                                                  {
+                                                    "type": "string"
+                                                  },
+                                                  {
+                                                    "type": "null"
+                                                  }
+                                                ]
+                                              },
+                                              "source_url": {
+                                                "type": "string",
+                                                "format": "uri"
+                                              },
+                                              "source_label": {
+                                                "type": "string",
+                                                "minLength": 1
+                                              }
+                                            },
+                                            "required": [
+                                              "amount",
+                                              "currency",
+                                              "ticket",
+                                              "year",
+                                              "from",
+                                              "edition_note",
+                                              "source_url",
+                                              "source_label"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          {
+                                            "type": "null"
+                                          }
+                                        ]
+                                      }
+                                    },
+                                    "required": [
+                                      "official_name",
+                                      "location",
+                                      "cover",
+                                      "screen",
+                                      "listed_price"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "sources": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "label": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "url": {
+                                      "type": "string",
+                                      "format": "uri"
+                                    }
+                                  },
+                                  "required": [
+                                    "label",
+                                    "url"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "slug",
+                              "name",
+                              "description",
+                              "view_rating",
+                              "roof",
+                              "big_screen",
+                              "price_band",
+                              "sun_exposure",
+                              "best_for",
+                              "views_of",
+                              "pros",
+                              "cons",
+                              "note",
+                              "official",
+                              "sources"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": [
+                        "circuit",
+                        "filters",
+                        "filter_options",
+                        "count",
+                        "method_note",
+                        "stands"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "provenance": {
+                      "$ref": "#/components/schemas/Provenance"
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "count": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "offset": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "next_offset": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "total",
+                        "count",
+                        "limit",
+                        "offset",
+                        "next_offset"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "schema_version",
+                    "generated_at",
+                    "data",
+                    "provenance"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "A parameter is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "invalid_parameter",
+                    "status": 400,
+                    "message": "A parameter is not valid.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or expired API key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "missing_api_key",
+                    "status": 401,
+                    "message": "Missing, invalid or expired API key.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such record.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "circuit_not_found",
+                    "status": 404,
+                    "message": "No such record.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Only GET is accepted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "method_not_allowed",
+                    "status": 405,
+                    "message": "Only GET is accepted.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "rate_limited",
+                    "status": 429,
+                    "message": "Rate limit reached.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "internal_error",
+                    "status": 500,
+                    "message": "Unexpected failure.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Data or key checking is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "schema_version": "1.0",
+                  "generated_at": "2026-12-26T12:00:00.000Z",
+                  "error": {
+                    "code": "api_keys_not_configured",
+                    "status": 503,
+                    "message": "Data or key checking is temporarily unavailable.",
+                    "next_action": "See /api/v1/openapi.json."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/openapi.json": {
+      "get": {
+        "operationId": "getOpenApiDocument",
+        "summary": "This document",
+        "description": "The OpenAPI description of the API. No key is needed.",
+        "tags": [
+          "Documentation"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerKey": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "headerKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    },
+    "schemas": {
+      "Race": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "minLength": 1
+          },
+          "series": {
+            "type": "string",
+            "enum": [
+              "f1",
+              "wec",
+              "motogp",
+              "formula-e",
+              "indycar",
+              "nascar"
+            ],
+            "description": "Series slug: f1, wec, motogp, formula-e, indycar or nascar."
+          },
+          "event": {
+            "type": "string",
+            "minLength": 1
+          },
+          "season": {
+            "type": "integer"
+          },
+          "circuit_slug": {
+            "type": "string",
+            "minLength": 1
+          },
+          "country_code": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "country_name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "start": {
+            "type": "string",
+            "format": "date"
+          },
+          "end": {
+            "type": "string",
+            "format": "date"
+          },
+          "links": {
+            "type": "object",
+            "properties": {
+              "self": {
+                "type": "string"
+              },
+              "practicalities": {
+                "type": "string"
+              },
+              "packing": {
+                "type": "string"
+              },
+              "weather": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "self",
+              "practicalities",
+              "packing",
+              "weather"
+            ],
+            "additionalProperties": false
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "publisher": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "licence": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fetched_at": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "url",
+                "publisher",
+                "licence"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "review_by": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "slug",
+          "series",
+          "event",
+          "season",
+          "circuit_slug",
+          "country_code",
+          "country_name",
+          "start",
+          "end",
+          "links",
+          "sources",
+          "verified_at",
+          "review_by"
+        ],
+        "additionalProperties": false
+      },
+      "Provenance": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "record"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "publisher": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "licence": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "fetched_at": {
+                      "type": "string",
+                      "format": "date"
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "publisher",
+                    "licence"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "verified_at": {
+                "type": "string",
+                "format": "date"
+              },
+              "review_by": {
+                "type": "string",
+                "format": "date"
+              },
+              "stale": {
+                "type": "boolean"
+              },
+              "stale_records": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "kind",
+              "sources",
+              "verified_at",
+              "review_by",
+              "stale",
+              "stale_records"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "live_feed"
+              },
+              "provider": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "fetched_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "as_of": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "age_hours": {
+                "type": "number",
+                "minimum": 0
+              },
+              "stale": {
+                "type": "boolean"
+              },
+              "stale_after_hours": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "kind",
+              "provider",
+              "source_url",
+              "fetched_at",
+              "as_of",
+              "age_hours",
+              "stale",
+              "stale_after_hours"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "checked_pages"
+              },
+              "checked_on": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "url"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "stale": {
+                "type": "boolean"
+              },
+              "stale_after_days": {
+                "type": "integer",
+                "exclusiveMinimum": 0
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "kind",
+              "checked_on",
+              "sources",
+              "stale",
+              "stale_after_days",
+              "note"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Country": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "plugs": {
+            "type": "object",
+            "properties": {
+              "plug_types": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "A",
+                    "B",
+                    "C",
+                    "D",
+                    "E",
+                    "F",
+                    "G",
+                    "H",
+                    "I",
+                    "J",
+                    "K",
+                    "L",
+                    "M",
+                    "N",
+                    "O"
+                  ]
+                },
+                "minItems": 1
+              },
+              "voltage": {
+                "type": "object",
+                "properties": {
+                  "raw": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  },
+                  "nominal_v": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 90,
+                      "maximum": 480
+                    },
+                    "minItems": 1
+                  },
+                  "min_v": {
+                    "type": "integer"
+                  },
+                  "max_v": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "raw",
+                  "nominal_v",
+                  "min_v",
+                  "max_v"
+                ],
+                "additionalProperties": false
+              },
+              "frequency": {
+                "type": "object",
+                "properties": {
+                  "raw": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  },
+                  "hz": {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "const": 50
+                        },
+                        {
+                          "const": 60
+                        }
+                      ]
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "raw",
+                  "hz"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "plug_types",
+              "voltage",
+              "frequency"
+            ],
+            "additionalProperties": false
+          },
+          "adapter_guidance": {
+            "type": "object",
+            "properties": {
+              "UK": {
+                "type": "object",
+                "properties": {
+                  "adapter_needed": {
+                    "type": "boolean"
+                  },
+                  "adapter_plug_types": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        "D",
+                        "E",
+                        "F",
+                        "G",
+                        "H",
+                        "I",
+                        "J",
+                        "K",
+                        "L",
+                        "M",
+                        "N",
+                        "O"
+                      ]
+                    }
+                  },
+                  "voltage": {
+                    "type": "string",
+                    "enum": [
+                      "same",
+                      "check_device_rating"
+                    ]
+                  },
+                  "frequency": {
+                    "type": "string",
+                    "enum": [
+                      "same",
+                      "check_device_rating"
+                    ]
+                  }
+                },
+                "required": [
+                  "adapter_needed",
+                  "adapter_plug_types",
+                  "voltage",
+                  "frequency"
+                ],
+                "additionalProperties": false
+              },
+              "US": {
+                "type": "object",
+                "properties": {
+                  "adapter_needed": {
+                    "type": "boolean"
+                  },
+                  "adapter_plug_types": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        "D",
+                        "E",
+                        "F",
+                        "G",
+                        "H",
+                        "I",
+                        "J",
+                        "K",
+                        "L",
+                        "M",
+                        "N",
+                        "O"
+                      ]
+                    }
+                  },
+                  "voltage": {
+                    "type": "string",
+                    "enum": [
+                      "same",
+                      "check_device_rating"
+                    ]
+                  },
+                  "frequency": {
+                    "type": "string",
+                    "enum": [
+                      "same",
+                      "check_device_rating"
+                    ]
+                  }
+                },
+                "required": [
+                  "adapter_needed",
+                  "adapter_plug_types",
+                  "voltage",
+                  "frequency"
+                ],
+                "additionalProperties": false
+              },
+              "EU": {
+                "type": "object",
+                "properties": {
+                  "adapter_needed": {
+                    "type": "boolean"
+                  },
+                  "adapter_plug_types": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        "D",
+                        "E",
+                        "F",
+                        "G",
+                        "H",
+                        "I",
+                        "J",
+                        "K",
+                        "L",
+                        "M",
+                        "N",
+                        "O"
+                      ]
+                    }
+                  },
+                  "voltage": {
+                    "type": "string",
+                    "enum": [
+                      "same",
+                      "check_device_rating"
+                    ]
+                  },
+                  "frequency": {
+                    "type": "string",
+                    "enum": [
+                      "same",
+                      "check_device_rating"
+                    ]
+                  }
+                },
+                "required": [
+                  "adapter_needed",
+                  "adapter_plug_types",
+                  "voltage",
+                  "frequency"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "UK",
+              "US",
+              "EU"
+            ],
+            "additionalProperties": false
+          },
+          "currency": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}$"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "symbol": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "code",
+              "name",
+              "symbol"
+            ],
+            "additionalProperties": false
+          },
+          "time_zones": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "emergency": {
+            "type": "object",
+            "properties": {
+              "general": {
+                "type": "string",
+                "pattern": "^\\d{3,4}$"
+              },
+              "police": {
+                "type": "string",
+                "pattern": "^\\d{3,4}$"
+              },
+              "ambulance": {
+                "type": "string",
+                "pattern": "^\\d{3,4}$"
+              },
+              "fire": {
+                "type": "string",
+                "pattern": "^\\d{3,4}$"
+              }
+            },
+            "required": [
+              "general"
+            ],
+            "additionalProperties": false
+          },
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "driving_side": {
+            "type": "string",
+            "enum": [
+              "left",
+              "right"
+            ]
+          },
+          "payment_norms": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "publisher": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "licence": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fetched_at": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "url",
+                "publisher",
+                "licence"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "review_by": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "aliases",
+          "plugs",
+          "adapter_guidance",
+          "currency",
+          "time_zones",
+          "emergency",
+          "sources",
+          "verified_at",
+          "review_by"
+        ],
+        "additionalProperties": false
+      },
+      "PracticalityNote": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "apps",
+              "money",
+              "connectivity",
+              "entry",
+              "advisory"
+            ]
+          },
+          "scope": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "country"
+                  },
+                  "country_code": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{2}$"
+                  }
+                },
+                "required": [
+                  "type",
+                  "country_code"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "circuit"
+                  },
+                  "circuit_slug": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                  }
+                },
+                "required": [
+                  "type",
+                  "circuit_slug"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "race"
+                  },
+                  "race_slug": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                  }
+                },
+                "required": [
+                  "type",
+                  "race_slug"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "applies_to_origins": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "UK",
+                "US",
+                "EU"
+              ]
+            },
+            "minItems": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expires_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "publisher": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "licence": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fetched_at": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "url",
+                "publisher",
+                "licence"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "review_by": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "scope",
+          "title",
+          "body",
+          "sources",
+          "verified_at",
+          "review_by"
+        ],
+        "additionalProperties": false
+      },
+      "VenueNotes": {
+        "type": "object",
+        "properties": {
+          "circuit_slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "bag_policy": {
+            "type": "object",
+            "properties": {
+              "event_scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "edition_year": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 2015,
+                    "maximum": 2100
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "size_limit": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "const": "none_published"
+                      }
+                    },
+                    "required": [
+                      "status"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "const": "limit"
+                      },
+                      "max_length_cm": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "max_width_cm": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "max_height_cm": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      }
+                    },
+                    "required": [
+                      "status",
+                      "max_length_cm",
+                      "max_width_cm",
+                      "max_height_cm"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "other_rules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "prohibited_items": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "allowed_items": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "source": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "publisher": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "licence": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "fetched_at": {
+                    "type": "string",
+                    "format": "date"
+                  }
+                },
+                "required": [
+                  "url",
+                  "publisher",
+                  "licence"
+                ],
+                "additionalProperties": false
+              },
+              "verified_at": {
+                "type": "string",
+                "format": "date"
+              },
+              "review_by": {
+                "type": "string",
+                "format": "date"
+              }
+            },
+            "required": [
+              "event_scope",
+              "edition_year",
+              "size_limit",
+              "other_rules",
+              "prohibited_items",
+              "allowed_items",
+              "source",
+              "verified_at",
+              "review_by"
+            ],
+            "additionalProperties": false
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "topic": {
+                  "type": "string",
+                  "enum": [
+                    "terrain",
+                    "walking",
+                    "shade_and_shelter",
+                    "signal",
+                    "other"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "publisher": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "licence": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "fetched_at": {
+                      "type": "string",
+                      "format": "date"
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "publisher",
+                    "licence"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "topic",
+                "text",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "publisher": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "licence": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fetched_at": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "url",
+                "publisher",
+                "licence"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "review_by": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "circuit_slug",
+          "notes",
+          "sources",
+          "verified_at",
+          "review_by"
+        ],
+        "additionalProperties": false
+      },
+      "PackingList": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "scope": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "circuit_month"
+                  },
+                  "circuit_slug": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                  },
+                  "month": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 12
+                  }
+                },
+                "required": [
+                  "type",
+                  "circuit_slug",
+                  "month"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "race"
+                  },
+                  "race_slug": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                  }
+                },
+                "required": [
+                  "type",
+                  "race_slug"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "review_status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "reviewed"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "clothing",
+                    "weather",
+                    "tickets_and_documents",
+                    "electronics",
+                    "money",
+                    "comfort",
+                    "health"
+                  ]
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "origin": {
+                  "type": "string",
+                  "enum": [
+                    "universal",
+                    "climate",
+                    "circuit",
+                    "bag_policy",
+                    "country"
+                  ]
+                },
+                "basis": {
+                  "type": "string",
+                  "enum": [
+                    "sourced",
+                    "general_advice"
+                  ]
+                }
+              },
+              "required": [
+                "category",
+                "name",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "publisher": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "licence": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "fetched_at": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "url",
+                "publisher",
+                "licence"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "verified_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "review_by": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "id",
+          "scope",
+          "review_status",
+          "items",
+          "sources",
+          "verified_at",
+          "review_by"
+        ],
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "const": "1.0"
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "missing_api_key",
+                  "invalid_api_key",
+                  "expired_api_key",
+                  "invalid_parameter",
+                  "race_not_found",
+                  "circuit_not_found",
+                  "not_found",
+                  "method_not_allowed",
+                  "rate_limited",
+                  "internal_error",
+                  "api_keys_not_configured",
+                  "rate_limiter_unavailable",
+                  "feed_unavailable",
+                  "upstream_unavailable"
+                ]
+              },
+              "status": {
+                "type": "integer",
+                "minimum": 400,
+                "maximum": 599
+              },
+              "message": {
+                "type": "string",
+                "minLength": 1
+              },
+              "next_action": {
+                "type": "string",
+                "minLength": 1
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "parameter": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "parameter",
+                    "message"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "code",
+              "status",
+              "message",
+              "next_action"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema_version",
+          "generated_at",
+          "error"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

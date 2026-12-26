@@ -35,6 +35,8 @@
     "companion:validate": "tsx scripts/companion-validate.ts",
     "companion:stale": "tsx scripts/companion-stale.ts",
     "companion:generate-plugs": "tsx scripts/generate-country-plugs.ts",
+    "api:openapi": "tsx scripts/generate-openapi.ts",
+    "api:mint-key": "tsx scripts/mint-api-key.ts",
     "db:migrate-sql": "tsx scripts/apply-sql-migrations.ts",
     "db:migrate:all": "npm run db:migrate && npm run db:migrate-sql",
     "test:e2e": "tsx scripts/run-clerk-e2e-auth.ts npm run test:e2e:base",
