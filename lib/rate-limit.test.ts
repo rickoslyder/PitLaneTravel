@@ -94,4 +94,19 @@ describe("rateLimit", () => {
     await expect(limiter.check(1, "b")).rejects.toThrow(EXCEEDED)
     await expect(limiter.check(1, "a")).resolves.toBeUndefined()
   })
+
+  it("reports the window through consume", () => {
+    const limiter = createLimiter()
+
+    expect(limiter.consume(2, "a")).toMatchObject({
+      allowed: true,
+      remaining: 1,
+      retryAfterSeconds: 1
+    })
+    expect(limiter.consume(2, "a")).toMatchObject({ remaining: 0 })
+    expect(limiter.consume(2, "a")).toMatchObject({ allowed: false })
+
+    vi.advanceTimersByTime(INTERVAL)
+    expect(limiter.consume(2, "a")).toMatchObject({ allowed: true })
+  })
 })

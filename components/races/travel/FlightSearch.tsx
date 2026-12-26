@@ -22,7 +22,6 @@ import {
 } from "lucide-react"
 import { useState } from "react"
 import type { StayWindow } from "@/lib/stay-window"
-import dynamic from "next/dynamic"
 import { SelectCircuitLocation } from "@/db/schema"
 import {
   displayAirportTransferTime,
@@ -36,6 +35,7 @@ import {
 } from "@/actions/db/airports-actions"
 import { toast } from "sonner"
 import { AirportSearch } from "./AirportSearch"
+import { LazyTravelMap } from "./lazy-travel-map"
 import {
   Tooltip,
   TooltipContent,
@@ -54,8 +54,6 @@ import {
   SelectTrigger,
   SelectValue
 } from "@/components/ui/select"
-
-const Map = dynamic(() => import("./Map"), { ssr: false })
 
 interface FlightSearchProps {
   race: RaceWithCircuitAndSeries
@@ -449,7 +447,7 @@ export function FlightSearch({
         </CardHeader>
         <CardContent>
           <div className="aspect-[16/9] overflow-hidden rounded-lg border">
-            <Map
+            <LazyTravelMap
               center={
                 [
                   Number(race.circuit?.longitude || 0),

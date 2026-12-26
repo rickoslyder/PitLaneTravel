@@ -171,7 +171,7 @@ describe("PLT-016 analytics consent source contract", () => {
     const lifecycle = read("lib/analytics-lifecycle.ts")
 
     expect(vendors).toMatch(
-      /loaded\s*\(\s*\w+\s*\)\s*\{[\s\S]*?\b\w+\.opt_in_capturing\(\)/
+      /loaded\s*\(\s*\w+\s*\)\s*\{[\s\S]*?\b\w+\.opt_in_capturing\(\s*\{\s*captureEventName:\s*false\s*\}\s*\)/
     )
     expect(vendors).toMatch(/opt_out_capturing_by_default:\s*true/)
     expect(vendors).toMatch(/opt_out_persistence_by_default:\s*true/)
@@ -337,7 +337,12 @@ describe("PLT-017 typed analytics source contract", () => {
       [
         "components/races/travel/FlightBookingForm.tsx",
         "flight checkout begun|flight payment info submitted|flight purchase completed"
-      ]
+      ],
+      ["components/utilities/analytics/outbound-link-tracker.tsx", ""],
+      ["components/newsletter/signup-form.tsx", "newsletter signup submitted"],
+      ["components/races/tickets/WaitlistForm.tsx", "waitlist joined"],
+      ["components/races/race-calendar-controls.tsx", "race filter changed"],
+      ["components/races/race-compare.tsx", "race compared"]
     ]
 
     for (const [rel, eventPattern] of callers) {
@@ -365,7 +370,7 @@ describe("PLT-017 typed analytics source contract", () => {
     const source = read("app/trips/[id]/_components/trip-details.tsx")
     expect(source).toMatch(/useEffect/)
     expect(source).toMatch(
-      /useEffect\(\s*\(\)\s*=>\s*\{[\s\S]*captureAnalyticsEvent\(\{\s*event:\s*["']trip viewed["']\s*\}\)[\s\S]*\}\s*,/
+      /useEffect\(\s*\(\)\s*=>\s*\{[\s\S]*captureAnalyticsEvent\(\{\s*event:\s*["']trip viewed["'][^}]*\}\)[\s\S]*\}\s*,/
     )
     const renderBody = source.replace(
       /useEffect\(\s*\(\)\s*=>\s*\{[\s\S]*?\}\s*,\s*\[[^\]]*\]\s*\)/g,
@@ -456,15 +461,40 @@ describe("PLT-017 typed analytics source contract", () => {
     const loadedGuard = source.search(
       /if\s*\(\s*!isLoaded\s*\)\s*\{\s*return\s*\}/
     )
-    const identifyCall = source.search(/identifyPostHog\(\s*user\.id\s*\)/)
-    const resetCall = source.search(/resetPostHog\(\s*\)/)
+    const identifyCall = source.search(/identifyPostHog\(\s*userId\s*\)/)
+    const resetCall = source.search(/resetPostHogIfIdentified\(\s*\)/)
 
     expect(consentGuard, "granted consent guard").toBeGreaterThanOrEqual(0)
     expect(loadedGuard, "isLoaded guard").toBeGreaterThan(consentGuard)
     expect(identifyCall, "identify signed-in").toBeGreaterThan(loadedGuard)
     expect(resetCall, "reset signed-out").toBeGreaterThan(loadedGuard)
     expect(source).toMatch(/user\?\.id/)
-    expect(source).toMatch(/\[consent,\s*isLoaded,\s*user\?\.id\]/)
+    expect(source).toMatch(/\[consent,\s*isLoaded,\s*userId,\s*method\]/)
+  })
+
+  it("never resets PostHog for an anonymous visitor: only an identified browser that signed out", () => {
+    const source = read(
+      "components/utilities/posthog/posthog-user-identity.tsx"
+    )
+    // The unconditional reset minted a new distinct_id and session on every
+    // anonymous page load, splitting one visit across two persons.
+    expect(source).not.toMatch(/\bresetPostHog\b/)
+    expect(source).toMatch(/resetPostHogIfIdentified\(\)/)
+
+    const events = read("lib/analytics-events.ts")
+    expect(events).toMatch(/resetPostHogIfIdentified/)
+    expect(events).toMatch(/isIdentified\(\)/)
+    expect(events).toMatch(
+      /posthog\.get_property\(\s*["']\$user_state["']\s*\)\s*===\s*["']identified["']/
+    )
+  })
+
+  it("opts PostHog in from loaded() without sending a $opt_in event", () => {
+    const vendors = read("lib/analytics-vendors.ts")
+    expect(vendors).not.toMatch(/opt_in_capturing\(\s*\)/)
+    expect(vendors).toMatch(
+      /opt_in_capturing\(\s*\{\s*captureEventName:\s*false\s*\}\s*\)/
+    )
   })
 
   it("does not use private PostHog consent internals, storage mutation, or capture bypasses", () => {
@@ -504,5 +534,60 @@ describe("PLT-017 typed analytics source contract", () => {
       /optInCapturing\(\{\s*captureEventName:\s*false\s*\}\)/
     )
     expect(events).not.toMatch(/opt_in_capturing\(\s*\)/)
+  })
+
+  it("mounts one delegated outbound link tracker that waits for consent and runs in the capture phase", () => {
+    const layout = read("app/layout.tsx")
+    const deferred = read("components/utilities/deferred-analytics.tsx")
+    const tracker = read(
+      "components/utilities/analytics/outbound-link-tracker.tsx"
+    )
+
+    expect(layout).toMatch(/<OutboundLinkTracker \/>/)
+    expect(deferred).toMatch(/export const OutboundLinkTracker/)
+    expect(tracker).toMatch(/consent !== ["']granted["']/)
+    expect(tracker).toMatch(
+      /addEventListener\(\s*["']click["']\s*,\s*onClick\s*,\s*true\s*\)/
+    )
+    expect(tracker).toMatch(/removeEventListener\(\s*["']click["']/)
+    expect(tracker).toMatch(/isAnalyticsExcludedPathname/)
+    expect(tracker).toMatch(/buildLinkClickEvent/)
+    // Sends only through the typed capture path.
+    expect(tracker).not.toMatch(/analytics-events/)
+    expect(tracker).not.toMatch(/posthog/i)
+    expect(tracker).not.toMatch(/sendGTMEvent|dataLayer/)
+  })
+
+  it("keeps link-click events free of URL paths, queries, and link text", () => {
+    const classifier = read("lib/analytics/link-classifier.ts")
+    expect(classifier).not.toMatch(/textContent|innerText|innerHTML/)
+    expect(classifier).not.toMatch(
+      /url\.(search|href|pathname)\b[^\n]*destination_host/
+    )
+    expect(classifier).toMatch(/destination_host/)
+    expect(classifier).not.toMatch(
+      /searchParams\.get\([^)]*\)[^\n]*(race_slug|guide_slug)/
+    )
+    expect(classifier).not.toMatch(/process\.env/)
+    expect(classifier).not.toMatch(/document\.referrer|navigator\.userAgent/)
+  })
+
+  it("never writes the auth intent mark before consent and never stores an identifier in it", () => {
+    const intent = read("lib/analytics/auth-intent.ts")
+    expect(intent).toMatch(/isAnalyticsGranted\(\)/)
+    expect(intent).toMatch(/sessionStorage/)
+    expect(intent).not.toMatch(/localStorage|document\.cookie/)
+    expect(intent).not.toMatch(/user\.id|userId|email/i)
+  })
+
+  it("emits sign up and login completion from the identity component through typed capture", () => {
+    const identity = read(
+      "components/utilities/posthog/posthog-user-identity.tsx"
+    )
+    expect(identity).toMatch(/from\s+["']@\/lib\/analytics\/capture["']/)
+    expect(identity).toMatch(/captureAnalyticsEvent\(/)
+    expect(identity).toMatch(/sign up completed/)
+    expect(identity).toMatch(/login completed/)
+    expect(identity).not.toMatch(/posthog-js|sendGTMEvent/)
   })
 })

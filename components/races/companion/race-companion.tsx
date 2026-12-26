@@ -24,7 +24,11 @@ export function RaceCompanion({ data }: { data: RaceCompanionData }) {
   const climateCaveat =
     weather.kind === "climatology" ? (packing?.climate.caveat ?? null) : null
   return (
-    <div className="rc" data-race-companion="">
+    <div
+      className="rc"
+      data-race-companion=""
+      data-analytics-placement="race_companion"
+    >
       <KeyFacts data={data} />
       <div className="rc-grid">
         <WeatherCard weather={weather} caveat={climateCaveat} />
