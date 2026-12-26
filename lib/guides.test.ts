@@ -121,7 +121,7 @@ describe("guide content loader", () => {
     expect(which!.body).toContain(
       "https://corp.formula1.com/2027-calendar-announced-with-10-sprint-events/"
     )
-    expect(which!.body).toContain("](/races/british-grand-prix-2026-f1-2026)")
+    expect(which!.body).toContain("](/races/british-grand-prix-2027-f1-2027)")
     // The IndyCar picks are 2027 races, so they link the 2027 race pages.
     expect(which!.body).toContain(
       "](/races/grand-prix-of-long-beach-2027-indycar-2027)"
