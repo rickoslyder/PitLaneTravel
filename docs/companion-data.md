@@ -60,6 +60,7 @@ Slow-moving traveller facts live in typed repo files, not in the database. They 
 
 - `npm run companion:validate` checks every record and link. `npm test` runs the same guard, including tests that malformed or unsourced records fail.
 - `npm run companion:stale` prints records past `review_by` and those due within 30 days. Flags: `--json`, `--days N`, `--today YYYY-MM-DD`, `--fail-on-overdue`. It exits 0 unless `--fail-on-overdue` is set, so a date passing never breaks CI by itself.
+- `npm run companion:freshness` runs the combined freshness report (stale records, ticket checks, official links, weather/exchange-rate cache health). See [`docs/companion-freshness.md`](./companion-freshness.md). `npm run report:monthly` prints the monthly usage and citation report.
 
 ## Dead-export check
 

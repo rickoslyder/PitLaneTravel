@@ -34,6 +34,8 @@
     "test:watch": "vitest",
     "companion:validate": "tsx scripts/companion-validate.ts",
     "companion:stale": "tsx scripts/companion-stale.ts",
+    "companion:freshness": "tsx scripts/companion-freshness.ts",
+    "report:monthly": "tsx scripts/monthly-usage-report.ts",
     "companion:generate-plugs": "tsx scripts/generate-country-plugs.ts",
     "db:migrate-sql": "tsx scripts/apply-sql-migrations.ts",
     "db:migrate:all": "npm run db:migrate && npm run db:migrate-sql",
