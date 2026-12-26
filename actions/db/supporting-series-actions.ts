@@ -10,6 +10,7 @@ import {
   PUBLIC_CACHE_TAGS,
   revalidatePublicTags
 } from "@/lib/public-cache"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 const loadCachedSupportingSeriesForRace = cachedPublicRead(
   async (raceId: string) => {
@@ -68,7 +69,11 @@ export async function getSupportingSeriesAction(
     }
   } catch (error) {
     console.error("Error getting supporting series:", error)
-    return { isSuccess: false, message: "Failed to get supporting series" }
+    return loaderFailureInBuild(
+      "getSupportingSeriesAction",
+      error,
+      "Failed to get supporting series"
+    )
   }
 }
 
@@ -130,6 +135,10 @@ export async function getSupportingSeriesForRaceAction(
     }
   } catch (error) {
     console.error("Error getting supporting series:", error)
-    return { isSuccess: false, message: "Failed to get supporting series" }
+    return loaderFailureInBuild(
+      "getSupportingSeriesForRaceAction",
+      error,
+      "Failed to get supporting series"
+    )
   }
 } 

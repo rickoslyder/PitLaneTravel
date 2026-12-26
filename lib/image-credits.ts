@@ -15,6 +15,7 @@ import {
 import { INDY_500_FIRST_TIMER_PHOTOS } from "@/data/guides/indycar-guide-photos"
 import { INDYCAR_2027_TRACKER } from "@/data/guides/indycar-2027-ticket-tracker"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
+import { RACE_HERO_MAPS, type RaceHeroMap } from "@/data/race-hero-maps"
 import {
   INDYCAR_VENUE_PHOTOS,
   type IndyCarPhotoImage
@@ -52,6 +53,31 @@ export type ImageCreditPhoto = {
   sourceName?: string
   creditDate?: string
   usedOn: readonly ImageCreditUse[]
+}
+
+/**
+ * A map drawn from OpenStreetMap data. It opens its race pages and, where a
+ * race has no free-licence photograph, fills its /races card. It is credited
+ * as map data, never as a photograph.
+ */
+export type ImageCreditMap = {
+  id: RaceHeroMap["id"]
+  creditsLine: string
+  credit: RaceHeroMap["credit"]
+  usedOn: readonly ImageCreditUse[]
+}
+
+/** The maps on the credits page, each with every race page it appears on. */
+export function imageCreditMaps(): ImageCreditMap[] {
+  return RACE_HERO_MAPS.map(map => ({
+    id: map.id,
+    creditsLine: map.creditsLine,
+    credit: map.credit,
+    usedOn: map.races.map(race => ({
+      href: `/races/${race.slug}`,
+      name: race.name
+    }))
+  }))
 }
 
 /** Names already used for these hubs. A missing slug falls back to its words. */
@@ -248,22 +274,50 @@ function listPhotographs(): ImageCreditPhoto[] {
   const byFile = new Map<string, ListedPhoto>()
   const order: string[] = []
 
+  // A race card may wear a file that a circuit hub or an IndyCar venue already
+  // files and hosts. Its row is then the hub's, and the race pages join it
+  // below. A race card's own copy of a photograph keeps its own row.
+  const filedFiles = new Set<string>()
+  for (const photo of CIRCUIT_PHOTOS) {
+    for (const size of photo.sizes) {
+      filedFiles.add(circuitPhotoSrc(photo, size.width))
+    }
+    if (photo.mobile) {
+      filedFiles.add(
+        `/images/circuits/${photo.circuitSlug}/${photo.mobile.file}`
+      )
+    }
+  }
+  for (const set of Object.values(INDYCAR_VENUE_PHOTOS)) {
+    for (const photo of Object.values(set)) {
+      filedFiles.add(photo.src)
+      for (const part of (photo.srcSet ?? "").split(",")) {
+        const file = part.trim().split(/\s+/)[0]
+        if (file) filedFiles.add(file)
+      }
+    }
+  }
+  const reusesFiledPhoto = (photo: (typeof RACE_CARD_PHOTOS)[number]) =>
+    filedFiles.has(photo.src)
+  const raceCardListing = (photo: (typeof RACE_CARD_PHOTOS)[number]) => ({
+    src: photo.src,
+    alt: photo.alt,
+    author: photo.author,
+    licence: photo.licence,
+    licenceUrl: photo.licenceUrl,
+    commonsUrl: photo.commonsUrl,
+    ...(photo.sourceName ? { sourceName: photo.sourceName } : {}),
+    usedOn: photo.races.map(race => ({
+      href: `/races/${race.slug}`,
+      name: race.name
+    }))
+  })
+
   for (const photo of RACE_CARD_PHOTOS) {
     const key = photographFileKey(photo.commonsUrl)
+    if (reusesFiledPhoto(photo)) continue
     order.push(key)
-    byFile.set(key, {
-      src: photo.src,
-      alt: photo.alt,
-      author: photo.author,
-      licence: photo.licence,
-      licenceUrl: photo.licenceUrl,
-      commonsUrl: photo.commonsUrl,
-      ...(photo.sourceName ? { sourceName: photo.sourceName } : {}),
-      usedOn: photo.races.map(race => ({
-        href: `/races/${race.slug}`,
-        name: race.name
-      }))
-    })
+    byFile.set(key, raceCardListing(photo))
   }
 
   for (const photo of CIRCUIT_PHOTOS) {
@@ -446,6 +500,24 @@ function listPhotographs(): ImageCreditPhoto[] {
       ...(photo.sourceName ? { sourceName: photo.sourceName } : {}),
       usedOn: [CHANG_GRANDSTAND_USE]
     })
+  }
+
+  for (const photo of RACE_CARD_PHOTOS) {
+    const key = photographFileKey(photo.commonsUrl)
+    if (!reusesFiledPhoto(photo)) continue
+    const listing = raceCardListing(photo)
+    const existing = byFile.get(key)
+    if (existing) {
+      existing.usedOn = [
+        ...existing.usedOn,
+        ...listing.usedOn.filter(
+          use => !existing.usedOn.some(item => item.href === use.href)
+        )
+      ]
+      continue
+    }
+    order.push(key)
+    byFile.set(key, listing)
   }
 
   addGuidePhotographs(byFile, order)

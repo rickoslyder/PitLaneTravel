@@ -2,13 +2,8 @@ import { readFileSync } from "node:fs"
 import path from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
-import { describe, expect, it, vi } from "vitest"
-
-vi.mock("@/hooks/useNextRace", () => ({
-  useNextRace: () => ({})
-}))
-
-import { HeroSection } from "@/components/landing/hero"
+import { describe, expect, it } from "vitest"
+import { HeroContent } from "@/components/home/hero"
 
 describe("marketing home race status filter", () => {
   const source = readFileSync(
@@ -27,46 +22,45 @@ describe("marketing home race status filter", () => {
     )
     expect(source).toContain("export const revalidate = 3600")
     expect(source).not.toContain('export const dynamic = "force-dynamic"')
-    expect(source).toMatch(/buildHeroCountdownSeed\s*\(/)
     expect(source).toMatch(/buildHomePageCopy\s*\(/)
-    expect(source).toMatch(/selectFeaturedCircuitRaces\s*\(/)
-    expect(source).toMatch(/circuitHistoryHref\s*\(/)
-    expect(source).toMatch(/getRaceIdsWithHistoryAction\s*\(/)
+    expect(source).toMatch(/buildHomeShelf\s*\(/)
+    expect(source).toMatch(/getHomeCircuits\s*\(/)
+    expect(source).toMatch(/selectNextCountdownRace\s*\(/)
     expect(source).not.toMatch(/endDate:/)
     expect(source).not.toMatch(/year:\s*2026/)
   })
 
   it("emits a single h1 by rendering the hero Suspense fallback as a paragraph", () => {
-    expect(source).toMatch(/<HeroSection[^>]*headingAs="p"/)
+    expect(source).toMatch(/<HeroContent[^>]*headingAs="p"/)
+    const headline = "Monaco. Le Mans. The Indy 500."
     const fallbackHtml = renderToStaticMarkup(
-      createElement(HeroSection, { packagesLive: false, headingAs: "p" })
+      createElement(HeroContent, { headline, headingAs: "p" })
     )
     const primaryHtml = renderToStaticMarkup(
-      createElement(HeroSection, { packagesLive: false })
+      createElement(HeroContent, { headline, nextRace: null })
     )
     expect(fallbackHtml.match(/<h1\b/g)).toBeNull()
     expect(primaryHtml.match(/<h1\b/g)).toHaveLength(1)
-  })
-})
-
-describe("home featured circuits", () => {
-  it("does not hard-code completed race ids for the circuit explorer", () => {
-    const explorer = readFileSync(
-      path.join(process.cwd(), "components/CircuitExplorer.tsx"),
-      "utf8"
-    )
-    expect(explorer).not.toMatch(/FEATURED_RACE_IDS/)
-    expect(explorer).not.toMatch(/bff9eaa9-fa00-4f9f-89cf-abfe3adcf84a/)
-    expect(explorer).not.toMatch(/getRaceByIdAction/)
-    expect(explorer).toMatch(/races:\s*RaceWithCircuitAndSeries\[\]/)
+    expect(primaryHtml).toContain('id="home-title"')
+    expect(primaryHtml).toContain("Monaco. Le Mans. <br/>The Indy 500.")
   })
 
-  it("points the history button at a resolved href, not the upcoming race slug", () => {
-    const card = readFileSync(
-      path.join(process.cwd(), "components/_components/circuit-card.tsx"),
-      "utf8"
+  it("names the date and status on the next race line, without a countdown", () => {
+    const html = renderToStaticMarkup(
+      createElement(HeroContent, {
+        headline: "Monaco.",
+        nextRace: {
+          href: "/races/example",
+          name: "Example Grand Prix",
+          dateLabel: "March 7, 2027",
+          statusLabel: "On sale",
+          tone: "green"
+        }
+      })
     )
-    expect(card).toMatch(/historyHref/)
-    expect(card).not.toMatch(/`\/races\/\$\{race\.slug\}\/history`/)
+    expect(html).toContain('href="/races/example"')
+    expect(html).toContain("March 7, 2027")
+    expect(html).toContain("On sale")
+    expect(html).not.toMatch(/\bdays\b|countdown/i)
   })
 })

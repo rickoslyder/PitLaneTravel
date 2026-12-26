@@ -18,12 +18,12 @@ describe("race facts content", () => {
     name.endsWith(".json")
   )
 
-  it("publishes a facts file for each of the 56 races and no notes files", () => {
-    expect(files).toHaveLength(56)
+  it("publishes a facts file for each of the 57 races and no notes files", () => {
+    expect(files).toHaveLength(57)
     expect(
       files.some(name => name.includes("notes") || name.includes("manifest"))
     ).toBe(false)
-    expect(listRaceFactsSlugs()).toHaveLength(56)
+    expect(listRaceFactsSlugs()).toHaveLength(57)
   })
 
   it("parses every file and never includes unpublished research fields", () => {
@@ -32,14 +32,26 @@ describe("race facts content", () => {
         path.join(RACE_FACTS_CONTENT_DIR, filename),
         "utf8"
       )
-      expect(source).not.toMatch(
-        /unverified|depth_read|recheck_on|checked_on|\bScout\b/
-      )
+      expect(source).not.toMatch(/unverified|depth_read|recheck_on|\bScout\b/)
       const facts = parseRaceFactsContent(source, filename)
       expect(facts.race_slug).toBe(filename.replace(/\.json$/, ""))
       expect(getRaceFactsContent(facts.race_slug)?.race_slug).toBe(
         facts.race_slug
       )
+    }
+  })
+
+  it("gives every session a sourced time and a checked date", () => {
+    for (const filename of files) {
+      const source = readFileSync(
+        path.join(RACE_FACTS_CONTENT_DIR, filename),
+        "utf8"
+      )
+      const facts = parseRaceFactsContent(source, filename)
+      for (const session of facts.sessions) {
+        expect(session.source_url).toMatch(/^https:\/\//)
+        expect(session.checked_on).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      }
     }
   })
 

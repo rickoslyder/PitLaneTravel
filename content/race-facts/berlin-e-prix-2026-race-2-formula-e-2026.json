@@ -12,21 +12,24 @@
       "start_local": "2026-05-03T09:30:00+02:00",
       "start_utc": "2026-05-03T07:30:00Z",
       "tz": "Europe/Berlin",
-      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix"
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifying",
       "start_local": "2026-05-03T11:40:00+02:00",
       "start_utc": "2026-05-03T09:40:00Z",
       "tz": "Europe/Berlin",
-      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix"
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Race",
       "start_local": "2026-05-03T16:05:00+02:00",
       "start_utc": "2026-05-03T14:05:00Z",
       "tz": "Europe/Berlin",
-      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix"
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix",
+      "checked_on": "2026-11-29"
     }
   ],
   "results": {

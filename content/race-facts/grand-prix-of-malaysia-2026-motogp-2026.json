@@ -12,56 +12,64 @@
       "start_local": "2026-10-30T10:45:00+08:00",
       "start_utc": "2026-10-30T02:45:00Z",
       "tz": "Asia/Kuala_Lumpur",
-      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Practice",
       "start_local": "2026-10-30T15:00:00+08:00",
       "start_utc": "2026-10-30T07:00:00Z",
       "tz": "Asia/Kuala_Lumpur",
-      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Free Practice 2",
       "start_local": "2026-10-31T10:10:00+08:00",
       "start_utc": "2026-10-31T02:10:00Z",
       "tz": "Asia/Kuala_Lumpur",
-      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifying 1",
       "start_local": "2026-10-31T10:50:00+08:00",
       "start_utc": "2026-10-31T02:50:00Z",
       "tz": "Asia/Kuala_Lumpur",
-      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifying 2",
       "start_local": "2026-10-31T11:15:00+08:00",
       "start_utc": "2026-10-31T03:15:00Z",
       "tz": "Asia/Kuala_Lumpur",
-      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Tissot Sprint",
       "start_local": "2026-10-31T15:00:00+08:00",
       "start_utc": "2026-10-31T07:00:00Z",
       "tz": "Asia/Kuala_Lumpur",
-      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Warm Up",
       "start_local": "2026-11-01T10:40:00+08:00",
       "start_utc": "2026-11-01T02:40:00Z",
       "tz": "Asia/Kuala_Lumpur",
-      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Grand Prix race",
       "start_local": "2026-11-01T15:00:00+08:00",
       "start_utc": "2026-11-01T07:00:00Z",
       "tz": "Asia/Kuala_Lumpur",
-      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942",
+      "checked_on": "2026-11-29"
     }
   ],
   "results": {

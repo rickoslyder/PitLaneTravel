@@ -12,35 +12,40 @@
       "start_local": "2026-07-03T15:00:00-04:00",
       "start_utc": "2026-07-03T19:00:00Z",
       "tz": "America/New_York",
-      "source_url": "https://www.indycar.com/Schedule/2026/Mid-Ohio"
+      "source_url": "https://www.indycar.com/Schedule/2026/Mid-Ohio",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Practice 2",
       "start_local": "2026-07-04T10:00:00-04:00",
       "start_utc": "2026-07-04T14:00:00Z",
       "tz": "America/New_York",
-      "source_url": "https://www.indycar.com/Schedule/2026/Mid-Ohio"
+      "source_url": "https://www.indycar.com/Schedule/2026/Mid-Ohio",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifying",
       "start_local": "2026-07-04T17:15:00-04:00",
       "start_utc": "2026-07-04T21:15:00Z",
       "tz": "America/New_York",
-      "source_url": "https://www.indycar.com/Schedule/2026/Mid-Ohio"
+      "source_url": "https://www.indycar.com/Schedule/2026/Mid-Ohio",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Warmup",
       "start_local": "2026-07-05T09:00:00-04:00",
       "start_utc": "2026-07-05T13:00:00Z",
       "tz": "America/New_York",
-      "source_url": "https://www.indycar.com/Schedule/2026/Mid-Ohio"
+      "source_url": "https://www.indycar.com/Schedule/2026/Mid-Ohio",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Race",
       "start_local": "2026-07-05T12:30:00-04:00",
       "start_utc": "2026-07-05T16:30:00Z",
       "tz": "America/New_York",
-      "source_url": "https://www.indycar.com/Schedule/2026/Mid-Ohio"
+      "source_url": "https://www.indycar.com/Schedule/2026/Mid-Ohio",
+      "checked_on": "2026-11-29"
     }
   ],
   "results": {

@@ -46,6 +46,7 @@ import {
 } from "@/lib/transport-info"
 import type { RaceWithDetails } from "@/types/race"
 import type { SelectCircuitLocation } from "@/db/schema"
+import { published2027SessionTimesNote } from "@/lib/published-2027-session-times"
 
 export const RACE_INFO_FILL_SECTION_IDS = [
   "circuit-summary",
@@ -1101,7 +1102,12 @@ export function buildRaceInfoFill(
       ? [`${weekendLead} ${sessionsNote}`]
       : knownSessions.length > 0
         ? [`${weekendLead} Session times are listed below.`]
-        : [`${weekendLead} Session times are not listed yet.`]
+        : [
+            `${weekendLead} ${
+              published2027SessionTimesNote(race.slug) ??
+              "Session times are not listed yet."
+            }`
+          ]
     : []
   const weekend = section("weekend", "The race weekend", {
     paragraphs: weekendParagraphs,

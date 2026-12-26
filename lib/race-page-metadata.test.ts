@@ -5,6 +5,7 @@ import {
   buildRaceHistoryDescription,
   buildRaceHistoryHeading,
   buildRacePageMetadata,
+  racePageAlternates,
   RACE_PAGE_NOT_FOUND_DESCRIPTION
 } from "./race-page-metadata"
 
@@ -123,6 +124,41 @@ describe("race page metadata", () => {
     expect(copy.seriesHeading).toBeNull()
     expect(copy.description).not.toMatch(/\bF1\b/)
     expect(RACE_PAGE_NOT_FOUND_DESCRIPTION).not.toMatch(/Formula 1/)
+  })
+})
+
+describe("race page alternates", () => {
+  it("adds the JSON twin alternate link when the race has a slug", () => {
+    const alternates = racePageAlternates(
+      {
+        canonical:
+          "https://www.pitlanetravel.com/races/belgian-grand-prix-2027-f1-2027"
+      },
+      "belgian-grand-prix-2027-f1-2027"
+    )
+    expect(alternates).toEqual({
+      canonical:
+        "https://www.pitlanetravel.com/races/belgian-grand-prix-2027-f1-2027",
+      types: {
+        "application/json": "/races/belgian-grand-prix-2027-f1-2027.json"
+      }
+    })
+  })
+
+  it("leaves alternates unchanged when there is no slug", () => {
+    const alternates = {
+      canonical: "https://www.pitlanetravel.com/races/550e8400"
+    }
+    expect(racePageAlternates(alternates, null)).toBe(alternates)
+    expect(racePageAlternates(alternates, "  ")).toBe(alternates)
+  })
+
+  it("uses the helper on the race page", () => {
+    const page = readFileSync(
+      path.join(process.cwd(), "app/races/[id]/page.tsx"),
+      "utf8"
+    )
+    expect(page).toMatch(/racePageAlternates\(seo\.alternates, race\.slug\)/)
   })
 })
 

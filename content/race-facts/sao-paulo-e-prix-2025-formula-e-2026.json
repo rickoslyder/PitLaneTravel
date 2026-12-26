@@ -13,6 +13,7 @@
       "start_utc": "2025-12-05T19:30:00Z",
       "tz": "America/Sao_Paulo",
       "source_url": "https://www.fiaformulae.com/en/news/races/fp1-statement-2025-google-cloud-sao-paulo-e-prix",
+      "checked_on": "2026-11-29",
       "status": "cancelled"
     },
     {
@@ -20,21 +21,24 @@
       "start_local": "2025-12-06T07:10:00-03:00",
       "start_utc": "2025-12-06T10:10:00Z",
       "tz": "America/Sao_Paulo",
-      "source_url": "https://www.fiaformulae.com/en/news/races/fp1-statement-2025-google-cloud-sao-paulo-e-prix"
+      "source_url": "https://www.fiaformulae.com/en/news/races/fp1-statement-2025-google-cloud-sao-paulo-e-prix",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifying",
       "start_local": "2025-12-06T09:40:00-03:00",
       "start_utc": "2025-12-06T12:40:00Z",
       "tz": "America/Sao_Paulo",
-      "source_url": "https://www.fiaformulae.com/en/news/races/fp1-statement-2025-google-cloud-sao-paulo-e-prix"
+      "source_url": "https://www.fiaformulae.com/en/news/races/fp1-statement-2025-google-cloud-sao-paulo-e-prix",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Race",
       "start_local": "2025-12-06T14:05:00-03:00",
       "start_utc": "2025-12-06T17:05:00Z",
       "tz": "America/Sao_Paulo",
-      "source_url": "https://www.fiaformulae.com/en/news/races/fp1-statement-2025-google-cloud-sao-paulo-e-prix"
+      "source_url": "https://www.fiaformulae.com/en/news/races/fp1-statement-2025-google-cloud-sao-paulo-e-prix",
+      "checked_on": "2026-11-29"
     }
   ],
   "results": {

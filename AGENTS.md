@@ -17,7 +17,7 @@ When documents disagree, use this order:
 - **No users yet (no fake caution):** Make reversible improvements now; do not defer for pre-launch caution. Raise caution only for concrete reasons (credentials, money, irreversible data loss, legal exposure, or real users affected).
 - **US-facing public copy:** Month-first dates (`May 15, 2027`; ranges `July 9–11, 2027`), miles paired with km (`29 km (18 miles)` — spell out `mile`/`miles`, never `mi`; one decimal under 5 miles via `lib/format-distance.ts`).
 - **Zero internal references in public copy:** Public pages cite only official public sources — never bot/agent names, model/tool names, fact-check/audit IDs, or `/workspace` paths. Enforced by `lib/public-content-hygiene.ts` and `tests/e2e/content-hygiene.spec.ts`.
-- **Standing commercial boundaries (until Richard decides otherwise):** No 7th series (NASCAR Cup Series became the sixth on 2026-12-15), no community/social product, no custom model/LoRA, no merchant-of-record flight booking (`FLIGHTS_BOOKING_ENABLED` stays off), no automatic refunds (`RECONCILE_AUTO_REFUND` stays off), no recurring subscription, no generic guide generation, no B2B API/widget. Models draft, extract, and explain — they never move money, decide event status, or send externally without a human or deterministic verifier.
+- **Standing commercial boundaries (until Richard decides otherwise):** No 7th series (NASCAR Cup Series became the sixth on 2026-12-15), no community/social product, no custom model/LoRA, no merchant-of-record flight booking (`FLIGHTS_BOOKING_ENABLED` stays off), no automatic refunds (`RECONCILE_AUTO_REFUND` stays off), no recurring subscription, no generic guide generation, no B2B widget. The read-only public REST API v1 (`/api/v1/*`, signed keys) and the public MCP server (`/api/mcp`) are approved (Richard, 2026-12-26). Models draft, extract, and explain — they never move money, decide event status, or send externally without a human or deterministic verifier.
 
 ## Architecture map
 
@@ -32,6 +32,7 @@ Stack: Next.js 15 App Router, TypeScript, Tailwind + shadcn (`components/ui` —
 | `data/` | Structured data & media registries: `guides/` (FAQs, tables, trackers), `circuit-photos.ts`, `race-card-photos.ts`, `indycar-venue-photos.ts`, `track-maps.ts`, `indycar-venue-maps.ts`, `circuit-seating-maps/`, `indycar-2027-weekends.ts`, `seeds/`. |
 | `lib/` | Loaders, formatters, SEO/JSON-LD, `guides.ts`, `load-race-page-content.ts`, `circuit-hub-data.ts`, `image-credits.ts`, `format-distance.ts`, `public-content-hygiene.ts`, plus colocated `*.test.ts`. |
 | `db/` | Drizzle schema (`db/schema/`) and split migrations (`db/migrations/`). |
+| `lib/companion/`, `data/companion/` | Traveller companion facts (countries, plug types, circuits, notes, packing lists) as typed, sourced repo records behind strict Zod schemas, plus the `world_plugs` bridge. Every factual record needs `sources`, `verified_at` and `review_by`. See `docs/companion-data.md`. |
 | `public/` | Static assets (`images/circuits/`, `images/race-cards/`, `images/guides/`, `images/track-maps/`, `maps/locators/`, `maps/indycar/`). |
 | `config/`, `scripts/`, `tests/e2e/`, `types/`, `docs/agents/` | Brand/feature config, operational scripts, Playwright e2e specs, shared types, agent docs. |
 
@@ -51,6 +52,7 @@ Stack: Next.js 15 App Router, TypeScript, Tailwind + shadcn (`components/ui` —
 | `npm run type-check` | `tsc --noEmit`. |
 | `npm test` | `vitest run` (`npm run test:watch` for watch). |
 | `npm run check` | `type-check` then `test` — preferred local verification. |
+| `npm run companion:validate` / `npm run companion:stale` | Validate every companion record against its schema; report records past or near `review_by` (`-- --json`, `--days N`, `--fail-on-overdue`). `npm test` runs the same guard. |
 | `npm run format:check` | Prettier check. Do not run `clean`/`format:write`/`lint:fix` repo-wide as a drive-by. |
 | `npm run build` | **Env-sensitive:** compiles, then fails page-data collection without runtime env (`DATABASE_URL`, `CLERK_WEBHOOK_SECRET`, etc. — see `.env.example` / `.env.test.example`). Compile-only is not a green build. |
 | `npm run test:e2e` | `npm run build && playwright test` against disposable Postgres (`PLAYWRIGHT_E2E_ALLOW_DISPOSABLE_DB=true`). |

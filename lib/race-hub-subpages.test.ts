@@ -31,7 +31,7 @@ const COPY = {
   "first-timers": {
     title: "Abu Dhabi GP for first-timers: tickets, app, what to expect",
     description:
-      "First Abu Dhabi Grand Prix? How app-only tickets work, what's included, how the concerts work, December weather and UK visa rules. Checked December 7, 2026.",
+      "First Abu Dhabi Grand Prix? How app-only tickets work, what's included, how the concerts work, December weather and UK visa rules. Checked December 21, 2026.",
     headline:
       "Abu Dhabi Grand Prix for first-timers: tickets, timings and what to expect at Yas Marina",
     breadcrumbLabel: "First-timers"
@@ -39,7 +39,7 @@ const COPY = {
   "with-kids": {
     title: "Abu Dhabi GP with kids: tickets, ages and ear protection",
     description:
-      "Taking children to the Abu Dhabi GP? Who needs a ticket, 12+ and 21+ areas, baby food, ear protection and getting around Yas Island. Checked November 16, 2026.",
+      "Taking children to the Abu Dhabi GP? Who needs a ticket, 12+ and 21+ areas, baby food, ear protection and getting around Yas Island. Checked December 21, 2026.",
     headline:
       "Abu Dhabi Grand Prix with kids: child tickets, age limits, ear protection and food rules",
     breadcrumbLabel: "With kids"
@@ -47,7 +47,7 @@ const COPY = {
   "what-to-bring": {
     title: "What can you bring to the Abu Dhabi GP? Yas Marina rules",
     description:
-      "Abu Dhabi GP bag, camera, flag and water rules, the full Yas Marina banned list, no cloakroom, and a December packing list. Checked November 16, 2026.",
+      "Abu Dhabi GP bag, camera, flag and water rules, the full Yas Marina banned list, no cloakroom, and a December packing list. Checked December 21, 2026.",
     headline:
       "What you can bring to the Abu Dhabi Grand Prix: Yas Marina banned items, bags and cameras",
     breadcrumbLabel: "What to bring"
@@ -148,9 +148,7 @@ describe("Abu Dhabi fan-type sub-page copy", () => {
       expect(article["@type"]).toBe("Article")
       expect(article.headline).toBe(page.headline)
       expect(article.description).toBe(page.description)
-      expect(article.dateModified).toBe(
-        page.slug === "first-timers" ? "2026-12-07" : "2026-11-16"
-      )
+      expect(article.dateModified).toBe("2026-12-21")
       expect(article.mainEntityOfPage["@id"]).toBe(
         `https://www.pitlanetravel.com/guides/${HUB}/${page.slug}`
       )

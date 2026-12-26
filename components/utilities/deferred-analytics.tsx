@@ -13,6 +13,14 @@ export const PostHogPageview = dynamic(
   { ssr: false }
 )
 
+export const OutboundLinkTracker = dynamic(
+  () =>
+    import("@/components/utilities/analytics/outbound-link-tracker").then(
+      mod => mod.OutboundLinkTracker
+    ),
+  { ssr: false }
+)
+
 export const PostHogUserIdentify = dynamic(
   () =>
     import("@/components/utilities/posthog/posthog-user-identity").then(

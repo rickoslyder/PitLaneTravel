@@ -12,6 +12,7 @@
  */
 
 import {
+  RACE_CARD_MAPS,
   RACE_CARD_PHOTOS,
   type RaceCardPhotoHero
 } from "@/data/race-card-photos"
@@ -38,6 +39,12 @@ export type RaceImageCredit = {
   authorUrl?: string
   /** A publication date to cite instead of a licence, where the source asks. */
   creditDate?: string
+  /**
+   * Set when the card shows a map drawing from OpenStreetMap data rather than
+   * a photograph. `author` is then the data holder and `commonsUrl` its
+   * copyright page, and the credit reads "Map data ©", never "Photo:".
+   */
+  kind?: "map"
 }
 
 /**
@@ -57,7 +64,8 @@ export function raceCardPhotoCredit(photo: RaceImageCredit): RaceImageCredit {
     commonsUrl: photo.commonsUrl,
     ...(photo.sourceName ? { sourceName: photo.sourceName } : {}),
     ...(photo.authorUrl ? { authorUrl: photo.authorUrl } : {}),
-    ...(photo.creditDate ? { creditDate: photo.creditDate } : {})
+    ...(photo.creditDate ? { creditDate: photo.creditDate } : {}),
+    ...(photo.kind ? { kind: photo.kind } : {})
   }
 }
 
@@ -80,8 +88,8 @@ export type RaceSeriesImageOverride = {
  * Licensed photographs for races that must not use the Formula 1 venue photo.
  * One row per race. The files live on this site.
  */
-export const RACE_SERIES_IMAGE_OVERRIDES: readonly RaceSeriesImageOverride[] =
-  RACE_CARD_PHOTOS.flatMap(photo => {
+export const RACE_SERIES_IMAGE_OVERRIDES: readonly RaceSeriesImageOverride[] = [
+  ...RACE_CARD_PHOTOS.flatMap(photo => {
     const credit = raceCardPhotoCredit(photo)
     return photo.races.map(race => ({
       raceSlug: race.slug,
@@ -90,7 +98,25 @@ export const RACE_SERIES_IMAGE_OVERRIDES: readonly RaceSeriesImageOverride[] =
       credit,
       ...(photo.hero ? { hero: photo.hero } : {})
     }))
+  }),
+  // Locator maps, for races with no free-licence photograph of the venue.
+  ...RACE_CARD_MAPS.flatMap(map => {
+    const credit: RaceImageCredit = {
+      author: map.credit.holder,
+      licence: map.credit.licence,
+      licenceUrl: map.credit.licenceUrl,
+      commonsUrl: map.credit.holderUrl,
+      sourceName: "OpenStreetMap",
+      kind: "map"
+    }
+    return map.races.map(race => ({
+      raceSlug: race.slug,
+      imageUrl: map.src,
+      alt: map.alt,
+      credit
+    }))
   })
+]
 
 /**
  * Credits for Formula 1 venue photos stored in `circuits.image_url`, keyed by
@@ -307,6 +333,56 @@ export function raceCardImage(
       alt: described
     }
   }
+}
+
+/**
+ * Hosted card photographs whose subject is cars, riders or drivers rather than
+ * the venue. Everything not listed is a venue photograph. Surfaces that show
+ * venue photos only (the home race shelf) leave these out.
+ */
+const RACE_ACTION_SHOTS: ReadonlySet<string> = new Set(
+  [
+    "bahrain-formula-1",
+    "bahrain-wec-race-2022",
+    "bahrain-wec-start-2022",
+    "baku-formula-1",
+    "barcelona-formula-1",
+    "buriram-motogp",
+    "catalunya-motogp",
+    "assen-motogp",
+    "chang-circuit-track-view-2018",
+    "cota-motogp",
+    "imola-formula-1",
+    "interlagos-formula-1",
+    "istanbul-park-formula-1",
+    "las-vegas-formula-1",
+    "lusail-motogp",
+    "lusail-sunset-floodlights-2021",
+    "mexico-city-formula-e",
+    "monza-formula-1",
+    "montreal-formula-1",
+    "portimao-motogp",
+    "red-bull-ring-formula-1",
+    "red-bull-ring-motogp",
+    "sepang-motogp-2014-pack",
+    "shanghai-formula-1",
+    "silverstone-formula-1",
+    "silverstone-motogp",
+    "spa-wec-hypercar-start-2024",
+    "suzuka-formula-1",
+    "yas-marina-formula-1-night"
+  ].map(name => `/images/race-cards/${name}.webp`)
+)
+
+export type RaceCardPhotoKind = "venue" | "action" | "map"
+
+const RACE_MAP_FILES: ReadonlySet<string> = new Set(
+  RACE_CARD_MAPS.map(map => map.src)
+)
+
+export function raceCardPhotoKind(src: string): RaceCardPhotoKind {
+  if (RACE_MAP_FILES.has(src)) return "map"
+  return RACE_ACTION_SHOTS.has(src) ? "action" : "venue"
 }
 
 /** First card that can paint a series-correct photo. Designed cards are skipped. */

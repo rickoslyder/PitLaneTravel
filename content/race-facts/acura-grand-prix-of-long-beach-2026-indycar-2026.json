@@ -12,35 +12,40 @@
       "start_local": "2026-04-17T15:00:00-07:00",
       "start_utc": "2026-04-17T22:00:00Z",
       "tz": "America/Los_Angeles",
-      "source_url": "https://www.indycar.com/Schedule/2026/Long-Beach"
+      "source_url": "https://www.indycar.com/Schedule/2026/Long-Beach",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Practice 2",
       "start_local": "2026-04-18T10:30:00-07:00",
       "start_utc": "2026-04-18T17:30:00Z",
       "tz": "America/Los_Angeles",
-      "source_url": "https://www.indycar.com/Schedule/2026/Long-Beach"
+      "source_url": "https://www.indycar.com/Schedule/2026/Long-Beach",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifying",
       "start_local": "2026-04-18T15:30:00-07:00",
       "start_utc": "2026-04-18T22:30:00Z",
       "tz": "America/Los_Angeles",
-      "source_url": "https://www.indycar.com/Schedule/2026/Long-Beach"
+      "source_url": "https://www.indycar.com/Schedule/2026/Long-Beach",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Warmup",
       "start_local": "2026-04-19T10:00:00-07:00",
       "start_utc": "2026-04-19T17:00:00Z",
       "tz": "America/Los_Angeles",
-      "source_url": "https://www.indycar.com/Schedule/2026/Long-Beach"
+      "source_url": "https://www.indycar.com/Schedule/2026/Long-Beach",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Race",
       "start_local": "2026-04-19T14:30:00-07:00",
       "start_utc": "2026-04-19T21:30:00Z",
       "tz": "America/Los_Angeles",
-      "source_url": "https://www.indycar.com/Schedule/2026/Long-Beach"
+      "source_url": "https://www.indycar.com/Schedule/2026/Long-Beach",
+      "checked_on": "2026-11-29"
     }
   ],
   "results": {

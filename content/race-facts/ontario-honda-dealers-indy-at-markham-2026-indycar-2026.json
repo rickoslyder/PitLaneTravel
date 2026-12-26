@@ -12,42 +12,48 @@
       "start_local": "2026-08-15T10:00:00-04:00",
       "start_utc": "2026-08-15T14:00:00Z",
       "tz": "America/Toronto",
-      "source_url": "https://www.indycar.com/Schedule/2026/Markham"
+      "source_url": "https://www.indycar.com/Schedule/2026/Markham",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Practice 2",
       "start_local": "2026-08-15T14:30:00-04:00",
       "start_utc": "2026-08-15T18:30:00Z",
       "tz": "America/Toronto",
-      "source_url": "https://www.indycar.com/Schedule/2026/Markham"
+      "source_url": "https://www.indycar.com/Schedule/2026/Markham",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifying",
       "start_local": "2026-08-15T18:30:00-04:00",
       "start_utc": "2026-08-15T22:30:00Z",
       "tz": "America/Toronto",
-      "source_url": "https://www.indycar.com/Schedule/2026/Markham"
+      "source_url": "https://www.indycar.com/Schedule/2026/Markham",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifying",
       "start_local": "2026-08-15T19:00:00-04:00",
       "start_utc": "2026-08-15T23:00:00Z",
       "tz": "America/Toronto",
-      "source_url": "https://www.indycar.com/Schedule/2026/Markham"
+      "source_url": "https://www.indycar.com/Schedule/2026/Markham",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Warmup",
       "start_local": "2026-08-16T08:30:00-04:00",
       "start_utc": "2026-08-16T12:30:00Z",
       "tz": "America/Toronto",
-      "source_url": "https://www.indycar.com/Schedule/2026/Markham"
+      "source_url": "https://www.indycar.com/Schedule/2026/Markham",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Race",
       "start_local": "2026-08-16T12:00:00-04:00",
       "start_utc": "2026-08-16T16:00:00Z",
       "tz": "America/Toronto",
-      "source_url": "https://www.indycar.com/Schedule/2026/Markham"
+      "source_url": "https://www.indycar.com/Schedule/2026/Markham",
+      "checked_on": "2026-11-29"
     }
   ],
   "results": {

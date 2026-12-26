@@ -87,6 +87,31 @@ describe("during next build", () => {
     expect(query).toHaveBeenCalledTimes(2)
   })
 
+  it("runs a lazy query builder once even though the read is raced and guarded", async () => {
+    const { buildOnce } = await load()
+    // Like a Drizzle query builder: nothing runs until `.then()` is called,
+    // and every `.then()` (so every `.catch()`) runs the query again.
+    let executions = 0
+    const lazyQuery = () => {
+      const builder = {
+        then(
+          onFulfilled?: ((value: Row[]) => unknown) | null,
+          onRejected?: ((reason: unknown) => unknown) | null
+        ) {
+          executions += 1
+          return Promise.resolve(ROWS).then(onFulfilled, onRejected)
+        },
+        catch(onRejected?: ((reason: unknown) => unknown) | null) {
+          return builder.then(undefined, onRejected)
+        }
+      }
+      return builder as unknown as Promise<Row[]>
+    }
+
+    await expect(buildOnce("lazy-rows", lazyQuery)).resolves.toEqual(ROWS)
+    expect(executions).toBe(1)
+  })
+
   it("reads a child table once for every parent", async () => {
     const { rowsForParent } = await load()
     const loadAll = vi.fn(async () => ROWS)
@@ -161,7 +186,7 @@ describe("outside the build", () => {
     vi.stubEnv("NEXT_PHASE", "phase-production-server")
   })
 
-  it("runs every read and queries one parent's rows", async () => {
+  it("passes build sharing through, queries one parent's rows, and shares only running public reads", async () => {
     const { buildOnce, rowsForParent, cachedPublicRead } = await load()
     const query = vi.fn(async () => ROWS)
     await Promise.all([buildOnce("rows", query), buildOnce("rows", query)])
@@ -184,7 +209,12 @@ describe("outside the build", () => {
     const read = cachedPublicRead(fresh, ["public", "fresh"], {
       tags: ["races"]
     })
+    // Concurrent request-time reads of one key share the running query (so a
+    // burst of requests does not multiply it); a read that has settled is not
+    // kept, so the next request reads again.
     await Promise.all([read(), read()])
+    expect(fresh).toHaveBeenCalledTimes(1)
+    await read()
     expect(fresh).toHaveBeenCalledTimes(2)
   })
 })

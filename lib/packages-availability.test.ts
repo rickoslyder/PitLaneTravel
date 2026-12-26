@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 vi.mock("server-only", () => ({}))
 vi.mock("next/cache", () => ({
@@ -77,20 +77,26 @@ describe("computePackagesAvailability", () => {
   })
 
   it("ignores series other than F1 and MotoGP", () => {
-    const result = computePackagesAvailability([row({ seriesSlug: "wec" })], now)
+    const result = computePackagesAvailability(
+      [row({ seriesSlug: "wec" })],
+      now
+    )
     expect(result.siteWide).toBe(false)
   })
 
   it("counts only packages without flights when option (a) is on", () => {
     const opts = { excludeFlightPackages: true, requireF1AndMotoGP: false }
     expect(
-      computePackagesAvailability([row({ includesFlights: true })], now, opts).siteWide
+      computePackagesAvailability([row({ includesFlights: true })], now, opts)
+        .siteWide
     ).toBe(false)
     expect(
-      computePackagesAvailability([row({ includesFlights: null })], now, opts).siteWide
+      computePackagesAvailability([row({ includesFlights: null })], now, opts)
+        .siteWide
     ).toBe(false)
     expect(
-      computePackagesAvailability([row({ includesFlights: false })], now, opts).siteWide
+      computePackagesAvailability([row({ includesFlights: false })], now, opts)
+        .siteWide
     ).toBe(true)
   })
 
@@ -125,5 +131,51 @@ describe("getPackagesAvailability", () => {
     const result = await getPackagesAvailability()
     expect(result.siteWide).toBe(false)
     expect(result.byRace("race-f1")).toBe(false)
+  })
+})
+
+describe("getPackagesAvailability during next build", () => {
+  beforeEach(() => {
+    vi.spyOn(console, "error").mockImplementation(() => {})
+  })
+
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
+
+  it("throws a named error instead of publishing the no-packages variant", async () => {
+    vi.stubEnv("NEXT_PHASE", "phase-production-build")
+
+    await expect(getPackagesAvailability()).rejects.toMatchObject({
+      name: "DataLoaderError",
+      loader: "getPackagesAvailability"
+    })
+  })
+
+  it("still fails closed on the disposable CI database", async () => {
+    vi.stubEnv("NEXT_PHASE", "phase-production-build")
+    vi.stubEnv("CI", "true")
+    vi.stubEnv("VERCEL", "")
+    vi.stubEnv(
+      "DATABASE_URL",
+      "postgresql://postgres@127.0.0.1:5432/pitlane_ci"
+    )
+
+    const result = await getPackagesAvailability()
+    expect(result.siteWide).toBe(false)
+  })
+
+  it("throws on Vercel, where CI is also set", async () => {
+    vi.stubEnv("NEXT_PHASE", "phase-production-build")
+    vi.stubEnv("CI", "true")
+    vi.stubEnv("VERCEL", "1")
+    vi.stubEnv(
+      "DATABASE_URL",
+      "postgresql://postgres@127.0.0.1:5432/pitlane_ci"
+    )
+
+    await expect(getPackagesAvailability()).rejects.toMatchObject({
+      name: "DataLoaderError"
+    })
   })
 })

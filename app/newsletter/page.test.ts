@@ -194,7 +194,7 @@ describe("/newsletter landing page", () => {
       "lib/sitemap-routes.ts",
       "components/header.tsx",
       "components/site-footer.tsx",
-      "components/CtaSection.tsx"
+      "components/home/compare-cta.tsx"
     ]) {
       const source = readFileSync(path.join(root, relPath), "utf8")
       expect(source, `${relPath} must not reference /newsletter`).not.toMatch(

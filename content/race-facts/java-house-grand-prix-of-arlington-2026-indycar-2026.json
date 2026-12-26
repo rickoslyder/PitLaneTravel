@@ -12,35 +12,40 @@
       "start_local": "2026-03-13T15:00:00-05:00",
       "start_utc": "2026-03-13T20:00:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Arlington"
+      "source_url": "https://www.indycar.com/Schedule/2026/Arlington",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Practice 2",
       "start_local": "2026-03-14T08:30:00-05:00",
       "start_utc": "2026-03-14T13:30:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Arlington"
+      "source_url": "https://www.indycar.com/Schedule/2026/Arlington",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifications",
       "start_local": "2026-03-14T13:30:00-05:00",
       "start_utc": "2026-03-14T18:30:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Arlington"
+      "source_url": "https://www.indycar.com/Schedule/2026/Arlington",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Warmup",
       "start_local": "2026-03-15T08:30:00-05:00",
       "start_utc": "2026-03-15T13:30:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Arlington"
+      "source_url": "https://www.indycar.com/Schedule/2026/Arlington",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Race",
       "start_local": "2026-03-15T10:30:00-05:00",
       "start_utc": "2026-03-15T15:30:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Arlington"
+      "source_url": "https://www.indycar.com/Schedule/2026/Arlington",
+      "checked_on": "2026-11-29"
     }
   ],
   "results": {

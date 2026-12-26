@@ -13,6 +13,8 @@ export type RaceFactsSession = {
   start_utc: string
   tz: string
   source_url?: string | null
+  /** `yyyy-MM-dd` the session time was last checked against `source_url`. */
+  checked_on: string
   status?: RaceFactsSessionStatus | string | null
 }
 

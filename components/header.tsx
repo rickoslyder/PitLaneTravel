@@ -23,6 +23,16 @@ import { isScrolledFromTop } from "@/lib/scroll-signals"
 import { activePrimaryHref, primaryNav } from "@/lib/site-nav"
 import { usePathname } from "next/navigation"
 
+/** Widths are the measured Sign up button, and Log in plus Sign up from 1024px. */
+const AUTH_SLOT_CSS = `
+[data-auth-slot]{display:grid;align-items:center;justify-items:end;height:2.75rem}
+[data-auth-slot-placeholder]{display:block;grid-area:1/1;height:2.75rem;width:4.65625rem}
+[data-auth-slot-content]{display:flex;align-items:center;gap:.5rem;grid-area:1/1}
+@media (min-width:640px){[data-auth-slot-placeholder]{width:5.15625rem}}
+@media (min-width:1024px){[data-auth-slot-placeholder]{width:11.65rem}[data-auth-slot-content]{gap:1rem}}
+@media (max-width:359px){[data-auth-slot]{margin-right:-.5rem}[data-auth-slot-placeholder]{display:none}}
+`
+
 export default function Header() {
   const links = primaryNav
   const pathname = usePathname()
@@ -68,7 +78,42 @@ export default function Header() {
 
     panel.querySelector<HTMLElement>("a[href], button:not([disabled])")?.focus()
 
+    const focusables = () => {
+      const items: HTMLElement[] = []
+      if (toggle && toggle.getClientRects().length > 0) items.push(toggle)
+      panel
+        .querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+        .forEach(el => {
+          if (el.getClientRects().length > 0 && !el.closest("[inert]")) {
+            items.push(el)
+          }
+        })
+      return items
+    }
+
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Tab") {
+        // Keep Tab / Shift+Tab cycling between the close button and the
+        // menu's own links and buttons instead of leaving the page.
+        const items = focusables()
+        if (items.length === 0) return
+        const first = items[0]
+        const last = items[items.length - 1]
+        const active = document.activeElement
+        const index = items.indexOf(active as HTMLElement)
+        if (event.shiftKey) {
+          if (index <= 0) {
+            event.preventDefault()
+            last.focus()
+          }
+        } else if (index === -1 || index === items.length - 1) {
+          event.preventDefault()
+          first.focus()
+        }
+        return
+      }
       if (event.key !== "Escape") return
       event.preventDefault()
       setIsMenuOpen(false)
@@ -109,17 +154,16 @@ export default function Header() {
   return (
     <header
       data-site-header=""
-      className={`sticky top-0 z-50 transition-colors ${
-        isScrolled
-          ? "bg-background/80 shadow-sm backdrop-blur-sm"
-          : "bg-background"
+      data-scrolled={isScrolled ? "" : undefined}
+      className={`site-header sticky top-0 z-50 transition-colors ${
+        isScrolled ? "shadow-sm" : "bg-background"
       }`}
     >
       <div className="max-w-page px-gutter mx-auto flex h-[var(--site-header-height)] items-center justify-between">
         <div className="flex min-w-0 items-center">
           <Link
             href="/"
-            className="flex min-w-0 items-center gap-2 hover:opacity-80"
+            className="flex min-h-11 min-w-0 items-center gap-2 hover:opacity-80"
           >
             <Flag
               aria-hidden="true"
@@ -145,71 +189,79 @@ export default function Header() {
               key={link.href}
               href={link.href}
               aria-current={activeHref === link.href ? "page" : undefined}
-              className="aria-[current=page]:bg-secondary whitespace-nowrap rounded-full px-2 py-1 text-sm hover:opacity-80 lg:px-3 lg:text-base"
+              className="aria-[current=page]:bg-secondary inline-flex h-11 min-w-11 items-center justify-center whitespace-nowrap rounded-full px-2 text-sm hover:opacity-80 lg:px-3 lg:text-base"
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        <div className="flex h-9 items-center gap-2 lg:gap-4">
+        <div className="flex h-11 items-center gap-2 lg:gap-4">
           <ThemeSwitcher />
 
-          {hasMounted && (
-            <>
-              <SignedOut>
-                <div className="hidden lg:block">
-                  <SignInButton>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="text-sm lg:text-base"
-                    >
-                      Login
+          {/* The auth slot keeps its width from the first render. The server
+              HTML and the first client render hold an empty placeholder of the
+              same size as the Sign up button (Log in and Sign up from 1024px),
+              so the theme and menu buttons do not move when Clerk loads and the
+              real buttons mount. Under 360px the Sign up button is hidden, so
+              the slot is empty and a negative margin cancels its flex gap.
+              The slot's rules are inline, not utility classes: /races loads
+              its full stylesheet after first paint, and the width has to be in
+              place before then. */}
+          <style>{AUTH_SLOT_CSS}</style>
+          <div data-auth-slot="">
+            <span aria-hidden="true" data-auth-slot-placeholder="" />
+            {hasMounted && (
+              <div data-auth-slot-content="">
+                <SignedOut>
+                  <div className="hidden lg:block">
+                    <SignInButton>
+                      <Button
+                        variant="outline"
+                        className="h-11 px-4 text-sm lg:text-base"
+                      >
+                        Log in
+                      </Button>
+                    </SignInButton>
+                  </div>
+
+                  <SignUpButton>
+                    <Button className="bg-foreground text-background hover:bg-foreground/90 hover:text-background h-11 whitespace-nowrap px-3 text-sm max-[359px]:hidden sm:px-4 lg:text-base">
+                      Sign up
                     </Button>
-                  </SignInButton>
-                </div>
+                  </SignUpButton>
+                </SignedOut>
 
-                <SignUpButton>
-                  <Button
-                    className="bg-foreground text-background hover:bg-foreground/90 hover:text-background whitespace-nowrap text-sm lg:text-base"
-                    size="sm"
-                  >
-                    Sign Up
-                  </Button>
-                </SignUpButton>
-              </SignedOut>
-
-              <SignedIn>
-                <UserButton>
-                  <UserButton.MenuItems>
-                    <UserButton.Link
-                      label="My Trips"
-                      href="/trips"
-                      labelIcon={<Calendar className="size-4" />}
-                    />
-                    <UserButton.Link
-                      label="Trip Budget"
-                      href="/budget"
-                      labelIcon={<Wallet className="size-4" />}
-                    />
-                  </UserButton.MenuItems>
-                </UserButton>
-              </SignedIn>
-            </>
-          )}
+                <SignedIn>
+                  <UserButton>
+                    <UserButton.MenuItems>
+                      <UserButton.Link
+                        label="My Trips"
+                        href="/trips"
+                        labelIcon={<Calendar className="size-4" />}
+                      />
+                      <UserButton.Link
+                        label="Trip Budget"
+                        href="/budget"
+                        labelIcon={<Wallet className="size-4" />}
+                      />
+                    </UserButton.MenuItems>
+                  </UserButton>
+                </SignedIn>
+              </div>
+            )}
+          </div>
 
           <div className="lg:hidden">
             <Button
               ref={menuButtonRef}
               type="button"
               variant="ghost"
-              size="sm"
               onClick={toggleMenu}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-nav"
-              aria-label="Menu"
-              className="p-1 sm:p-2"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              className="size-11 p-0"
             >
               {isMenuOpen ? (
                 <X className="size-5 sm:size-6" />
@@ -227,38 +279,34 @@ export default function Header() {
           aria-label="Primary"
           className="bg-background fixed inset-0 top-[var(--site-header-height)] lg:hidden"
         >
-          <ul className="max-w-page mx-auto space-y-4 p-6">
-            <li>
-              <Link
-                href="/"
-                className="hover:text-primary/80 block text-lg font-medium"
-                onClick={toggleMenu}
-              >
-                Home
-              </Link>
-            </li>
+          <ul className="max-w-page px-gutter mx-auto pt-2">
             {links.map(link => (
-              <li key={link.href}>
+              <li key={link.href} className="border-b">
                 <Link
                   href={link.href}
                   aria-current={activeHref === link.href ? "page" : undefined}
-                  className="hover:text-primary/80 block text-lg font-medium aria-[current=page]:underline aria-[current=page]:underline-offset-4"
+                  className="hover:text-primary/80 flex h-12 items-center text-lg font-medium aria-[current=page]:underline aria-[current=page]:underline-offset-4"
                   onClick={toggleMenu}
                 >
                   {link.label}
                 </Link>
               </li>
             ))}
-            <SignedOut>
-              <li className="pt-4 sm:hidden">
-                <SignInButton>
-                  <Button variant="outline" className="w-full">
-                    Login
-                  </Button>
-                </SignInButton>
-              </li>
-            </SignedOut>
           </ul>
+          <SignedOut>
+            <div className="max-w-page px-gutter mx-auto flex gap-3 pt-4">
+              <SignInButton>
+                <Button variant="outline" className="h-11 flex-1">
+                  Log in
+                </Button>
+              </SignInButton>
+              <SignUpButton>
+                <Button className="bg-foreground text-background hover:bg-foreground/90 hover:text-background h-11 flex-1">
+                  Sign up
+                </Button>
+              </SignUpButton>
+            </div>
+          </SignedOut>
         </nav>
       )}
     </header>

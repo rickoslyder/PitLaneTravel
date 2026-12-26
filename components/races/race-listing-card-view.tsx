@@ -62,8 +62,18 @@ export type ListingCardModel = {
   fallbackAlt?: string | null
 }
 
+/**
+ * One calm treatment for every card action: outlined, at least 44px tall.
+ * A column of filled buttons repeats the same weight on every card, so
+ * "Find tickets" leads by its place in the stack and its label, not a fill.
+ */
+const ctaClass = cn(
+  buttonVariants({ variant: "outline" }),
+  "race-listing-cta min-h-11 w-full"
+)
+const primaryCtaClass = cn(ctaClass, "font-semibold")
+
 function ListingCtas({ model }: { model: ListingCardModel }) {
-  const width = "w-full"
   if (model.listingState === "listed") {
     return (
       <div
@@ -71,14 +81,14 @@ function ListingCtas({ model }: { model: ListingCardModel }) {
         data-race-card-ctas=""
       >
         <a
-          className={cn(buttonVariants(), width)}
+          className={primaryCtaClass}
           href={`${model.href}?tab=tickets`}
           aria-label={findTicketsAccessibleName(model.name)}
         >
           {RACE_TICKETS_CTA}
         </a>
         <a
-          className={cn(buttonVariants({ variant: "outline" }), width)}
+          className={ctaClass}
           href={`${model.href}?tab=travel`}
           aria-label={planYourTripAccessibleName(model.name)}
         >
@@ -94,7 +104,7 @@ function ListingCtas({ model }: { model: ListingCardModel }) {
         data-race-card-ctas=""
       >
         <a
-          className={cn(buttonVariants(), width)}
+          className={primaryCtaClass}
           href={`${model.href}?tab=travel`}
           aria-label={planYourTripAccessibleName(model.name)}
         >
@@ -117,10 +127,7 @@ function ListingCtas({ model }: { model: ListingCardModel }) {
   return (
     <div className="race-listing-ctas flex w-full">
       <a
-        className={cn(
-          buttonVariants({ variant: model.cancelled ? "outline" : "default" }),
-          width
-        )}
+        className={model.cancelled ? ctaClass : primaryCtaClass}
         href={model.href}
       >
         View Details
@@ -147,6 +154,7 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
         <SeriesBadge
           label={model.seriesLabel}
           accentColor={model.seriesColor}
+          neutral
         />
       ) : null}
       {model.cancelled ? (

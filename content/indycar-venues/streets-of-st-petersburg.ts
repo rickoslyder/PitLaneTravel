@@ -194,7 +194,7 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         paragraphs: [
           "The IndyCar season opens on the streets of downtown St. Petersburg, Florida, on March 5–7, 2027. Race day is Sunday, March 7. The circuit is a temporary street circuit that includes a stretch of Albert Whitted Airport runway.",
-          "Palou won the 2026 race by 12.4948 seconds, the largest winning margin in 23 editions. Only three-day tickets are listed so far, and the session times are not published yet."
+          "Palou won the 2026 race by 12.4948 seconds, the largest winning margin in 23 editions. Only three-day tickets are on sale so far, and single-day tickets go on sale January 7, 2027. The session times are not published yet."
         ]
       }
     ]
@@ -243,7 +243,7 @@ const RACE_PAGE: IndyCarRacePage = {
         wide: true,
         sourceUrl: TICKET_OPTIONS
       },
-      { label: "Single-day tickets", text: "Not listed yet" },
+      { label: "Single-day tickets", text: "Go on sale January 7, 2027", sourceUrl: TICKET_OPTIONS },
       {
         label: "Paddock",
         text: "From US$55 for a single day",
@@ -348,7 +348,7 @@ const RACE_PAGE: IndyCarRacePage = {
         paragraphs: [
           {
             lead: "Single-day tickets:",
-            text: "Not listed yet. Only three-day tickets are on the ticket page."
+            text: "Go on sale January 7, 2027. Only three-day tickets are on the ticket page so far."
           }
         ]
       },
@@ -577,7 +577,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "Is there a single-day ticket?",
       answer:
-        "Not listed yet. Only three-day tickets are on the ticket page. Paddock passes come in single-day, two-day and three-day versions."
+        "Not on sale yet. Single-day tickets go on sale January 7, 2027, and only three-day tickets are on the ticket page so far. Paddock passes come in single-day, two-day and three-day versions."
     },
     {
       question: "Can I bring a cooler or a folding chair?",
@@ -1000,8 +1000,7 @@ const TEMPLATE: IndyCarTemplate = {
     {
       icon: "ticket",
       label: "Single-day tickets",
-      value: "Not listed yet",
-      state: "pending"
+      value: "Go on sale January 7, 2027"
     },
     {
       icon: "ticket",
@@ -1069,7 +1068,7 @@ const TEMPLATE: IndyCarTemplate = {
       title: "Single-day ticket",
       price: null,
       blankReason: "not_on_sale",
-      summary: "Not listed yet. Only three-day tickets are on the ticket page.",
+      summary: "Go on sale January 7, 2027. Only three-day tickets are on the ticket page so far.",
       includes: []
     }
   ],

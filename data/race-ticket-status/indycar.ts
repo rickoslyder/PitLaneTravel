@@ -18,9 +18,12 @@ export const INDYCAR_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "grand-prix-of-st-petersburg-2027-indycar-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON_INDY_2027,
+    checkedOn: "2026-12-15",
     sellerUrl: "https://www.gpstpete.com/buy-tickets/ticket-options",
-    sellerName: "Firestone Grand Prix of St. Petersburg ticket page"
+    sellerName: "Firestone Grand Prix of St. Petersburg ticket page",
+    singleDayOnSaleDate: "2027-01-07",
+    singleDayOnSaleSourceUrl:
+      "https://www.gpstpete.com/buy-tickets/ticket-options"
   },
   "indy-grand-prix-at-barber-2027-indycar-2027": {
     status: "on_sale",
@@ -108,16 +111,16 @@ export const INDYCAR_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "milwaukee-mile-race-1-2027-indycar-2027": {
     status: "coming_soon",
-    checkedOn: CHECKED_ON_STORES,
+    checkedOn: "2026-12-21",
     label: "Not on sale yet (public sale opens February 19, 2027)",
-    sellerUrl: "https://wistatefair.com/wsfp/event/indycar-weekend",
+    sellerUrl: "https://wistatefair.com/wsfp/indycar-weekend-ticket-schedule/",
     sellerName: "Wisconsin State Fair Park"
   },
   "milwaukee-mile-race-2-2027-indycar-2027": {
     status: "coming_soon",
-    checkedOn: CHECKED_ON_STORES,
+    checkedOn: "2026-12-21",
     label: "Not on sale yet (public sale opens February 19, 2027)",
-    sellerUrl: "https://wistatefair.com/wsfp/event/indycar-weekend",
+    sellerUrl: "https://wistatefair.com/wsfp/indycar-weekend-ticket-schedule/",
     sellerName: "Wisconsin State Fair Park"
   }
 }
