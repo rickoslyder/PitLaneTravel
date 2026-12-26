@@ -9,6 +9,8 @@ export type AnalyticsEventVendors = {
   capture: (event: string, properties?: Record<string, unknown>) => void
   identify: (distinctId: string) => void
   reset: () => void
+  /** True when PostHog has already tied this browser to a signed-in person. */
+  isIdentified: () => boolean
   optInCapturing: (options: { captureEventName: false }) => void
 }
 
@@ -20,6 +22,7 @@ export type AnalyticsEventGuards = {
   ) => boolean
   identifyPostHog: (distinctId: string) => boolean
   resetPostHog: () => boolean
+  resetPostHogIfIdentified: () => boolean
 }
 
 function runIfGranted(isGranted: () => boolean, run: () => void): boolean {
@@ -58,6 +61,21 @@ export function createAnalyticsEventGuards(
         deps.reset()
         deps.optInCapturing({ captureEventName: false })
       })
+    },
+    // A reset mints a new distinct_id and session id. Run it for an
+    // anonymous visitor and every page load becomes a new person, so reset only
+    // on a real sign-out: the browser is identified but nobody is signed in.
+    resetPostHogIfIdentified() {
+      let didReset = false
+      const ran = runIfGranted(deps.isGranted, () => {
+        if (!deps.isIdentified()) {
+          return
+        }
+        deps.reset()
+        deps.optInCapturing({ captureEventName: false })
+        didReset = true
+      })
+      return ran && didReset
     }
   }
 }
@@ -75,6 +93,10 @@ const defaultGuards = createAnalyticsEventGuards({
   },
   reset() {
     posthog.reset()
+  },
+  isIdentified() {
+    // https://posthog.com/docs/references/posthog-js#get_property
+    return posthog.get_property("$user_state") === "identified"
   },
   optInCapturing(options) {
     posthog.opt_in_capturing(options)
@@ -98,4 +120,8 @@ export function identifyPostHog(distinctId: string): boolean {
 
 export function resetPostHog(): boolean {
   return defaultGuards.resetPostHog()
+}
+
+export function resetPostHogIfIdentified(): boolean {
+  return defaultGuards.resetPostHogIfIdentified()
 }

@@ -11,6 +11,8 @@ import type { TicketListingState } from "./tickets/ticket-availability"
 import type { TicketData } from "./tickets/use-tickets"
 import { SelectRaceHistory } from "@/db/schema/race-history-schema"
 import { captureAnalyticsEvent } from "@/lib/analytics/capture"
+import { raceAnalyticsContext } from "@/lib/analytics/race-context"
+import { RaceAnalyticsProvider } from "./race-analytics-context"
 import { useAnalyticsConsent } from "@/lib/analytics-consent"
 import { cn } from "@/lib/utils"
 import {
@@ -271,8 +273,13 @@ export function RaceDetailsPage({
     if (consent !== "granted") {
       return
     }
-    captureAnalyticsEvent({ event: "race viewed" })
-  }, [consent])
+    captureAnalyticsEvent({
+      event: "race viewed",
+      ...raceAnalyticsContext(race)
+    })
+    // One event per race page view; the race object is stable for this page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [consent, race.id])
 
   const circuitName = race.circuit?.name
   const ticketsClosedNotice = cancelled ? (
@@ -421,280 +428,116 @@ export function RaceDetailsPage({
       : null
 
   return (
-    <div
-      className={cn(
-        "rg-page w-full min-w-0 overflow-x-clip",
-        showHero && "min-h-screen"
-      )}
-      role="region"
-      aria-label={`${race.name} details`}
-      data-lean={lean ? "" : undefined}
+    <RaceAnalyticsProvider
+      value={{
+        race_slug: race.slug || undefined,
+        series: race.series?.slug || undefined
+      }}
     >
-      <Announcer ref={announcerRef} />
-      <OpenOnHash />
-      <ProgressIndicator />
+      <div
+        className={cn(
+          "rg-page w-full min-w-0 overflow-x-clip",
+          showHero && "min-h-screen"
+        )}
+        role="region"
+        aria-label={`${race.name} details`}
+        data-lean={lean ? "" : undefined}
+        data-analytics-series={race.series?.slug || undefined}
+        data-analytics-race-slug={race.slug || undefined}
+      >
+        <Announcer ref={announcerRef} />
+        <OpenOnHash />
+        <ProgressIndicator />
 
-      {showHero ? (
-        <RaceHero
-          race={race}
-          userId={userId}
-          existingTripId={existingTripId}
-          ticketListings={ticketListings}
-          finishedRaceFollowOn={finishedRaceFollowOn}
-        />
-      ) : null}
+        {showHero ? (
+          <RaceHero
+            race={race}
+            userId={userId}
+            existingTripId={existingTripId}
+            ticketListings={ticketListings}
+            finishedRaceFollowOn={finishedRaceFollowOn}
+          />
+        ) : null}
 
-      {coverage && coverageBadgeHasPositive(coverage) && (
-        <div className="max-w-page px-gutter mx-auto w-full pt-6">
-          <div className="space-y-2">
-            <CoverageBadge summary={coverage} positiveOnly />
-            <FreshnessNote summary={coverage} />
+        {coverage && coverageBadgeHasPositive(coverage) && (
+          <div className="max-w-page px-gutter mx-auto w-full pt-6">
+            <div className="space-y-2">
+              <CoverageBadge summary={coverage} positiveOnly />
+              <FreshnessNote summary={coverage} />
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {cancelled && (
-        <div className="max-w-page px-gutter mx-auto w-full pt-6">
-          <div
-            role="status"
-            className="border-destructive/30 bg-destructive/10 text-destructive dark:border-destructive dark:bg-destructive dark:text-destructive-foreground rounded-lg border p-4 text-sm"
-          >
-            <p className="font-semibold">This race has been cancelled.</p>
-            <p className="mt-1">
-              {race.cancellation_reason
-                ? formatDayFirstDatesInText(race.cancellation_reason)
-                : "This event is not taking place. Check the calendar for the rest of the season."}
-            </p>
-          </div>
-        </div>
-      )}
-
-      <RaceCrossNote slug={race.slug} />
-
-      {race.slug === ABU_DHABI_2026_RACE_SLUG ? <AbuDhabi2026PostRace /> : null}
-
-      {indyCarGuide ? (
-        <IndyCarRaceSummary
-          seriesSlug={race.series?.slug}
-          season={race.season}
-          circuitHubPath={circuitName ? circuitHubPath(circuitName) : null}
-          raceName={race.name}
-          raceSlug={race.slug}
-          coordinates={{
-            latitude: race.circuit?.latitude,
-            longitude: race.circuit?.longitude
-          }}
-          closed={finished || cancelled}
-          raceDate={race.date}
-          stay={stay}
-          navCta={navCta}
-          ticketNotice={ticketsClosedNotice}
-          ticketRows={
-            hasTicketRows && !finished && !cancelled ? (
-              <TicketSection race={race} tickets={tickets} embedded />
-            ) : null
-          }
-          seatingLink={
-            grandstandHref ? (
-              <WhereToSit href={grandstandHref} circuitName={circuitName} />
-            ) : null
-          }
-          fanTips={fanTips}
-          sessions={raceFacts?.sessions}
-          extraSections={{
-            essentials: companion,
-            glance: (
-              <>
-                {keyFacts}
-                {guideSlug ? (
-                  <p className="pt-4">
-                    <Link
-                      href={`/guides/${guideSlug}`}
-                      className="text-sm font-medium underline underline-offset-4"
-                    >
-                      Read the guide
-                    </Link>
-                  </p>
-                ) : null}
-              </>
-            ),
-            seats: parts.history,
-            travel: cancelled ? null : (
-              <>
-                <RaceTravelPlan
-                  window={stay}
-                  base={parts.planBase}
-                  airport={planAirport}
-                />
-                <TravelTab
-                  race={race}
-                  stay={stay}
-                  showFlights={!finished}
-                  flightLink={false}
-                />
-                {attractionsList}
-              </>
-            ),
-            tips: (
-              <>
-                {hasReviews ? <ReviewSection raceId={race.id} /> : null}
-                <IndyCarRelatedGuides
-                  anchorPrefix={INDYCAR_RACE_ANCHOR}
-                  guides={INDYCAR_RELATED_GUIDES.filter(
-                    guide =>
-                      !guide.slug.includes("first-timer") ||
-                      /indianapolis-500/.test(race.slug ?? "")
-                  )}
-                />
-                <p>
-                  <Link
-                    href="/series/indycar"
-                    className="text-sm font-medium underline underline-offset-4"
-                  >
-                    Upcoming IndyCar races
-                  </Link>
-                </p>
-              </>
-            )
-          }}
-        />
-      ) : (
-        <>
-          <RaceSectionNav items={nav} cta={navCta} />
-
-          <RaceGuideSection id="glance" title="At a glance" first>
-            <ErrorBoundary>
-              <div className="space-y-8">
-                {keyFacts}
-                {nascar("glance")}
-                {parts.about}
-                {parts.circuitSummary}
-                {nascar("track")}
-                {parts.guideLinks}
-                {guideSlug ? (
-                  <p>
-                    <Link
-                      href={`/guides/${guideSlug}`}
-                      className="text-sm font-medium underline underline-offset-4"
-                    >
-                      Read the guide
-                    </Link>
-                  </p>
-                ) : null}
-              </div>
-            </ErrorBoundary>
-          </RaceGuideSection>
-
-          {experience ? <RaceExperienceBand experience={experience} /> : null}
-
-          <RaceGuideSection id="tickets" title="Tickets" tone="stone">
-            <ErrorBoundary>
-              {ticketsClosedNotice ??
-                (nascarWeekendSlug ? (
-                  <div className="space-y-8">
-                    <TicketSection
-                      race={race}
-                      tickets={tickets}
-                      hideAffiliateDisclosure={campspotOnPage}
-                    />
-                    {nascar("tickets")}
-                  </div>
-                ) : (
-                  <TicketSection race={race} tickets={tickets} />
-                ))}
-            </ErrorBoundary>
-          </RaceGuideSection>
-
-          {seatsContent ? (
-            <RaceGuideSection
-              id="seats"
-              title={
-                circuitName ? `Where to sit at ${circuitName}` : "Where to sit"
-              }
+        {cancelled && (
+          <div className="max-w-page px-gutter mx-auto w-full pt-6">
+            <div
+              role="status"
+              className="border-destructive/30 bg-destructive/10 text-destructive dark:border-destructive dark:bg-destructive dark:text-destructive-foreground rounded-lg border p-4 text-sm"
             >
-              <ErrorBoundary>
-                <div className="space-y-8">
-                  {grandstandHref ? (
-                    <div>
-                      <WhereToSit
-                        href={grandstandHref}
-                        circuitName={circuitName}
-                      />
-                      <RaceSeatViews circuitName={circuitName} />
-                    </div>
-                  ) : null}
-                  {nascar("seats")}
-                  {parts.circuitInfo}
-                  {trackMap}
-                  {parts.history ? (
-                    <MoreDisclosure
-                      label="circuit history"
-                      summary="Show the circuit history"
-                      name="circuit-history"
-                    >
-                      {parts.history}
-                    </MoreDisclosure>
-                  ) : null}
-                  {parts.circuitGuide}
-                </div>
-              </ErrorBoundary>
-            </RaceGuideSection>
-          ) : null}
+              <p className="font-semibold">This race has been cancelled.</p>
+              <p className="mt-1">
+                {race.cancellation_reason
+                  ? formatDayFirstDatesInText(race.cancellation_reason)
+                  : "This event is not taking place. Check the calendar for the rest of the season."}
+              </p>
+            </div>
+          </div>
+        )}
 
-          <RaceGuideSection id="weekend" title="Race weekend">
-            <ErrorBoundary>
-              <div className="space-y-8">
-                {nascar("weekend")}
-                <RaceWeekendTimeline
-                  sessions={raceFacts?.sessions ?? []}
-                  note={raceFacts?.sessions_note ?? null}
-                  otherRace={otherRace}
-                  weekendStart={race.weekend_start}
-                  weekendEnd={race.weekend_end}
-                  timeZoneId={race.circuit?.timezone_id}
-                  doubleHeader={raceTickets.flags.doubleHeader}
-                  circuitName={circuitName}
-                />
-                {/* The NASCAR weekend block above states the same dates. */}
-                {nascarWeekendSlug ? null : parts.weekend}
-                {parts.howItWent ? (
-                  <MoreDisclosure
-                    label="how the race went"
-                    summary="Show how the last race went"
-                    name="how-it-went"
-                  >
-                    {parts.howItWent}
-                  </MoreDisclosure>
-                ) : null}
-                {/* A NASCAR weekend states its own start times above, and the
-                    weekend block states the session-times note itself when it
-                    has a paragraph: the note shows once. */}
-                {!nascarWeekendSlug &&
-                !parts.weekendStatesSessionTimes &&
-                !hasSessions &&
-                !(raceFacts?.sessions?.length ?? 0) ? (
-                  <p className="rg-small" data-session-times-note="">
-                    {published2027SessionTimesNote(race.slug) ??
-                      "Session times aren't published yet. We add them when the organiser does."}
-                  </p>
-                ) : null}
-              </div>
-            </ErrorBoundary>
-          </RaceGuideSection>
+        <RaceCrossNote slug={race.slug} />
 
-          <RaceGuideSection
-            id="travel"
-            title="Getting there and where to stay"
-            tone="stone"
-          >
-            <ErrorBoundary>
-              {cancelled ? (
-                <CancelledNotice
-                  what="Travel search is unavailable"
-                  reason={race.cancellation_reason}
-                />
-              ) : (
-                <div className="space-y-8">
+        {race.slug === ABU_DHABI_2026_RACE_SLUG ? (
+          <AbuDhabi2026PostRace />
+        ) : null}
+
+        {indyCarGuide ? (
+          <IndyCarRaceSummary
+            seriesSlug={race.series?.slug}
+            season={race.season}
+            circuitHubPath={circuitName ? circuitHubPath(circuitName) : null}
+            raceName={race.name}
+            raceSlug={race.slug}
+            coordinates={{
+              latitude: race.circuit?.latitude,
+              longitude: race.circuit?.longitude
+            }}
+            closed={finished || cancelled}
+            raceDate={race.date}
+            stay={stay}
+            navCta={navCta}
+            ticketNotice={ticketsClosedNotice}
+            ticketRows={
+              hasTicketRows && !finished && !cancelled ? (
+                <TicketSection race={race} tickets={tickets} embedded />
+              ) : null
+            }
+            seatingLink={
+              grandstandHref ? (
+                <WhereToSit href={grandstandHref} circuitName={circuitName} />
+              ) : null
+            }
+            fanTips={fanTips}
+            sessions={raceFacts?.sessions}
+            extraSections={{
+              essentials: companion,
+              glance: (
+                <>
+                  {keyFacts}
+                  {guideSlug ? (
+                    <p className="pt-4">
+                      <Link
+                        href={`/guides/${guideSlug}`}
+                        className="text-sm font-medium underline underline-offset-4"
+                      >
+                        Read the guide
+                      </Link>
+                    </p>
+                  ) : null}
+                </>
+              ),
+              seats: parts.history,
+              travel: cancelled ? null : (
+                <>
                   <RaceTravelPlan
                     window={stay}
                     base={parts.planBase}
@@ -704,112 +547,292 @@ export function RaceDetailsPage({
                     race={race}
                     stay={stay}
                     showFlights={!finished}
-                    fold={lean}
+                    flightLink={false}
                   />
-                  {nascar("travel")}
-                  {parts.gettingThere}
-                  {parts.whereToStay && lean ? (
-                    <MoreDisclosure
-                      label="where to stay"
-                      summary={
-                        parts.whereToStayCount > 0
-                          ? `Show where to stay (${parts.whereToStayCount} ${parts.whereToStayCount === 1 ? "area" : "areas"})`
-                          : "Show where to stay"
-                      }
-                      name="where-to-stay"
-                    >
-                      {parts.whereToStay}
-                    </MoreDisclosure>
-                  ) : (
-                    parts.whereToStay
-                  )}
-                  {parts.gettingAround ? (
-                    <MoreDisclosure
-                      label="getting around"
-                      summary="Show how to get around on race weekend"
-                      name="getting-around"
-                    >
-                      {parts.gettingAround}
-                    </MoreDisclosure>
-                  ) : null}
                   {attractionsList}
-                </div>
-              )}
-            </ErrorBoundary>
-          </RaceGuideSection>
+                </>
+              ),
+              tips: (
+                <>
+                  {hasReviews ? <ReviewSection raceId={race.id} /> : null}
+                  <IndyCarRelatedGuides
+                    anchorPrefix={INDYCAR_RACE_ANCHOR}
+                    guides={INDYCAR_RELATED_GUIDES.filter(
+                      guide =>
+                        !guide.slug.includes("first-timer") ||
+                        /indianapolis-500/.test(race.slug ?? "")
+                    )}
+                  />
+                  <p>
+                    <Link
+                      href="/series/indycar"
+                      className="text-sm font-medium underline underline-offset-4"
+                    >
+                      Upcoming IndyCar races
+                    </Link>
+                  </p>
+                </>
+              )
+            }}
+          />
+        ) : (
+          <>
+            <RaceSectionNav items={nav} cta={navCta} />
 
-          {companion ? (
-            <RaceEssentialsSection>
-              <ErrorBoundary>{companion}</ErrorBoundary>
-            </RaceEssentialsSection>
-          ) : null}
-
-          {tipsContent ? (
-            <RaceGuideSection id="tips" title="Tips and FAQ">
+            <RaceGuideSection id="glance" title="At a glance" first>
               <ErrorBoundary>
                 <div className="space-y-8">
-                  {fanTips}
-                  {hasFansSay ? (
-                    <MoreDisclosure
-                      label="what fans say"
-                      summary="Show what fans say"
-                      name="fans-say"
-                    >
-                      {parts.fansSay}
-                    </MoreDisclosure>
+                  {keyFacts}
+                  {nascar("glance")}
+                  {parts.about}
+                  {parts.circuitSummary}
+                  {nascar("track")}
+                  {parts.guideLinks}
+                  {guideSlug ? (
+                    <p>
+                      <Link
+                        href={`/guides/${guideSlug}`}
+                        className="text-sm font-medium underline underline-offset-4"
+                      >
+                        Read the guide
+                      </Link>
+                    </p>
                   ) : null}
-                  {hasReviews ? <ReviewSection raceId={race.id} /> : null}
                 </div>
               </ErrorBoundary>
             </RaceGuideSection>
-          ) : null}
-          {nascar("sources")}
-          <section
-            aria-labelledby="read-next-heading"
-            data-race-read-next=""
-            className="rg-endnote min-w-0"
-          >
-            <div className="rg-wrap">
-              <h2 id="read-next-heading" className="rg-h3">
-                Read next
-              </h2>
-              <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                {guideSlug ? (
+
+            {experience ? <RaceExperienceBand experience={experience} /> : null}
+
+            <RaceGuideSection id="tickets" title="Tickets" tone="stone">
+              <ErrorBoundary>
+                {ticketsClosedNotice ??
+                  (nascarWeekendSlug ? (
+                    <div className="space-y-8">
+                      <TicketSection
+                        race={race}
+                        tickets={tickets}
+                        hideAffiliateDisclosure={campspotOnPage}
+                      />
+                      {nascar("tickets")}
+                    </div>
+                  ) : (
+                    <TicketSection race={race} tickets={tickets} />
+                  ))}
+              </ErrorBoundary>
+            </RaceGuideSection>
+
+            {seatsContent ? (
+              <RaceGuideSection
+                id="seats"
+                title={
+                  circuitName
+                    ? `Where to sit at ${circuitName}`
+                    : "Where to sit"
+                }
+              >
+                <ErrorBoundary>
+                  <div className="space-y-8">
+                    {grandstandHref ? (
+                      <div>
+                        <WhereToSit
+                          href={grandstandHref}
+                          circuitName={circuitName}
+                        />
+                        <RaceSeatViews circuitName={circuitName} />
+                      </div>
+                    ) : null}
+                    {nascar("seats")}
+                    {parts.circuitInfo}
+                    {trackMap}
+                    {parts.history ? (
+                      <MoreDisclosure
+                        label="circuit history"
+                        summary="Show the circuit history"
+                        name="circuit-history"
+                      >
+                        {parts.history}
+                      </MoreDisclosure>
+                    ) : null}
+                    {parts.circuitGuide}
+                  </div>
+                </ErrorBoundary>
+              </RaceGuideSection>
+            ) : null}
+
+            <RaceGuideSection id="weekend" title="Race weekend">
+              <ErrorBoundary>
+                <div className="space-y-8">
+                  {nascar("weekend")}
+                  <RaceWeekendTimeline
+                    sessions={raceFacts?.sessions ?? []}
+                    note={raceFacts?.sessions_note ?? null}
+                    otherRace={otherRace}
+                    weekendStart={race.weekend_start}
+                    weekendEnd={race.weekend_end}
+                    timeZoneId={race.circuit?.timezone_id}
+                    doubleHeader={raceTickets.flags.doubleHeader}
+                    circuitName={circuitName}
+                  />
+                  {/* The NASCAR weekend block above states the same dates. */}
+                  {nascarWeekendSlug ? null : parts.weekend}
+                  {parts.howItWent ? (
+                    <MoreDisclosure
+                      label="how the race went"
+                      summary="Show how the last race went"
+                      name="how-it-went"
+                    >
+                      {parts.howItWent}
+                    </MoreDisclosure>
+                  ) : null}
+                  {/* A NASCAR weekend states its own start times above, and the
+                    weekend block states the session-times note itself when it
+                    has a paragraph: the note shows once. */}
+                  {!nascarWeekendSlug &&
+                  !parts.weekendStatesSessionTimes &&
+                  !hasSessions &&
+                  !(raceFacts?.sessions?.length ?? 0) ? (
+                    <p className="rg-small" data-session-times-note="">
+                      {published2027SessionTimesNote(race.slug) ??
+                        "Session times aren't published yet. We add them when the organiser does."}
+                    </p>
+                  ) : null}
+                </div>
+              </ErrorBoundary>
+            </RaceGuideSection>
+
+            <RaceGuideSection
+              id="travel"
+              title="Getting there and where to stay"
+              tone="stone"
+            >
+              <ErrorBoundary>
+                {cancelled ? (
+                  <CancelledNotice
+                    what="Travel search is unavailable"
+                    reason={race.cancellation_reason}
+                  />
+                ) : (
+                  <div className="space-y-8">
+                    <RaceTravelPlan
+                      window={stay}
+                      base={parts.planBase}
+                      airport={planAirport}
+                    />
+                    <TravelTab
+                      race={race}
+                      stay={stay}
+                      showFlights={!finished}
+                      fold={lean}
+                    />
+                    {nascar("travel")}
+                    {parts.gettingThere}
+                    {parts.whereToStay && lean ? (
+                      <MoreDisclosure
+                        label="where to stay"
+                        summary={
+                          parts.whereToStayCount > 0
+                            ? `Show where to stay (${parts.whereToStayCount} ${parts.whereToStayCount === 1 ? "area" : "areas"})`
+                            : "Show where to stay"
+                        }
+                        name="where-to-stay"
+                      >
+                        {parts.whereToStay}
+                      </MoreDisclosure>
+                    ) : (
+                      parts.whereToStay
+                    )}
+                    {parts.gettingAround ? (
+                      <MoreDisclosure
+                        label="getting around"
+                        summary="Show how to get around on race weekend"
+                        name="getting-around"
+                      >
+                        {parts.gettingAround}
+                      </MoreDisclosure>
+                    ) : null}
+                    {attractionsList}
+                  </div>
+                )}
+              </ErrorBoundary>
+            </RaceGuideSection>
+
+            {companion ? (
+              <RaceEssentialsSection>
+                <ErrorBoundary>{companion}</ErrorBoundary>
+              </RaceEssentialsSection>
+            ) : null}
+
+            {tipsContent ? (
+              <RaceGuideSection id="tips" title="Tips and FAQ">
+                <ErrorBoundary>
+                  <div className="space-y-8">
+                    {fanTips}
+                    {hasFansSay ? (
+                      <MoreDisclosure
+                        label="what fans say"
+                        summary="Show what fans say"
+                        name="fans-say"
+                      >
+                        {parts.fansSay}
+                      </MoreDisclosure>
+                    ) : null}
+                    {hasReviews ? <ReviewSection raceId={race.id} /> : null}
+                  </div>
+                </ErrorBoundary>
+              </RaceGuideSection>
+            ) : null}
+            {nascar("sources")}
+            <section
+              aria-labelledby="read-next-heading"
+              data-race-read-next=""
+              className="rg-endnote min-w-0"
+            >
+              <div className="rg-wrap">
+                <h2 id="read-next-heading" className="rg-h3">
+                  Read next
+                </h2>
+                <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                  {guideSlug ? (
+                    <li>
+                      <Link
+                        href={`/guides/${guideSlug}`}
+                        className="underline underline-offset-4"
+                      >
+                        Read the guide
+                      </Link>
+                    </li>
+                  ) : null}
                   <li>
                     <Link
-                      href={`/guides/${guideSlug}`}
+                      href="/races"
                       className="underline underline-offset-4"
                     >
-                      Read the guide
+                      All races
                     </Link>
                   </li>
-                ) : null}
-                <li>
-                  <Link href="/races" className="underline underline-offset-4">
-                    All races
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </section>
-        </>
-      )}
+                </ul>
+              </div>
+            </section>
+          </>
+        )}
 
-      {/* Scroll to top button with improved accessibility */}
-      {showScrollTop && (
-        <div className="fixed bottom-6 right-6 z-50">
-          <Button
-            size="icon"
-            variant="secondary"
-            onClick={handleScrollToTop}
-            className="rounded-full shadow-lg transition-shadow hover:shadow-xl"
-            aria-label="Scroll to top of page"
-            title="Scroll to top"
-          >
-            <ArrowUp className="size-5" />
-          </Button>
-        </div>
-      )}
-    </div>
+        {/* Scroll to top button with improved accessibility */}
+        {showScrollTop && (
+          <div className="fixed bottom-6 right-6 z-50">
+            <Button
+              size="icon"
+              variant="secondary"
+              onClick={handleScrollToTop}
+              className="rounded-full shadow-lg transition-shadow hover:shadow-xl"
+              aria-label="Scroll to top of page"
+              title="Scroll to top"
+            >
+              <ArrowUp className="size-5" />
+            </Button>
+          </div>
+        )}
+      </div>
+    </RaceAnalyticsProvider>
   )
 }

@@ -27,7 +27,9 @@ function cookieDomain(value: string): string | null {
   return value.match(/;\s*Domain=([^;]*)/i)?.[1] ?? null
 }
 
-function pairs(values: string[]): Array<{ path: string; domain: string | null }> {
+function pairs(
+  values: string[]
+): Array<{ path: string; domain: string | null }> {
   const seen = new Set<string>()
   const out: Array<{ path: string; domain: string | null }> = []
   for (const value of values) {
@@ -140,7 +142,11 @@ describe("browser PostHog consent-gated init", () => {
     process.env.NEXT_PUBLIC_POSTHOG_HOST = "https://us.i.posthog.com"
     vi.stubGlobal("window", {
       localStorage: { length: 0, key: () => null, removeItem: () => undefined },
-      sessionStorage: { length: 0, key: () => null, removeItem: () => undefined },
+      sessionStorage: {
+        length: 0,
+        key: () => null,
+        removeItem: () => undefined
+      },
       document: { cookie: "" },
       location: { hostname: "localhost", pathname: "/" }
     })
@@ -171,7 +177,7 @@ describe("browser PostHog consent-gated init", () => {
     adapters().initPostHogAfterConsent()
   }
 
-  it("passes a public loaded callback that opts in on the init argument exactly once", () => {
+  it("passes a public loaded callback that opts in on the init argument exactly once, without a $opt_in event", () => {
     initAfterConsent()
 
     expect(posthog.init).toHaveBeenCalledTimes(1)
@@ -189,6 +195,9 @@ describe("browser PostHog consent-gated init", () => {
     config.loaded?.(instance)
 
     expect(instance.opt_in_capturing).toHaveBeenCalledTimes(1)
+    expect(instance.opt_in_capturing).toHaveBeenCalledWith({
+      captureEventName: false
+    })
     expect(posthog.opt_in_capturing).not.toHaveBeenCalled()
   })
 

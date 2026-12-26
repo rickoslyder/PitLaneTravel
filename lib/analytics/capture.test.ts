@@ -44,16 +44,22 @@ describe("typed analytics capture", () => {
     expect(capturePostHog).toHaveBeenCalledTimes(2)
     expect(capturePostHog).toHaveBeenNthCalledWith(1, "$pageview", {
       route: "/races/:slug",
+      page_type: "race",
       schema_version: 1
     })
-    expect(capturePostHog).toHaveBeenNthCalledWith(2, "hero calendar CTA clicked", {
-      schema_version: 1
-    })
+    expect(capturePostHog).toHaveBeenNthCalledWith(
+      2,
+      "hero calendar CTA clicked",
+      {
+        schema_version: 1
+      }
+    )
 
     expect(sendGTMEvent).toHaveBeenCalledTimes(2)
     expect(sendGTMEvent).toHaveBeenNthCalledWith(1, {
       event: "page_view",
       route: "/races/:slug",
+      page_type: "race",
       schema_version: 1
     })
     expect(sendGTMEvent).toHaveBeenNthCalledWith(2, {
@@ -190,5 +196,144 @@ describe("typed analytics capture", () => {
         schema_version: 1
       })
     }
+  })
+})
+
+describe("typed analytics capture: link, funnel and enriched events", () => {
+  it("sends one identical property bag to PostHog and GTM for an affiliate click", () => {
+    const { capture, sendGTMEvent, capturePostHog } = recordingCapture(true)
+
+    expect(
+      capture({
+        event: "affiliate link clicked",
+        partner: "airalo",
+        link_type: "affiliate",
+        destination_host: "airalo.pxf.io",
+        placement: "guide_body",
+        page_type: "guide",
+        guide_slug: "f1-race-trip-cost-2027",
+        email: "leak@example.com"
+      } as unknown as Parameters<typeof capture>[0])
+    ).toEqual({ status: "emitted" })
+
+    const properties = {
+      partner: "airalo",
+      link_type: "affiliate",
+      destination_host: "airalo.pxf.io",
+      placement: "guide_body",
+      page_type: "guide",
+      guide_slug: "f1-race-trip-cost-2027",
+      schema_version: 1
+    }
+    expect(capturePostHog).toHaveBeenCalledTimes(1)
+    expect(capturePostHog).toHaveBeenCalledWith(
+      "affiliate link clicked",
+      properties
+    )
+    expect(sendGTMEvent).toHaveBeenCalledTimes(1)
+    expect(sendGTMEvent).toHaveBeenCalledWith({
+      event: "affiliate_link_clicked",
+      ...properties
+    })
+    expect(
+      JSON.stringify([capturePostHog.mock.calls, sendGTMEvent.mock.calls])
+    ).not.toContain("leak@example.com")
+  })
+
+  it("maps every new event to its PostHog name and snake_case GA4 name", () => {
+    const { capture, sendGTMEvent, capturePostHog } = recordingCapture(true)
+    const cases = [
+      ["affiliate link clicked", "affiliate_link_clicked"],
+      ["ticket link clicked", "ticket_link_clicked"],
+      ["outbound link clicked", "outbound_link_clicked"],
+      ["newsletter signup submitted", "newsletter_signup_submitted"],
+      ["newsletter signup confirmed", "newsletter_signup_confirmed"],
+      ["waitlist joined", "waitlist_joined"],
+      ["race filter changed", "race_filter_changed"],
+      ["race compared", "race_compared"],
+      ["sign up completed", "sign_up_completed"],
+      ["login completed", "login_completed"]
+    ] as const
+
+    for (const [index, [posthogEvent, gtmEvent]] of cases.entries()) {
+      expect(capture({ event: posthogEvent })).toEqual({ status: "emitted" })
+      expect(capturePostHog).toHaveBeenNthCalledWith(index + 1, posthogEvent, {
+        schema_version: 1
+      })
+      expect(sendGTMEvent).toHaveBeenNthCalledWith(index + 1, {
+        event: gtmEvent,
+        schema_version: 1
+      })
+    }
+  })
+
+  it("adds race context to race viewed, trip created and trip viewed on both vendors", () => {
+    const { capture, sendGTMEvent, capturePostHog } = recordingCapture(true)
+    const context = {
+      race_slug: "monaco-grand-prix-f1-2026",
+      series: "f1"
+    }
+
+    capture({
+      event: "race viewed",
+      ...context,
+      circuit_slug: "circuit-de-monaco",
+      season: 2026
+    })
+    capture({ event: "trip created", ...context })
+    capture({ event: "trip viewed", ...context })
+
+    expect(capturePostHog).toHaveBeenNthCalledWith(1, "race viewed", {
+      ...context,
+      circuit_slug: "circuit-de-monaco",
+      season: 2026,
+      schema_version: 1
+    })
+    expect(capturePostHog).toHaveBeenNthCalledWith(2, "trip created", {
+      ...context,
+      schema_version: 1
+    })
+    expect(sendGTMEvent).toHaveBeenNthCalledWith(3, {
+      event: "trip_viewed",
+      ...context,
+      schema_version: 1
+    })
+  })
+
+  it("keeps consent gating intact for every new event: no vendor call, no queue", () => {
+    const denied = recordingCapture(false)
+    const inputs = [
+      { event: "affiliate link clicked", partner: "airalo" },
+      { event: "ticket link clicked", partner: "official" },
+      { event: "outbound link clicked", destination_host: "formula1.com" },
+      { event: "newsletter signup submitted" },
+      { event: "newsletter signup confirmed" },
+      { event: "waitlist joined", race_slug: "x" },
+      {
+        event: "race filter changed",
+        filter_type: "series",
+        filter_value: "f1"
+      },
+      { event: "race compared", compare_count: 2 },
+      { event: "sign up completed", method: "oauth" },
+      { event: "login completed", method: "email" },
+      { event: "race viewed", race_slug: "x" }
+    ] as const
+
+    for (const input of inputs) {
+      expect(
+        denied.capture(
+          input as unknown as Parameters<typeof denied.capture>[0]
+        ),
+        input.event
+      ).toEqual({ status: "consent-denied" })
+    }
+    expect(denied.sendGTMEvent).not.toHaveBeenCalled()
+    expect(denied.capturePostHog).not.toHaveBeenCalled()
+
+    // Granting later does not replay anything.
+    const later = recordingCapture(true)
+    expect(later.sendGTMEvent).not.toHaveBeenCalled()
+    expect(later.capturePostHog).not.toHaveBeenCalled()
   })
 })

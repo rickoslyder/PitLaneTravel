@@ -185,8 +185,11 @@ export function createBrowserAnalyticsAdapters(options: {
           advanced_disable_decide: true,
           opt_out_capturing_by_default: true,
           opt_out_persistence_by_default: true,
+          // Consent is already granted when this runs. Opt in without the
+          // `$opt_in` event: it is not part of the typed schema, and it was
+          // recorded as its own one-event session in PostHog.
           loaded(instance) {
-            instance.opt_in_capturing()
+            instance.opt_in_capturing({ captureEventName: false })
           }
         })
       } catch {

@@ -23,14 +23,32 @@ describe("PLT-017 compile-time capture API", () => {
       "flight offer selected",
       "flight checkout begun",
       "flight payment info submitted",
-      "flight purchase completed"
+      "flight purchase completed",
+      "affiliate link clicked",
+      "ticket link clicked",
+      "outbound link clicked",
+      "newsletter signup submitted",
+      "newsletter signup confirmed",
+      "waitlist joined",
+      "race filter changed",
+      "race compared",
+      "sign up completed",
+      "login completed"
     ])
 
-    expectTypeOf<AnalyticsEventInput["event"]>().toEqualTypeOf<DomainEventName>()
+    expectTypeOf<
+      AnalyticsEventInput["event"]
+    >().toEqualTypeOf<DomainEventName>()
     expectTypeOf<AnalyticsEventInput>().toMatchTypeOf<
       | { event: "page viewed"; pathname: string }
       | { event: Exclude<DomainEventName, "page viewed"> }
     >()
+    expectTypeOf<
+      Extract<AnalyticsEventInput, { event: "ticket link clicked" }>
+    >().toHaveProperty("ticket_type")
+    expectTypeOf<
+      Extract<AnalyticsEventInput, { event: "affiliate link clicked" }>
+    >().not.toHaveProperty("ticket_type")
     expectTypeOf(VALID_TYPED_CAPTURE_INPUTS).toEqualTypeOf<
       AnalyticsEventInput[]
     >()

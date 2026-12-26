@@ -6,6 +6,8 @@ import { formatRaceCalendarDate } from "@/lib/race-datetime"
 import { X, Plus } from "lucide-react"
 import { RaceWithCircuitAndSeries } from "@/types/database"
 import { Button } from "@/components/ui/button"
+import { captureAnalyticsEvent } from "@/lib/analytics/capture"
+import { raceAnalyticsContext } from "@/lib/analytics/race-context"
 import {
   COMPARE_MAX,
   COMPARE_ROW_LABELS,
@@ -21,6 +23,16 @@ export function RaceCompare({ races }: { races: RaceWithCircuitAndSeries[] }) {
     .filter(Boolean) as RaceWithCircuitAndSeries[]
 
   const add = (id: string) => {
+    const race = races.find(r => r.id === id)
+    if (race && selectedIds.length < COMPARE_MAX) {
+      const { race_slug, series } = raceAnalyticsContext(race)
+      captureAnalyticsEvent({
+        event: "race compared",
+        race_slug,
+        series,
+        compare_count: selectedIds.length + 1
+      })
+    }
     setSelectedIds(prev => (prev.length < COMPARE_MAX ? [...prev, id] : prev))
     setPicking(false)
   }

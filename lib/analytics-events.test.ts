@@ -3,6 +3,7 @@ import { createAnalyticsEventGuards } from "./analytics-events"
 
 function createVendors(options?: {
   granted?: boolean
+  identified?: boolean
   resetImpl?: () => void
   optInImpl?: (opts: { captureEventName: false }) => void
 }) {
@@ -17,6 +18,7 @@ function createVendors(options?: {
     capture,
     identify,
     reset,
+    isIdentified: () => options?.identified ?? false,
     optInCapturing
   }
   return {
@@ -44,6 +46,7 @@ describe("analytics event wrapper guards", () => {
       capture,
       identify,
       reset,
+      isIdentified: () => true,
       optInCapturing
     })
 
@@ -51,6 +54,7 @@ describe("analytics event wrapper guards", () => {
     expect(guards.capturePostHog("clicked_get_started")).toBe(false)
     expect(guards.identifyPostHog("user_123")).toBe(false)
     expect(guards.resetPostHog()).toBe(false)
+    expect(guards.resetPostHogIfIdentified()).toBe(false)
 
     granted = true
     expect(sendGTMEvent).not.toHaveBeenCalled()
@@ -132,9 +136,10 @@ describe("consent-preserving PostHog reset", () => {
 
   it("does not reset or restore SDK consent when denied or undecided", () => {
     for (const granted of [false, false]) {
-      const { guards, reset, optInCapturing, capture, identify } = createVendors({
-        granted
-      })
+      const { guards, reset, optInCapturing, capture, identify } =
+        createVendors({
+          granted
+        })
       expect(guards.resetPostHog()).toBe(false)
       expect(reset).not.toHaveBeenCalled()
       expect(optInCapturing).not.toHaveBeenCalled()
@@ -169,5 +174,66 @@ describe("consent-preserving PostHog reset", () => {
     expect(reset).toHaveBeenCalledTimes(1)
     expect(optInCapturing).toHaveBeenCalledTimes(1)
     expect(optInCapturing).toHaveBeenCalledWith({ captureEventName: false })
+  })
+})
+
+describe("identity-preserving PostHog reset", () => {
+  it("never resets an anonymous visitor, so one load stays one person and one session", () => {
+    const { guards, reset, optInCapturing, capture, identify } = createVendors({
+      granted: true,
+      identified: false
+    })
+
+    expect(guards.resetPostHogIfIdentified()).toBe(false)
+    expect(guards.resetPostHogIfIdentified()).toBe(false)
+    expect(reset).not.toHaveBeenCalled()
+    expect(optInCapturing).not.toHaveBeenCalled()
+    expect(capture).not.toHaveBeenCalled()
+    expect(identify).not.toHaveBeenCalled()
+  })
+
+  it("resets once, without a $opt_in event, when an identified browser signs out", () => {
+    const calls: string[] = []
+    const { guards, reset, optInCapturing, capture } = createVendors({
+      granted: true,
+      identified: true,
+      resetImpl: () => {
+        calls.push("reset")
+      },
+      optInImpl: options => {
+        calls.push("optInCapturing")
+        expect(options).toEqual({ captureEventName: false })
+      }
+    })
+
+    expect(guards.resetPostHogIfIdentified()).toBe(true)
+    expect(calls).toEqual(["reset", "optInCapturing"])
+    expect(reset).toHaveBeenCalledTimes(1)
+    expect(optInCapturing).toHaveBeenCalledWith({ captureEventName: false })
+    expect(capture).not.toHaveBeenCalled()
+  })
+
+  it("does nothing when consent is not granted, even for an identified browser", () => {
+    const { guards, reset, optInCapturing } = createVendors({
+      granted: false,
+      identified: true
+    })
+
+    expect(guards.resetPostHogIfIdentified()).toBe(false)
+    expect(reset).not.toHaveBeenCalled()
+    expect(optInCapturing).not.toHaveBeenCalled()
+  })
+
+  it("reports failure when the sign-out reset throws", () => {
+    const { guards, optInCapturing } = createVendors({
+      granted: true,
+      identified: true,
+      resetImpl: () => {
+        throw new Error("reset failed")
+      }
+    })
+
+    expect(guards.resetPostHogIfIdentified()).toBe(false)
+    expect(optInCapturing).not.toHaveBeenCalled()
   })
 })

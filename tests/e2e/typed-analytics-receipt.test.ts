@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
 import {
   appDefinedCustomPropertyReview,
+  identitySummary,
   isPostHogTransportEnvelopeKey,
   vendorEventsFromPayload
 } from "./typed-analytics-receipt"
@@ -245,5 +246,103 @@ describe("typed analytics envelope vs app-defined custom properties", () => {
     expect(info).not.toHaveBeenCalled()
     expect(debug).not.toHaveBeenCalled()
     expect(dir).not.toHaveBeenCalled()
+  })
+})
+
+describe("typed analytics receipt: link events and identity", () => {
+  it("approves exactly the allowlisted link-click properties and flags anything else", () => {
+    const review = appDefinedCustomPropertyReview({
+      event: "affiliate link clicked",
+      properties: {
+        schema_version: 1,
+        partner: "airalo",
+        link_type: "affiliate",
+        destination_host: "airalo.pxf.io",
+        placement: "guide_body",
+        page_type: "guide",
+        guide_slug: "f1-race-trip-cost-2027",
+        $current_url: "https://www.pitlanetravel.com/guides/x",
+        token: "phc_x",
+        distinct_id: "abc",
+        href: "https://airalo.pxf.io/secret",
+        email: "leak@example.com"
+      }
+    })
+
+    expect(review.approvedCustomProperties).toEqual({
+      schema_version: 1,
+      partner: "airalo",
+      link_type: "affiliate",
+      destination_host: "airalo.pxf.io",
+      placement: "guide_body",
+      page_type: "guide",
+      guide_slug: "f1-race-trip-cost-2027"
+    })
+    expect(review.unapprovedCustomKeys.sort()).toEqual(["email", "href"])
+  })
+
+  it("accepts ticket_type only on ticket link clicks", () => {
+    const ticket = appDefinedCustomPropertyReview({
+      event: "ticket link clicked",
+      properties: { schema_version: 1, ticket_type: "grandstand" }
+    })
+    expect(ticket.unapprovedCustomKeys).toEqual([])
+    const outbound = appDefinedCustomPropertyReview({
+      event: "outbound link clicked",
+      properties: { schema_version: 1, ticket_type: "grandstand" }
+    })
+    expect(outbound.unapprovedCustomKeys).toEqual(["ticket_type"])
+  })
+
+  it("approves page_type on $pageview", () => {
+    const review = appDefinedCustomPropertyReview({
+      event: "$pageview",
+      properties: {
+        schema_version: 1,
+        route: "/guides/:slug",
+        page_type: "guide"
+      }
+    })
+    expect(review.unapprovedCustomKeys).toEqual([])
+  })
+
+  it("counts one person and one session for a single consented visit", () => {
+    const events = [
+      {
+        event: "$pageview",
+        properties: { distinct_id: "p1", $session_id: "s1" }
+      },
+      {
+        event: "affiliate link clicked",
+        properties: { distinct_id: "p1", $session_id: "s1" }
+      }
+    ]
+    expect(identitySummary(events)).toEqual({ personCount: 1, sessionCount: 1 })
+  })
+
+  it("reports the split the old reset produced: two persons and two sessions", () => {
+    const events = [
+      {
+        event: "$opt_in",
+        properties: { distinct_id: "p1", $session_id: "s1" }
+      },
+      {
+        event: "$pageview",
+        properties: { distinct_id: "p2", $session_id: "s2" }
+      }
+    ]
+    expect(identitySummary(events)).toEqual({ personCount: 2, sessionCount: 2 })
+  })
+
+  it("counts events with no identity as their own bucket instead of hiding them", () => {
+    expect(
+      identitySummary([
+        {
+          event: "$pageview",
+          properties: { distinct_id: "p1", $session_id: "s1" }
+        },
+        { event: "$pageview", properties: {} }
+      ])
+    ).toEqual({ personCount: 2, sessionCount: 2 })
   })
 })

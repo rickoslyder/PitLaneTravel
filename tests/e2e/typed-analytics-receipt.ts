@@ -13,9 +13,50 @@ export type AppDefinedCustomPropertyReview = {
   }
 }
 
+const LINK_CLICK_CUSTOM_KEYS = [
+  "schema_version",
+  "partner",
+  "link_type",
+  "destination_host",
+  "placement",
+  "page_type",
+  "race_slug",
+  "series",
+  "circuit_slug",
+  "guide_slug"
+] as const
+
 const APPROVED_APP_DEFINED_CUSTOM_KEYS: Record<string, readonly string[]> = {
-  $pageview: ["schema_version", "route"],
-  "hero calendar CTA clicked": ["schema_version"]
+  $pageview: ["schema_version", "route", "page_type"],
+  "hero calendar CTA clicked": ["schema_version"],
+  "affiliate link clicked": LINK_CLICK_CUSTOM_KEYS,
+  "outbound link clicked": LINK_CLICK_CUSTOM_KEYS,
+  "ticket link clicked": [...LINK_CLICK_CUSTOM_KEYS, "ticket_type"]
+}
+
+export type VendorIdentitySummary = {
+  /** Distinct PostHog identities across the events. */
+  personCount: number
+  /** Distinct PostHog session ids across the events. */
+  sessionCount: number
+}
+
+/**
+ * How many PostHog identities and sessions a set of captured events spans. A
+ * consented visit must be one of each. Values are counted, never returned.
+ */
+export function identitySummary(
+  events: readonly DecodedVendorEvent[]
+): VendorIdentitySummary {
+  const people = new Set<string>()
+  const sessions = new Set<string>()
+  for (const event of events) {
+    const person = event.properties["distinct_id"]
+    const session = event.properties["$session_id"]
+    people.add(typeof person === "string" ? person : "(missing)")
+    sessions.add(typeof session === "string" ? session : "(missing)")
+  }
+  return { personCount: people.size, sessionCount: sessions.size }
 }
 
 export function isPostHogTransportEnvelopeKey(key: string): boolean {
