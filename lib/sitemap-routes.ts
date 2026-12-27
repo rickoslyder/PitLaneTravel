@@ -1,5 +1,6 @@
 import { circuitHubPath } from "@/lib/circuit-hubs"
 import { SITE_ORIGIN } from "@/lib/site-metadata"
+import { isSlugForm } from "@/lib/slug-form"
 
 export { SITE_ORIGIN }
 
@@ -13,6 +14,8 @@ export const SITEMAP_STATIC_PATHS = [
   "/",
   "/races",
   "/races/map",
+  "/f1-support-races",
+  "/f1-support-races/2026",
   "/circuits",
   "/circuits/grandstands",
   "/plan",
@@ -27,7 +30,8 @@ export const SITEMAP_STATIC_PATHS = [
   "/cancellation",
   "/privacy",
   "/terms",
-  "/image-credits"
+  "/image-credits",
+  "/llms.txt"
 ] as const
 
 export type SitemapStaticPath = (typeof SITEMAP_STATIC_PATHS)[number]
@@ -44,6 +48,8 @@ export const SITEMAP_STATIC_ROUTE_META: Record<
   "/": { changeFrequency: "daily", priority: 1 },
   "/races": { changeFrequency: "daily", priority: 1 },
   "/races/map": { changeFrequency: "weekly", priority: 0.9 },
+  "/f1-support-races": { changeFrequency: "monthly", priority: 0.7 },
+  "/f1-support-races/2026": { changeFrequency: "yearly", priority: 0.5 },
   "/circuits": { changeFrequency: "weekly", priority: 0.9 },
   "/circuits/grandstands": { changeFrequency: "weekly", priority: 0.9 },
   "/plan": { changeFrequency: "monthly", priority: 0.7 },
@@ -58,7 +64,8 @@ export const SITEMAP_STATIC_ROUTE_META: Record<
   "/cancellation": { changeFrequency: "yearly", priority: 0.3 },
   "/privacy": { changeFrequency: "yearly", priority: 0.3 },
   "/terms": { changeFrequency: "yearly", priority: 0.3 },
-  "/image-credits": { changeFrequency: "yearly", priority: 0.3 }
+  "/image-credits": { changeFrequency: "yearly", priority: 0.3 },
+  "/llms.txt": { changeFrequency: "weekly", priority: 0.4 }
 }
 
 export function staticSitemapUrl(path: SitemapStaticPath): string {
@@ -149,7 +156,8 @@ export function sitemapRaceHistoryEntries(
 ): SitemapLink[] {
   const links = new Map<string, SitemapLink>()
   for (const race of races) {
-    if (!isSitemapIndexableRace(race) || !race.slug) continue
+    // A race id in the slug position is not a URL: /races/<uuid>/history 404s.
+    if (!isSitemapIndexableRace(race) || !isSlugForm(race.slug)) continue
     const lastModified = modifiedAt(race.updatedAt)
     putLink(links, {
       url: `${SITE_ORIGIN}/races/${race.slug}/history`,

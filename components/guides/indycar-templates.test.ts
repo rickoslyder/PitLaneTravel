@@ -56,16 +56,18 @@ async function render(slug: string): Promise<string> {
 }
 
 function visibleText(html: string): string {
-  return html
-    .replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")
-    // The "Ad" badge after an affiliate link is markup the guide file lacks.
-    .replace(/<span data-affiliate-ad[^>]*>[\s\S]*?<\/span><\/span>/g, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&#x27;/g, "'")
-    .replace(/&quot;/g, '"')
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&")
+  return (
+    html
+      .replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")
+      // The "Ad" badge after an affiliate link is markup the guide file lacks.
+      .replace(/<span data-affiliate-ad[^>]*>[\s\S]*?<\/span><\/span>/g, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&#x27;/g, "'")
+      .replace(/&quot;/g, '"')
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&amp;/g, "&")
+  )
 }
 
 /** Spacing differs between markdown and markup, so compare without it. */
@@ -408,7 +410,24 @@ describe("IndyCar guide photos", () => {
         IMAGE_CREDIT_PHOTOS.filter(entry => entry.src === photo.src)
       ).toHaveLength(1)
     }
-    expect(await render(TRACKER)).not.toContain("<img")
+    // The tracker opens with venue cards and gives every race card its
+    // venue's photograph. Each is a credited photograph of that venue.
+    const tracker = await render(TRACKER)
+    const pictures = [...tracker.matchAll(/<img [^>]*>/g)].map(m => m[0])
+    expect(pictures.length).toBeGreaterThanOrEqual(20)
+    for (const picture of pictures) {
+      expect(picture.match(/alt="([^"]+)"/)?.[1]?.length ?? 0).toBeGreaterThan(
+        10
+      )
+    }
+    // One credit line under the hero grid, and one under each race card.
+    expect(tracker).toContain("via Wikimedia Commons")
+    expect(
+      tracker.match(/>Wikimedia Commons<\/a>/g)?.length ?? 0
+    ).toBeGreaterThanOrEqual(18)
+    for (const row of INDYCAR_2027_TRACKER) {
+      expect(tracker).toContain(`data-race-card-photo="${row.circuitSlug}"`)
+    }
   })
 })
 

@@ -33,7 +33,10 @@ export const ThemeSwitcher = ({ className, ...props }: ThemeSwitcherProps) => {
     <button
       {...props}
       type="button"
-      className={cn("p-1 hover:cursor-pointer hover:opacity-50", className)}
+      className={cn(
+        "inline-flex size-11 shrink-0 items-center justify-center hover:cursor-pointer hover:opacity-50",
+        className
+      )}
       aria-pressed={isDark}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       onClick={() => handleChange(isDark ? "light" : "dark")}

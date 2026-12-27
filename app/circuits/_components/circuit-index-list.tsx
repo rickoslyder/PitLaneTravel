@@ -109,22 +109,20 @@ function CircuitCard({
                 <li key={item.slug} className="flex">
                   <SeriesBadge
                     label={SERIES_BY_SLUG[item.slug]?.shortName ?? item.name}
-                    accentColor={SERIES_BY_SLUG[item.slug]?.accentColor}
+                    neutral
                     className="shadow-sm"
                   />
                 </li>
               ))}
               {card?.otherSeries.map(name => (
                 <li key={name} className="flex">
-                  <SeriesBadge label={name} className="shadow-sm" />
+                  <SeriesBadge label={name} neutral className="shadow-sm" />
                 </li>
               ))}
             </ul>
           ) : null}
           {photo ? (
-            <div className="ci-credit">
-              <RacePhotoCredit credit={photo.credit} />
-            </div>
+            <RacePhotoCredit credit={photo.credit} />
           ) : trackMap ? (
             <div className="ci-credit" data-kind="track">
               <TrackMapCredit map={trackMap} />

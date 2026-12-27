@@ -7,8 +7,8 @@ export default defineConfig({
   // Other *.spec.ts in this dir are Vitest; Playwright selects only the
   // production smoke, catalogue-matrix, admin-coverage, public-coverage,
   // analytics-consent, typed-analytics, fan-tips, race-hero-cta,
-  // accessibility, race-hub-subpages, content-hygiene, guide-maps, and
-  // newsletter-acceptance browser suites.
+  // accessibility, race-hub-subpages, content-hygiene, guide-maps,
+  // newsletter-acceptance, and photo-attribution browser suites.
   // https://playwright.dev/docs/test-configuration#filtering-tests
   testMatch: [
     "smoke.spec.ts",
@@ -23,7 +23,8 @@ export default defineConfig({
     "race-hub-subpages.spec.ts",
     "content-hygiene.spec.ts",
     "guide-maps.spec.ts",
-    "newsletter-acceptance.spec.ts"
+    "newsletter-acceptance.spec.ts",
+    "photo-attribution.spec.ts"
   ],
   forbidOnly: !!process.env.CI,
   retries: 0,

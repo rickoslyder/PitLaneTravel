@@ -457,15 +457,13 @@ describe("circuit hub stored photograph", () => {
   it("shows a credited image with the credit beside it", () => {
     const { hub, html } = render(
       input({
-        circuit: unphotographed(
-          "/images/race-cards/istanbul-park-formula-1.webp"
-        ),
+        circuit: unphotographed("/images/race-cards/zandvoort-circuit.webp"),
         races: unphotographedRaces
       })
     )
     expect(hub.hero.image?.kind).toBe("stored")
-    expect(html).toContain("<figcaption")
-    expect(html).toContain("A Formula 1 car on track at Istanbul Park")
+    expect(html).toContain('aria-label="Photo credit"')
+    expect(html).toContain("Aerial view of Circuit Zandvoort")
   })
 
   it("skips a race card that shows racing rather than the venue", () => {
@@ -495,7 +493,7 @@ describe("circuit hub stored photograph", () => {
     ]) {
       expect(findCircuitPhoto(slug, "photo-hero")?.alt).toBeTruthy()
     }
-    expect(RACE_CARD_PHOTOS.filter(entry => entry.raceAction)).toHaveLength(11)
+    expect(RACE_CARD_PHOTOS.filter(entry => entry.raceAction)).toHaveLength(1)
   })
 
   it("gives structured data the absolute URL of a stored site path", () => {
@@ -676,6 +674,45 @@ describe("circuit hub series labelling", () => {
   })
 })
 
+describe("circuit hub seating order", () => {
+  const tied = (id: string, name: string): SelectGrandstand => ({
+    ...stand(),
+    id,
+    slug: id,
+    name,
+    viewRating: 4
+  })
+  const stands: SelectGrandstand[] = [
+    tied("stand-north", "North Grandstand"),
+    tied("stand-south", "South Grandstand"),
+    tied("stand-main", "Main Grandstand"),
+    {
+      ...stand(),
+      id: "stand-pit-wall",
+      slug: "stand-pit-wall",
+      name: "Pit Wall",
+      viewRating: 2
+    }
+  ]
+  const order = (rows: readonly SelectGrandstand[]) =>
+    buildCircuitHub(input({ grandstands: rows })).seating?.stands.map(
+      entry => entry.id
+    )
+
+  it("lists stands that share a view rating in one order, whichever way the database returns them", () => {
+    expect(order(stands)).toEqual([
+      "stand-main",
+      "stand-north",
+      "stand-south",
+      "stand-pit-wall"
+    ])
+    expect(order([...stands].reverse())).toEqual(order(stands))
+    expect(order([stands[2], stands[3], stands[0], stands[1]])).toEqual(
+      order(stands)
+    )
+  })
+})
+
 describe("circuit hub licensed hero", () => {
   const { hub, html } = render(
     input({
@@ -783,8 +820,8 @@ describe("circuit hub body photographs", () => {
   it("credits every photograph beneath it and again under Sources", () => {
     const captions = matches(
       html,
-      /<figcaption[^>]*>(.*?)<\/figcaption>/g
-    ).filter(caption => !caption.includes("data-track-map-credit"))
+      /<div[^>]*class="photo-attribution-panel"[^>]*>(.*?)<\/div>/g
+    )
     const sources = html.slice(html.indexOf('<h2 id="sources"'))
     const listed = sources.slice(sources.indexOf("Photo credits</h3>"))
     expect(captions).toHaveLength(photos.length)
@@ -1348,18 +1385,29 @@ describe("image credit listing", () => {
       licence: "CC BY-SA 4.0",
       commonsUrl: "https://commons.wikimedia.org/wiki/File:Imola_6h_2026.jpg"
     })
-    expect(imola?.usedOn).toEqual([
-      {
-        href: "/circuits/autodromo-enzo-e-dino-ferrari",
-        name: "Autodromo Enzo e Dino Ferrari"
-      }
-    ])
+    // The hub is its first use. Guides that show the photograph follow.
+    expect(imola?.usedOn[0]).toEqual({
+      href: "/circuits/autodromo-enzo-e-dino-ferrari",
+      name: "Autodromo Enzo e Dino Ferrari"
+    })
+    expect(imola?.usedOn).toContainEqual({
+      href: "/guides/2027-ticket-on-sale-dates-motogp-wec-formula-e",
+      name: expect.any(String)
+    })
+    // The race card that wears this photograph is listed on the same row.
+    expect(imola?.usedOn).toContainEqual({
+      href: "/races/6-hours-of-imola-2027-wec-2027",
+      name: "6 Hours of Imola 2027"
+    })
+    for (const use of imola!.usedOn.slice(1)) {
+      expect(use.href).toMatch(/^\/(?:guides|races)\//)
+    }
     expect(creditNotesCrop(imola!)).toBe(true)
     const credit = renderToStaticMarkup(
       createElement(RacePhotoCredit, { credit: raceCardPhotoCredit(imola!) })
     )
     expect(credit).toContain("Marcin Pultyn")
-    expect(credit).toContain("CC BY-SA 4.0 (cropped)")
+    expect(credit).toContain("CC BY-SA 4.0</a> (cropped)")
     expect(credit).toContain("Wikimedia Commons")
 
     const sharedMandalika = IMAGE_CREDIT_PHOTOS.filter(entry =>
@@ -1418,7 +1466,7 @@ describe("image credit listing", () => {
     expect(page).toContain("race cards and circuit hubs")
     expect(page).toContain("IMAGE_CREDIT_PHOTOS")
     expect(page).toContain('? "Cropped from the original. "')
-    expect(page).toContain("RacePhotoCredit")
+    expect(page).toContain("ImageCreditPill")
     expect(page).toContain('className="attribution"')
     expect(page).not.toMatch(/\/cursor\/|handoff/)
   })

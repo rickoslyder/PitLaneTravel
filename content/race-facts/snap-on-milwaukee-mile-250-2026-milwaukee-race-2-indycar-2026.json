@@ -12,14 +12,16 @@
       "start_local": "2026-08-29T10:00:00-05:00",
       "start_utc": "2026-08-29T15:00:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race2"
+      "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race2",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Race 2",
       "start_local": "2026-08-30T12:00:00-05:00",
       "start_utc": "2026-08-30T17:00:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race2"
+      "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race2",
+      "checked_on": "2026-11-29"
     }
   ],
   "results": {

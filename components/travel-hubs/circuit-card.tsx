@@ -133,7 +133,6 @@ export function CircuitCard({
           {circuit.photo ? (
             <CreditedPhoto
               photo={circuit.photo}
-              hideCaption
               className="min-w-0"
               imageClassName="aspect-square sm:aspect-[16/9] sm:rounded-none"
             />
@@ -178,12 +177,6 @@ export function CircuitCard({
             </div>
           </div>
         </div>
-        {circuit.photo ? (
-          <p
-            className="text-muted-foreground text-small px-4 pb-2 leading-5"
-            dangerouslySetInnerHTML={{ __html: circuit.photo.creditHtml }}
-          />
-        ) : null}
       </div>
       <div className="border-border flex flex-1 flex-col gap-3 border-t px-4 py-3">
         {circuit.hasNotes ? (

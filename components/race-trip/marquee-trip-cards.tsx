@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import Link from "next/link"
 import { ArrowRight, Sparkles } from "lucide-react"
 import { PhotoCreditLine, VenuePhoto } from "@/components/nascar/nascar-photo"
@@ -35,15 +36,15 @@ export function MarqueeTripCards({ trips }: { trips: readonly MarqueeTrip[] }) {
         >
           {trip.photo ? (
             <figure className="bg-muted">
-              <div className="aspect-[16/10] overflow-hidden">
+              <div className="relative aspect-[16/10] overflow-hidden">
                 <VenuePhoto
                   photo={trip.photo}
                   sizes="(min-width: 1280px) 400px, (min-width: 768px) 45vw, 100vw"
                 />
+                <PhotoAttribution>
+                  <PhotoCreditLine photo={trip.photo} />
+                </PhotoAttribution>
               </div>
-              <figcaption className="text-muted-foreground px-5 pb-1 pt-2">
-                <PhotoCreditLine photo={trip.photo} />
-              </figcaption>
             </figure>
           ) : null}
           <div className="flex min-w-0 flex-1 flex-col gap-3 p-5">

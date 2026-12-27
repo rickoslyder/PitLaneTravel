@@ -62,6 +62,7 @@ import {
   grandstandComparedPhrase
 } from "@/lib/grandstand-copy"
 import { roofStatus } from "@/lib/grandstand-flags"
+import { compareGrandstandsByView } from "@/lib/grandstand-order"
 import {
   formatCalendarDayRange,
   formatRaceCalendarDate
@@ -1304,7 +1305,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   })
 
   const stands = withGrandstandOverrides(slug, input.grandstands)
-    .sort((a, b) => (b.viewRating ?? 0) - (a.viewRating ?? 0))
+    .sort(compareGrandstandsByView)
     .map<CircuitHubStand>(stand => ({
       id: stand.id,
       name: stand.name,

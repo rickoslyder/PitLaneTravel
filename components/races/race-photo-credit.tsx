@@ -1,20 +1,41 @@
-"use client"
-
-import { Info } from "lucide-react"
-import { useId, useState } from "react"
+import { MapCredit } from "@/components/photos/map-credit"
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import { creditNotesCrop, type RaceImageCredit } from "@/lib/race-series-image"
-import { cn } from "@/lib/utils"
 import "@/styles/race-photo-credit.css"
 
 const linkClass = "underline underline-offset-2"
 
-function CreditLinks({
+export function CreditLinks({
   credit,
   className
 }: {
   credit: RaceImageCredit
   className?: string
 }) {
+  if (credit.kind === "map") {
+    return (
+      <>
+        Map data ©{" "}
+        <a
+          href={credit.commonsUrl}
+          className={className}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {credit.author}
+        </a>
+        ,{" "}
+        <a
+          href={credit.licenceUrl}
+          className={className}
+          rel="license noopener noreferrer"
+          target="_blank"
+        >
+          {credit.licence}
+        </a>
+      </>
+    )
+  }
   if (credit.creditDate) {
     return (
       <>
@@ -142,55 +163,20 @@ function CreditLinks({
   )
 }
 
-/** The wording a source asks for: its licence notice and its date. */
-function datedCredit(credit: RaceImageCredit): string {
-  return `Photo: ${credit.author}, ${credit.licence}, ${credit.creditDate}, via Wikimedia Commons`
-}
-
-function creditSummary(credit: RaceImageCredit): string {
-  if (credit.creditDate) return datedCredit(credit)
-  if (credit.sourceName === "Flickr") {
-    return `Photo: ${credit.author}, ${credit.licence}, via Flickr`
-  }
-  return credit.sourceName
-    ? `Photo: ${credit.author} / ${credit.sourceName}, ${credit.licence}`
-    : `Photo: ${credit.author}, ${credit.licence}${creditNotesCrop(credit) ? " (cropped)" : ""}, via Wikimedia Commons`
-}
-
-/** The short credit on the pill. */
-function creditLabel(credit: RaceImageCredit): string {
-  if (credit.creditDate) return datedCredit(credit)
-  if (credit.sourceName === "Flickr") {
-    return `Photo: ${credit.author}, ${credit.licence}`
-  }
-  return credit.sourceName
-    ? `Photo: ${credit.author} / ${credit.sourceName}`
-    : `Photo: ${credit.author}, ${credit.licence}`
-}
-
 /**
- * Public credit for a hosted race photograph.
- * A compact corner pill sits on the image; the full credit and its links
- * appear on hover, keyboard focus, or a tap, so they are never hover-only.
- * With `expanded`, the full linked credit line is always shown instead.
+ * Public credit for a hosted race picture. A photograph has the shared "i"
+ * button; a map's credit is written on it. A thumbnail too small for either
+ * keeps the credit for screen readers only.
  */
 export function RacePhotoCredit({
   credit,
   visuallyHidden = false,
-  expanded = false
+  corner
 }: {
   credit: RaceImageCredit
   visuallyHidden?: boolean
-  /** Show the whole credit line, linked, with no pill to open. */
-  expanded?: boolean
+  corner?: "bottom-right" | "bottom-left" | "top-right" | "top-left"
 }) {
-  const [pinned, setPinned] = useState(false)
-  const [hovered, setHovered] = useState(false)
-  const [focused, setFocused] = useState(false)
-  const open = pinned || hovered || focused
-  const detailsId = useId()
-  const summary = creditSummary(credit)
-
   if (visuallyHidden) {
     return (
       <p className="race-photo-credit sr-only" data-race-photo-credit="">
@@ -199,64 +185,17 @@ export function RacePhotoCredit({
     )
   }
 
-  if (expanded) {
+  if (credit.kind === "map") {
     return (
-      <p
-        className="race-photo-credit-details race-photo-credit-line pointer-events-auto m-1.5 max-w-[min(calc(100%-0.75rem),22rem)] rounded-md px-2 py-0.5 text-right"
-        data-race-photo-credit=""
-        data-state="open"
-        onClick={event => event.stopPropagation()}
-      >
-        <CreditLinks credit={credit} className={linkClass} />
-      </p>
+      <MapCredit>
+        <CreditLinks credit={credit} />
+      </MapCredit>
     )
   }
 
   return (
-    <div
-      className="race-photo-credit pointer-events-auto flex w-full min-w-0 max-w-full flex-col-reverse items-start gap-1 p-1.5"
-      data-race-photo-credit=""
-      data-state={open ? "open" : "closed"}
-      onClick={event => event.stopPropagation()}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocusCapture={() => setFocused(true)}
-      onBlurCapture={event => {
-        const next = event.relatedTarget
-        if (next instanceof Node && event.currentTarget.contains(next)) return
-        setFocused(false)
-        setPinned(false)
-      }}
-      onKeyDown={event => {
-        if (event.key === "Escape") {
-          setPinned(false)
-          setFocused(false)
-          if (event.target instanceof HTMLElement) event.target.blur()
-        }
-      }}
-    >
-      <button
-        type="button"
-        className={cn(
-          "race-photo-credit-pill flex w-auto min-w-0 max-w-[min(100%,12rem)] items-center gap-1 py-0.5 pl-2 pr-1.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:max-w-full"
-        )}
-        aria-expanded={open}
-        aria-controls={detailsId}
-        aria-label={
-          open ? "Hide photograph credit" : `Show photograph credit. ${summary}`
-        }
-        onClick={() => setPinned(current => !current)}
-      >
-        <span className="min-w-0">{creditLabel(credit)}</span>
-        <Info aria-hidden="true" className="size-3 shrink-0" />
-      </button>
-      <div
-        id={detailsId}
-        hidden={!open}
-        className="race-photo-credit-details max-w-[min(100%,20rem)] rounded-md px-2 py-1.5"
-      >
-        <CreditLinks credit={credit} className={linkClass} />
-      </div>
-    </div>
+    <PhotoAttribution corner={corner} data-race-photo-credit="">
+      <CreditLinks credit={credit} className={linkClass} />
+    </PhotoAttribution>
   )
 }

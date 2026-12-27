@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import { Fragment, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
@@ -64,7 +65,6 @@ import {
   Waypoints
 } from "lucide-react"
 import { SeriesBadge } from "@/components/series/series-badge"
-import { SERIES } from "@/config/series"
 import { trackMapForSlug } from "@/data/track-maps"
 import { TrackMapArt, TrackMapCredit } from "@/components/maps/track-map-figure"
 import { CircuitSectionNav } from "@/components/circuits/circuit-section-nav"
@@ -123,14 +123,6 @@ function Subsection({
   )
 }
 
-function CreditLine({ photo }: { photo: CircuitHubPhoto }) {
-  return <span dangerouslySetInnerHTML={{ __html: photo.creditHtml }} />
-}
-
-function seriesAccent(name: string | null): string | undefined {
-  return SERIES.find(series => series.name === name)?.accentColor
-}
-
 /** A licensed photograph with its credit. Only the hero loads eagerly. */
 function HubPhoto({
   photo,
@@ -147,25 +139,25 @@ function HubPhoto({
 }) {
   return (
     <figure className={cn("min-w-0", className)}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files with their own srcset */}
-      <img
-        src={photo.src}
-        srcSet={photo.srcSet}
-        sizes={sizes}
-        width={photo.width}
-        height={photo.height}
-        alt={photo.alt}
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : undefined}
-        decoding="async"
-        className={cn("h-auto w-full rounded-lg", imageClassName)}
-      />
-      <figcaption className="attribution pt-1">
-        {photo.caption ? (
-          <span className="block pb-0.5">{photo.caption}</span>
-        ) : null}
-        <CreditLine photo={photo} />
-      </figcaption>
+      <div className="relative">
+        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files with their own srcset */}
+        <img
+          src={photo.src}
+          srcSet={photo.srcSet}
+          sizes={sizes}
+          width={photo.width}
+          height={photo.height}
+          alt={photo.alt}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
+          decoding="async"
+          className={cn("h-auto w-full rounded-lg", imageClassName)}
+        />
+        <PhotoAttribution html={photo.creditHtml} />
+      </div>
+      {photo.caption ? (
+        <figcaption className="attribution pt-1">{photo.caption}</figcaption>
+      ) : null}
     </figure>
   )
 }
@@ -183,23 +175,25 @@ function ArtDirectedHero({
 }) {
   return (
     <figure className="min-w-0">
-      <picture>
-        <source media="(max-width: 767px)" srcSet={mobilePhoto.src} />
-        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP crops */}
-        <img
-          src={photo.src}
-          srcSet={photo.srcSet}
-          sizes="(min-width: 1024px) 720px, 100vw"
-          alt={photo.alt}
-          fetchPriority="high"
-          decoding="async"
-          className="w-full object-cover"
-        />
-      </picture>
-      <figcaption className="attribution pt-1">
-        {photo.caption ? <span className="block">{photo.caption}</span> : null}
-        <CreditLine photo={photo} />
-      </figcaption>
+      <div className="relative">
+        <picture>
+          <source media="(max-width: 767px)" srcSet={mobilePhoto.src} />
+          {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP crops */}
+          <img
+            src={photo.src}
+            srcSet={photo.srcSet}
+            sizes="(min-width: 1024px) 720px, 100vw"
+            alt={photo.alt}
+            fetchPriority="high"
+            decoding="async"
+            className="w-full object-cover"
+          />
+        </picture>
+        <PhotoAttribution html={photo.creditHtml} />
+      </div>
+      {photo.caption ? (
+        <figcaption className="attribution pt-1">{photo.caption}</figcaption>
+      ) : null}
     </figure>
   )
 }
@@ -242,10 +236,7 @@ function RaceList({
           <HubIcon icon={CalendarDays} />
           <div className="min-w-0 flex-1 space-y-1">
             {race.seriesName ? (
-              <SeriesBadge
-                label={race.seriesName}
-                accentColor={seriesAccent(race.seriesName)}
-              />
+              <SeriesBadge label={race.seriesName} neutral />
             ) : null}
             <p className="break-words font-semibold">
               {race.external ? (
@@ -490,12 +481,7 @@ function HeroNext({ hub }: { hub: CircuitHub }) {
               <ExternalLinkIcon aria-hidden="true" className="size-4" />
             </ExternalLink>
           ) : (
-            <Link
-              href={next.href}
-              className="ch-cta"
-              aria-label={`Plan your trip to the ${next.title}`}
-              data-circuit-hero-cta=""
-            >
+            <Link href={next.href} className="ch-cta" data-circuit-hero-cta="">
               Plan this race weekend
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
@@ -573,7 +559,7 @@ function HeroMedia({
   if (image) {
     return (
       <div className="ch-hero-media">
-        <figure>
+        <figure className="relative">
           <Image
             src={image.src}
             alt={image.alt}
@@ -583,9 +569,7 @@ function HeroMedia({
             priority
             className="w-full object-cover"
           />
-          <figcaption>
-            <RacePhotoCredit credit={image.credit} />
-          </figcaption>
+          <RacePhotoCredit credit={image.credit} />
         </figure>
       </div>
     )
@@ -674,9 +658,7 @@ function Hero({
         <div className="ch-hero-night" data-night-hero="">
           <NightHeroImage photo={night} />
           <HeroHeading hub={hub} onPhoto />
-          <div className="relative mt-2 px-3 md:px-7">
-            <NightHeroCredit photo={night} />
-          </div>
+          <NightHeroCredit photo={night} />
         </div>
         <div className="ch-hero-card">{next}</div>
       </section>
@@ -720,38 +702,38 @@ function KeyFacts({ hub }: { hub: CircuitHub }) {
           const text = [fact.link?.label, fact.text].filter(Boolean).join(", ")
           return (
             <div key={fact.term} className="ch-tile">
-              <HubIcon icon={factIcon(fact.term)} size="sm" />
-              <div className="min-w-0 space-y-0.5">
-                <dt>{fact.term}</dt>
-                <dd data-figure={isFigure(text) ? "" : undefined}>
-                  {fact.link ? (
-                    fact.link.external ? (
-                      <ExternalLink href={fact.link.href}>
-                        {fact.link.label}
-                      </ExternalLink>
-                    ) : (
-                      <Link href={fact.link.href} className={LINK}>
-                        {fact.link.label}
-                      </Link>
-                    )
-                  ) : null}
-                  {fact.link && fact.text ? ", " : null}
-                  {fact.text}
-                </dd>
-              </div>
+              <dt>
+                <HubIcon icon={factIcon(fact.term)} size="sm" />
+                {fact.term}
+              </dt>
+              <dd data-figure={isFigure(text) ? "" : undefined}>
+                {fact.link ? (
+                  fact.link.external ? (
+                    <ExternalLink href={fact.link.href}>
+                      {fact.link.label}
+                    </ExternalLink>
+                  ) : (
+                    <Link href={fact.link.href} className={LINK}>
+                      {fact.link.label}
+                    </Link>
+                  )
+                ) : null}
+                {fact.link && fact.text ? ", " : null}
+                {fact.text}
+              </dd>
             </div>
           )
         })}
         {trackFacts.map(fact => (
           <div key={fact.label} className="ch-tile" data-track-fact="">
-            <HubIcon icon={factIcon(fact.label)} size="sm" />
-            <div className="min-w-0 space-y-0.5">
-              <dt>{fact.label}</dt>
-              <dd data-figure={isFigure(fact.value) ? "" : undefined}>
-                {fact.value}
-              </dd>
-              {fact.note ? <dd data-note="">{fact.note}</dd> : null}
-            </div>
+            <dt>
+              <HubIcon icon={factIcon(fact.label)} size="sm" />
+              {fact.label}
+            </dt>
+            <dd data-figure={isFigure(fact.value) ? "" : undefined}>
+              {fact.value}
+            </dd>
+            {fact.note ? <dd data-note="">{fact.note}</dd> : null}
           </div>
         ))}
       </dl>
@@ -940,7 +922,7 @@ function Seating({ seating }: { seating: NonNullable<CircuitHub["seating"]> }) {
         <Link
           href={seating.guideHref}
           className="ch-action shrink-0 self-start lg:self-center"
-          data-primary=""
+          data-text-link=""
         >
           Full Formula 1 grandstand guide
           <ArrowRight aria-hidden="true" />
@@ -1190,7 +1172,7 @@ function Sources({ hub }: { hub: CircuitHub }) {
           <ul className="attribution space-y-2">
             {hub.photoCredits.map(photo => (
               <li key={photo.src} className="break-words">
-                <CreditLine photo={photo} />
+                <span dangerouslySetInnerHTML={{ __html: photo.creditHtml }} />
               </li>
             ))}
           </ul>

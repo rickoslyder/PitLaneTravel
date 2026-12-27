@@ -6,11 +6,35 @@ import { buildRaceHistoryHeading } from "@/lib/race-page-metadata"
 import { Button } from "@/components/ui/button"
 import { PageIntro } from "@/components/design/page-intro"
 import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
+import { HistoryTableScroll } from "@/components/races/history/history-table-scroll"
+import { rehypeTableSectionTitles } from "@/components/guides/guide-markdown"
+import { regionLabelForTable } from "@/lib/guide-table-scroll"
+import type { Components } from "react-markdown"
 import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import "@/styles/prose.css"
+
+function historyMarkdownComponents(pageLabel: string): Components {
+  return {
+    ...demotedMarkdownHeadings,
+    table: ({ children, node: _node, ...props }) => {
+      // rehype stamps the heading above each table as data-region-title;
+      // keep it out of the rendered <table>.
+      const { "data-region-title": regionTitle, ...tableProps } =
+        props as typeof props & {
+          "data-region-title"?: string
+        }
+      const heading = String(regionTitle ?? "").trim()
+      return (
+        <HistoryTableScroll label={regionLabelForTable(pageLabel, heading)}>
+          <table {...tableProps}>{children}</table>
+        </HistoryTableScroll>
+      )
+    }
+  }
+}
 
 interface RaceHistoryPageProps {
   race: RaceWithDetails
@@ -39,7 +63,8 @@ export function RaceHistoryPage({ race, history }: RaceHistoryPageProps) {
         <div className="prose prose-gray dark:prose-invert max-w-measure">
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
-            components={demotedMarkdownHeadings}
+            rehypePlugins={[rehypeTableSectionTitles]}
+            components={historyMarkdownComponents(race.name + " history")}
           >
             {history.fullHistory}
           </ReactMarkdown>

@@ -1,3 +1,4 @@
+import { requireGuideHero } from "@/components/guides/guide-hero"
 import { GuideShell } from "@/components/guides/guide-shell"
 import { GuideWithFigures } from "@/components/guides/guide-with-figures"
 import { RaceHubArticle } from "@/components/guides/race-hub-article"
@@ -89,6 +90,7 @@ export function RaceHubSubpageView({
           publishedAt={page.publishedAt}
           updatedAt={page.updatedAt}
           headings={extractGuideHeadings(page.article)}
+          hero={requireGuideHero(`${page.hubSlug}/${page.slug}`)}
         >
           <GuideWithFigures
             routeKey={`${page.hubSlug}/${page.slug}`}

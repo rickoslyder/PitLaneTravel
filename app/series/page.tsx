@@ -56,24 +56,18 @@ export default function SeriesIndexPage() {
               data-series-card={entry.slug}
             >
               {photo ? (
-                <div className="bg-muted aspect-[16/9] overflow-hidden">
+                <div className="bg-muted relative aspect-[16/9] overflow-hidden">
                   <HubPhotoImage
                     photo={photo}
                     sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw"
                   />
+                  <HubPhotoCredit photo={photo} />
                 </div>
               ) : null}
               <div className="flex flex-1 flex-col gap-3 p-5">
-                <div className="flex items-center gap-3">
-                  <span
-                    aria-hidden
-                    className="size-3 shrink-0 rounded-full"
-                    style={{ backgroundColor: entry.accentColor }}
-                  />
-                  <h2 className="text-foreground text-xl font-semibold">
-                    {entry.name}
-                  </h2>
-                </div>
+                <h2 className="text-foreground text-xl font-semibold">
+                  {entry.name}
+                </h2>
                 <p className="text-muted-foreground text-sm font-medium">
                   {entry.seasonLabel}
                 </p>
@@ -116,9 +110,6 @@ export default function SeriesIndexPage() {
                 >
                   {entry.name} guides →
                 </Link>
-                {photo ? (
-                  <HubPhotoCredit photo={photo} className="pt-1" />
-                ) : null}
               </div>
             </Card>
           )
@@ -161,10 +152,7 @@ export default function SeriesIndexPage() {
                 {rows.map(({ entry, season }) => (
                   <tr key={entry.slug} className="border-b align-top">
                     <th scope="row" className="py-3 pr-4 font-medium">
-                      <SeriesBadge
-                        label={entry.shortName}
-                        accentColor={entry.accentColor}
-                      />{" "}
+                      <SeriesBadge label={entry.shortName} neutral />{" "}
                       <Link
                         href={`/series/${entry.slug}`}
                         className="hover:underline"

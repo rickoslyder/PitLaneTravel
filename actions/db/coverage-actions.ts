@@ -22,6 +22,7 @@ import {
 import { AuthError, requireAdmin } from "@/lib/auth"
 import { ActionState } from "@/types"
 import { eq } from "drizzle-orm"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 export type CoverageInventoryState = CoverageKindDiagnostic
 
@@ -214,6 +215,10 @@ export async function getCoverageMatrixAction(): Promise<
     }
   } catch (error) {
     console.error("[Coverage] Failed to get coverage matrix:", error)
-    return { isSuccess: false, message: "Failed to get coverage matrix" }
+    return loaderFailureInBuild(
+      "getCoverageMatrixAction",
+      error,
+      "Failed to get coverage matrix"
+    )
   }
 }

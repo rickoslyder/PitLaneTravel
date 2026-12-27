@@ -6,12 +6,14 @@ import { ActionState } from "@/types"
 import { InsertTransportInfo, SelectTransportInfo } from "@/db/schema"
 import { asc, desc, eq } from "drizzle-orm"
 import { requireAdmin, AuthError } from "@/lib/auth"
+import { rowsForParent } from "@/lib/build-query-cache"
 import {
   cachedPublicRead,
   PUBLIC_CACHE_TAGS,
   revalidatePublicPaths,
   revalidatePublicTags
 } from "@/lib/public-cache"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 function revalidateTransportCaches() {
   revalidatePublicTags(
@@ -64,10 +66,15 @@ const loadCachedTransportInfo = cachedPublicRead(
 
 const loadCachedTransportInfoByCircuit = cachedPublicRead(
   async (circuitId: string) => {
-    return db
-      .select()
-      .from(transportInfoTable)
-      .where(eq(transportInfoTable.circuitId, circuitId))
+    const select = () => db.select().from(transportInfoTable)
+    return rowsForParent<SelectTransportInfo>({
+      key: "transport-info:all",
+      parentId: circuitId,
+      parentIdOf: row => row.circuitId,
+      loadAll: () => select(),
+      loadOne: () =>
+        select().where(eq(transportInfoTable.circuitId, circuitId))
+    })
   },
   ["public", "transport-info-by-circuit"],
   { tags: [PUBLIC_CACHE_TAGS.transport] }
@@ -87,10 +94,11 @@ export async function getCircuitsWithTransportAction(): Promise<
     }
   } catch (error) {
     console.error("Error getting circuits with transport:", error)
-    return {
-      isSuccess: false,
-      message: "Failed to get circuits with transport"
-    }
+    return loaderFailureInBuild(
+      "getCircuitsWithTransportAction",
+      error,
+      "Failed to get circuits with transport"
+    )
   }
 }
 
@@ -105,7 +113,11 @@ export async function getTransportInfoAction(): Promise<ActionState<SelectTransp
     }
   } catch (error) {
     console.error("Error getting transport info:", error)
-    return { isSuccess: false, message: "Failed to get transport info" }
+    return loaderFailureInBuild(
+      "getTransportInfoAction",
+      error,
+      "Failed to get transport info"
+    )
   }
 }
 
@@ -122,7 +134,13 @@ export async function getTransportInfoByCircuitAction(
     }
   } catch (error) {
     console.error("Error getting transport info:", error)
-    return { isSuccess: false, message: "Failed to get transport info" }
+    // The admin transport page renders its own error from the envelope; the
+    // public circuit page unwraps it with requireLoaded.
+    return loaderFailureInBuild(
+      "getTransportInfoByCircuitAction",
+      error,
+      "Failed to get transport info"
+    )
   }
 }
 

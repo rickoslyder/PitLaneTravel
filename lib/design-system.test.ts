@@ -44,7 +44,6 @@ const hexBaseline: Record<string, number> = {
   "app/trips/[id]/_components/trip-header.tsx": 3,
   "components/affiliate-ad-tag.tsx": 9,
   "components/grandstands/grandstand-comparison.tsx": 1,
-  "components/landing/hero-photo.tsx": 11,
   "components/maps/circuit-seating-map.tsx": 9,
   "components/maps/locator-frame.tsx": 1,
   "components/maps/seating-sync.tsx": 1,
@@ -54,7 +53,6 @@ const hexBaseline: Record<string, number> = {
   "components/races/race-image-fallback.tsx": 7,
   "components/races/race-photo-credit.tsx": 2,
   "components/races/travel/AirportSearch.tsx": 1,
-  "components/races/travel/Map.tsx": 2,
   "components/series/series-badge.tsx": 1
 }
 
@@ -69,11 +67,14 @@ describe("design system", () => {
     }
   })
 
-  it("keeps the display size to the home hero", () => {
+  it("gives the home hero the race page title style, with no display size", () => {
     const users = publicSources.filter(file =>
       /\btext-display\b/.test(read(file))
     )
-    expect(users).toEqual(["components/landing/hero.tsx"])
+    expect(users).toEqual([])
+    expect(read("components/home/hero.tsx")).toContain(
+      'className="rg-h1 font-bold"'
+    )
   })
 
   it("has three container widths", () => {
@@ -116,11 +117,7 @@ describe("design system", () => {
       const tags = read(file).match(/<(?:motion\.)?h1\b[^>]*>/g) ?? []
       for (const tag of tags) {
         headings += 1
-        const size =
-          file === "components/landing/hero.tsx"
-            ? /className="[^"]*\btext-display\b/
-            : /className="[^"]*\btext-h1\b/
-        expect(tag, file).toMatch(size)
+        expect(tag, file).toMatch(/className="[^"]*\btext-h1\b/)
         expect(tag, file).toMatch(/className="[^"]*\bfont-bold\b/)
         expect(tag, file).not.toMatch(override)
       }

@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { CircuitTypeChip } from "@/components/race-trip/circuit-type-chip"
@@ -54,9 +55,9 @@ export function NascarNextRace({
           )}
         </div>
         {photo ? (
-          <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pb-2 pt-8 text-white/90">
+          <PhotoAttribution>
             <PhotoCreditLine photo={photo} />
-          </figcaption>
+          </PhotoAttribution>
         ) : null}
       </figure>
       <div className="flex min-w-0 flex-col gap-4 p-6 md:col-span-3 md:p-8">

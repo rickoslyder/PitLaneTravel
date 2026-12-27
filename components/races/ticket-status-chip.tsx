@@ -20,11 +20,19 @@ const CHIP =
 export function CardTicketChip({
   status,
   label,
-  className
+  className,
+  dotColor,
+  truncate = false,
+  background
 }: {
   status: TicketChipStatus
   label: string
   className?: string
+  /** A small status dot before the label. The label still carries the meaning. */
+  dotColor?: string | null
+  /** Cut a long label with an ellipsis instead of letting it wrap. */
+  truncate?: boolean
+  background?: string
 }) {
   return (
     <span
@@ -37,7 +45,7 @@ export function CardTicketChip({
         boxSizing: "border-box",
         border: "1px solid rgba(255, 255, 255, 0.35)",
         borderRadius: 999,
-        backgroundColor: "rgba(0, 0, 0, 0.68)",
+        backgroundColor: background ?? "rgba(0, 0, 0, 0.68)",
         padding: "2px 8px",
         color: "rgb(255, 255, 255)",
         fontWeight: 600,
@@ -49,7 +57,27 @@ export function CardTicketChip({
       data-ticket-status={status}
     >
       <TicketStatusIcon status={status} />
-      <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{label}</span>
+      {dotColor ? (
+        <span
+          aria-hidden="true"
+          style={{
+            width: 6,
+            height: 6,
+            flex: "none",
+            borderRadius: 999,
+            backgroundColor: dotColor
+          }}
+        />
+      ) : null}
+      <span
+        style={
+          truncate
+            ? { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis" }
+            : { minWidth: 0, overflowWrap: "anywhere" }
+        }
+      >
+        {label}
+      </span>
     </span>
   )
 }

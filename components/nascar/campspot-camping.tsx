@@ -21,6 +21,7 @@ export function CampspotCampingBlock({
   return (
     <aside
       data-campspot-camping=""
+      data-analytics-placement="camping"
       className="bg-card min-w-0 space-y-3 rounded-lg border p-4 sm:p-5"
     >
       <div className="space-y-1">

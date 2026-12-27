@@ -1,3 +1,4 @@
+import { DisplayHeadings } from "@/components/display-headings"
 import { RaceHubSubpageView } from "@/components/guides/race-hub-subpage-view"
 import { brand } from "@/config/brand"
 import { absoluteUrl, getGuide } from "@/lib/guides"
@@ -89,10 +90,12 @@ export default async function RaceHubSubpagePage({
   }))
 
   return (
-    <RaceHubSubpageView
-      page={page}
-      siblings={siblings}
-      gaVsGrandstandHref={publishedGuideHref(GA_VS_GRANDSTAND_SLUG)}
-    />
+    <DisplayHeadings>
+      <RaceHubSubpageView
+        page={page}
+        siblings={siblings}
+        gaVsGrandstandHref={publishedGuideHref(GA_VS_GRANDSTAND_SLUG)}
+      />
+    </DisplayHeadings>
   )
 }

@@ -21,6 +21,9 @@ const sessionSchema = z.object({
   start_utc: z.string().min(1),
   tz: z.string().min(1),
   source_url: optionalHttpsUrl,
+  checked_on: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "checked_on must be yyyy-MM-dd"),
   status: z.string().min(1).nullable().optional()
 })
 

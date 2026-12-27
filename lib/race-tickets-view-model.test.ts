@@ -13,6 +13,7 @@ import {
   raceTicketsForRace,
   sellerDisclosure,
   groupedAmount,
+  isConcessionTicket,
   type TicketRowInput
 } from "./race-tickets-view-model"
 
@@ -61,6 +62,23 @@ describe("parsePrice", () => {
       currency: "CZK"
     })
     expect(parsePrice("From US$86")).toMatchObject({ amount: 86, from: true })
+  })
+
+  it("reads HUF amounts with their prefix", () => {
+    expect(parsePrice("HUF 81,400")).toMatchObject({
+      amount: 81400,
+      currency: "HUF",
+      text: "HUF 81,400"
+    })
+    expect(parsePrice("HUF 311,100")).toMatchObject({
+      amount: 311100,
+      currency: "HUF",
+      text: "HUF 311,100"
+    })
+    expect(parsePrice("From HUF 81,400")).toMatchObject({
+      amount: 81400,
+      from: true
+    })
   })
 
   it("returns null for anything it cannot read", () => {
@@ -687,5 +705,632 @@ describe("groupedAmount", () => {
     expect(groupedAmount(2087)).toBe("2,087")
     expect(groupedAmount(55)).toBe("55")
     expect(groupedAmount(86.5)).toBe("86.50")
+  })
+})
+
+describe("adult fares set the headline price", () => {
+  const RACE = {
+    slug: "austrian-grand-prix-2027-f1-2027",
+    name: "Austrian Grand Prix",
+    // Sunday, July 4, 2027
+    date: "2027-07-04T13:00:00.000Z",
+    weekend_start: "2027-07-02T08:00:00.000Z",
+    weekend_end: "2027-07-04T16:00:00.000Z"
+  }
+  const CHECKED: RaceTicketStatusEntry = {
+    status: "on_sale",
+    checkedOn: "2026-12-07",
+    sellerUrl: "https://tickets.formula1.com",
+    sellerName: "F1 Store"
+  }
+  const featuredName = (lines: { label: string; price: string }[]) => {
+    const tickets = buildRaceTickets({
+      race: RACE,
+      checked: CHECKED,
+      extraLines: lines
+    })
+    const product = tickets.sellers
+      .flatMap(seller => seller.products)
+      .find(item => item.id === tickets.featuredProductId)
+    return { tickets, name: product?.name ?? null }
+  }
+  const costText = (tickets: ReturnType<typeof buildRaceTickets>) =>
+    tickets.gift.find(cell => cell.key === "cost")!.text
+
+  it("recognises child, junior, youth and reduced or disability lines", () => {
+    for (const name of [
+      "T3 grandstand, child under 15",
+      "General admission, children aged 12 and under",
+      "Junior grandstand",
+      "Youth general admission",
+      "General admission, reduced (disability badge)",
+      "Grandstand, wheelchair space",
+      "Disabled access, general admission",
+      "Concession general admission"
+    ]) {
+      expect(isConcessionTicket(name), name).toBe(true)
+    }
+    for (const name of [
+      "General admission, 3 days",
+      "T3 grandstand, adult",
+      "T3 grandstand, adult, 3 days",
+      "Reduced view grandstand",
+      "Bronze general admission, Sunday"
+    ]) {
+      expect(isConcessionTicket(name), name).toBe(false)
+    }
+  })
+
+  it("picks an adult fare for Best available and Cost for two, as on Austria 2027", () => {
+    const austria = RACE_TICKET_STATUS["austrian-grand-prix-2027-f1-2027"]
+    const lines = austria?.prices?.lines ?? []
+    expect(lines.map(line => line.label)).toEqual([
+      "T3 grandstand, adult, 3 days",
+      "T3 grandstand, reduced (disability badge), 3 days",
+      "T3 grandstand, child under 15, 3 days"
+    ])
+    expect(isConcessionTicket("T3 grandstand, adult, 3 days")).toBe(false)
+    expect(
+      isConcessionTicket("T3 grandstand, reduced (disability badge), 3 days")
+    ).toBe(true)
+    expect(isConcessionTicket("T3 grandstand, child under 15, 3 days")).toBe(
+      true
+    )
+
+    const tickets = raceTicketsForRace({
+      race: RACE,
+      rows: [],
+      checked: austria,
+      storeOffer: null,
+      finished: false
+    })
+    const products = tickets.sellers.flatMap(seller => seller.products)
+    const featured = products.find(
+      product => product.id === tickets.featuredProductId
+    )
+    expect(featured?.name).toBe("T3 grandstand, adult, 3 days")
+    expect(featured?.priceText).toBe("€660")
+    expect(products.map(product => product.name)).toEqual(
+      expect.arrayContaining([
+        "T3 grandstand, reduced (disability badge), 3 days",
+        "T3 grandstand, child under 15, 3 days"
+      ])
+    )
+    expect(products.filter(product => product.featured)).toHaveLength(1)
+
+    const cost = costText(tickets)
+    expect(cost).toContain("T3 grandstand: €1,320 for two.")
+    // Child €42 × 2 and reduced €330 × 2 must not set Cost for two.
+    expect(cost).not.toContain("€84")
+    expect(cost).not.toContain("€660")
+    expect(cost).not.toMatch(/child|reduced|disab/i)
+  })
+
+  it.each([
+    {
+      slug: "british-grand-prix-2027-f1-2027",
+      name: "British Grand Prix",
+      // Sunday, July 4, 2027
+      date: "2027-07-04T13:00:00.000Z",
+      weekend_start: "2027-07-02T08:00:00.000Z",
+      weekend_end: "2027-07-04T16:00:00.000Z",
+      from: "£635",
+      forTwo: "£1,270"
+    },
+    {
+      slug: "italian-grand-prix-2027-f1-2027",
+      name: "Italian Grand Prix",
+      // Sunday, September 5, 2027
+      date: "2027-09-05T13:00:00.000Z",
+      weekend_start: "2027-09-03T08:00:00.000Z",
+      weekend_end: "2027-09-05T16:00:00.000Z",
+      from: "€899",
+      forTwo: "€1,798"
+    }
+  ])(
+    "counts the checked grandstand lines for $slug: From $from and Cost for two $forTwo",
+    ({ from, forTwo, ...race }) => {
+      const checked = RACE_TICKET_STATUS[race.slug]
+      expect(checked).toBeDefined()
+      const lines = checked!.prices?.lines ?? []
+      expect(lines.length).toBeGreaterThan(0)
+      // Each line names a "grandstand", so it counts as race-day admission.
+      for (const line of lines) {
+        expect(line.label, line.label).toMatch(/\bgrandstand\b/)
+      }
+
+      const tickets = buildRaceTickets({ race, checked, rows: [] })
+      const products = tickets.sellers.flatMap(seller => seller.products)
+      expect(products.length).toBe(lines.length)
+      for (const product of products) {
+        expect(product.admitsRaceDay, product.name).toBe(true)
+      }
+      expect(tickets.from?.text).toBe(from)
+      expect(costText(tickets)).toContain(`${forTwo} for two`)
+    }
+  )
+
+  it("keeps child and reduced lines in the product list, but never features them", () => {
+    const { tickets, name } = featuredName([
+      { label: "T3 grandstand, child under 15", price: "US$44.82" },
+      {
+        label: "General admission, reduced (disability badge)",
+        price: "US$105.65"
+      },
+      { label: "General admission, 3 days", price: "US$212.37" },
+      { label: "T3 grandstand, adult", price: "US$704.35" }
+    ])
+    expect(name).toBe("General admission, 3 days")
+    const products = tickets.sellers.flatMap(seller => seller.products)
+    expect(products.map(product => product.name)).toEqual(
+      expect.arrayContaining([
+        "T3 grandstand, child under 15",
+        "General admission, reduced (disability badge)"
+      ])
+    )
+    expect(products.filter(product => product.featured)).toHaveLength(1)
+    expect(tickets.offerCount).toBe(4)
+  })
+
+  it("leaves out child, junior and youth lines from Cost for two", () => {
+    const { tickets } = featuredName([
+      { label: "Junior grandstand", price: "US$20" },
+      { label: "Youth general admission", price: "US$15" },
+      { label: "General admission, 3 days", price: "US$200" },
+      { label: "T3 grandstand, adult", price: "US$700" }
+    ])
+    const cost = costText(tickets)
+    expect(cost).toContain("General admission: US$400 for two.")
+    expect(cost).toContain("T3 grandstand: US$1,400 for two.")
+    expect(cost).not.toMatch(/Junior|Youth/)
+  })
+
+  it("is unchanged when every line is an adult fare", () => {
+    const { tickets, name } = featuredName([
+      { label: "General admission, Race Day", price: "US$55" },
+      { label: "Reserved seat, Race Day", price: "From US$86" }
+    ])
+    expect(name).toBe("General admission, Race Day")
+    expect(costText(tickets)).toContain("General admission: US$110 for two.")
+    expect(costText(tickets)).toContain("Reserved seat: from US$172 for two.")
+  })
+
+  it("keeps child, junior, youth and reduced fares out of the from price", () => {
+    const { tickets } = featuredName([
+      { label: "General admission, child under 15", price: "€42" },
+      { label: "Junior grandstand", price: "€55" },
+      { label: "Youth general admission", price: "€60" },
+      { label: "General admission, reduced (disability badge)", price: "€330" },
+      { label: "Grandstand, wheelchair space", price: "€100" },
+      { label: "General admission, 3 days", price: "€660" }
+    ])
+    expect(tickets.from).toMatchObject({
+      text: "€660",
+      amount: 660,
+      currency: "€"
+    })
+    const featured = tickets.sellers
+      .flatMap(seller => seller.products)
+      .find(product => product.id === tickets.featuredProductId)
+    expect(tickets.from?.productId).toBe(featured?.id)
+  })
+
+  it("shows the adult fare in from on Austria 2027, not the child fare", () => {
+    const austria = RACE_TICKET_STATUS["austrian-grand-prix-2027-f1-2027"]
+    const tickets = raceTicketsForRace({
+      race: RACE,
+      rows: [],
+      checked: austria,
+      storeOffer: null,
+      finished: false
+    })
+    expect(tickets.from).toMatchObject({
+      text: "€660",
+      amount: 660,
+      currency: "€"
+    })
+  })
+
+  it("degrades safely when a race lists only concession lines", () => {
+    const { tickets, name } = featuredName([
+      { label: "General admission, child under 12", price: "US$10" },
+      { label: "Grandstand, reduced (disability badge)", price: "US$90" }
+    ])
+    expect(tickets.state).toBe("buy_now")
+    expect(name).toBe("General admission, child under 12")
+    expect(tickets.from).toMatchObject({ amount: 10 })
+    const cost = tickets.gift.find(cell => cell.key === "cost")!
+    expect(cost.unknown).toBe(false)
+    expect(cost.text).toContain("for two")
+  })
+
+  it("does not crash when the concession line has no readable price", () => {
+    const { tickets, name } = featuredName([
+      { label: "General admission, child under 12", price: "Free" },
+      { label: "General admission, 3 days", price: "US$212.37" }
+    ])
+    expect(name).toBe("General admission, 3 days")
+    expect(costText(tickets)).toContain("US$424.74 for two.")
+  })
+})
+
+describe("age-band and concession tiers never set the headline price", () => {
+  const live = (slug: string, weekendStart: string, weekendEnd: string) => {
+    const tickets = raceTicketsForRace({
+      race: {
+        slug,
+        name: slug,
+        date: weekendEnd,
+        weekend_start: weekendStart,
+        weekend_end: weekendEnd
+      },
+      rows: [],
+      checked: RACE_TICKET_STATUS[slug],
+      storeOffer: null,
+      finished: false
+    })
+    const products = tickets.sellers.flatMap(seller => seller.products)
+    const featured = products.find(
+      product => product.id === tickets.featuredProductId
+    )
+    const cost = tickets.gift.find(cell => cell.key === "cost")!.text
+    return { tickets, products, featured, cost }
+  }
+
+  it("Portugal MotoGP 2027: the ages 8 to 16 grandstand is not the headline", () => {
+    const { tickets, products, featured, cost } = live(
+      "grand-prix-of-portugal-2027-motogp-2027",
+      "2027-03-26T09:00:00.000Z",
+      "2027-03-28T15:00:00.000Z"
+    )
+    expect(tickets.from).toMatchObject({ amount: 155.78, text: "€155.78" })
+    expect(featured?.amount).toBe(155.78)
+    expect(featured?.name).toBe("Grandstand Portimão, Friday to Sunday")
+    expect(tickets.from?.productId).toBe(featured?.id)
+    expect(cost).toContain("Grandstand Portimão: €311.56 for two.")
+    expect(cost).not.toContain("171.90")
+    expect(cost).not.toContain("85.95")
+    // Still listed in full.
+    expect(products.map(product => product.name)).toContain(
+      "Main Grandstand, lower tier, ages 8 to 16"
+    )
+  })
+
+  it("Spain MotoGP 2027: the ages 65 and over or 14 to 25 GA is not the headline", () => {
+    const { tickets, products, featured, cost } = live(
+      "grand-prix-of-spain-2027-motogp-2027",
+      "2027-04-30T09:00:00.000Z",
+      "2027-05-02T15:00:00.000Z"
+    )
+    expect(tickets.from).toMatchObject({ amount: 80.58, text: "€80.58" })
+    expect(featured?.amount).toBe(80.58)
+    expect(featured?.name).toBe("General admission, Friday to Sunday")
+    expect(cost).toContain("General admission: €161.16 for two.")
+    expect(cost).not.toContain("59.09")
+    expect(cost).not.toContain("118.18")
+    expect(products.map(product => product.name)).toContain(
+      "General admission, ages 65 and over or 14 to 25"
+    )
+  })
+
+  it("Imola WEC 2027: the ages 13 to 24 and over 65 GA is not the headline", () => {
+    const { tickets, products, featured, cost } = live(
+      "6-hours-of-imola-2027-wec-2027",
+      "2027-04-16T09:00:00.000Z",
+      "2027-04-18T15:00:00.000Z"
+    )
+    // Not the concession's €35 (or €70 for two).
+    expect(tickets.from?.amount).not.toBe(35)
+    expect(featured?.name).not.toMatch(/ages/)
+    expect(tickets.from?.productId).toBe(featured?.id)
+    // The cheapest adult race-day line is the Sunday ticket at €45; the adult
+    // weekend general admission (from €55) sets the €110 for two.
+    expect(tickets.from).toMatchObject({ amount: 45, text: "€45" })
+    expect(cost).toContain("Weekend general admission: €110 for two.")
+    expect(cost).not.toContain("€70")
+    expect(products.map(product => product.name)).toContain(
+      "Weekend general admission, ages 13 to 24 and over 65"
+    )
+  })
+
+  it("keeps age-band lines out of the headline for synthetic labels", () => {
+    const RACE = {
+      slug: "synthetic-2027",
+      name: "Synthetic Grand Prix",
+      date: "2027-07-04T13:00:00.000Z",
+      weekend_start: "2027-07-02T08:00:00.000Z",
+      weekend_end: "2027-07-04T16:00:00.000Z"
+    }
+    const CHECKED: RaceTicketStatusEntry = {
+      status: "on_sale",
+      checkedOn: "2026-12-07",
+      sellerUrl: "https://tickets.example-circuit.com",
+      sellerName: "Example Circuit"
+    }
+    for (const concession of [
+      "General admission, senior",
+      "General admission, seniors",
+      "General admission, student",
+      "General admission, under 25",
+      "General admission, over 65",
+      "General admission, 65 and over",
+      "General admission, ages 14 to 25",
+      "General admission, pensioner",
+      "General admission, half price",
+      "Grandstand A, half price (meia-entrada)",
+      "Junior seat in T2, T4 or T6, ages 14 and under, with an adult"
+    ]) {
+      const tickets = buildRaceTickets({
+        race: RACE,
+        checked: CHECKED,
+        extraLines: [
+          { label: concession, price: "€20" },
+          { label: "General admission, 3 days", price: "€100" }
+        ]
+      })
+      expect(tickets.from, concession).toMatchObject({ amount: 100 })
+      const featured = tickets.sellers
+        .flatMap(seller => seller.products)
+        .find(product => product.id === tickets.featuredProductId)
+      expect(featured?.name, concession).toBe("General admission, 3 days")
+      const cost = tickets.gift.find(cell => cell.key === "cost")!.text
+      expect(cost, concession).toContain("General admission: €200 for two.")
+      expect(cost, concession).not.toContain("€40")
+      expect(
+        tickets.sellers
+          .flatMap(seller => seller.products)
+          .map(product => product.name),
+        concession
+      ).toContain(concession)
+    }
+  })
+
+  it("recognises age bands and concessions without catching adult labels", () => {
+    for (const name of [
+      "Main Grandstand, lower tier, ages 8 to 16",
+      "General admission, ages 65 and over or 14 to 25",
+      "Weekend general admission, ages 13 to 24 and over 65",
+      "Junior seat in T2, T4 or T6, ages 14 and under, with an adult",
+      "General admission, aged 12",
+      "General admission, under 25",
+      "General admission, under-12s",
+      "General admission, over 65",
+      "General admission, over-65s",
+      "General admission, 65 and over",
+      "Student general admission",
+      "Senior grandstand",
+      "Pensioner ticket",
+      "Grandstand, half-price",
+      "Arquibancada, meia-entrada"
+    ]) {
+      expect(isConcessionTicket(name), name).toBe(true)
+    }
+    for (const name of [
+      "Turn 15 grandstand",
+      "Grandstand Turn 15, 3-day pass",
+      "3-day pass",
+      "General admission, three days",
+      "Grandstand Portimão, Friday to Sunday",
+      "Main Grandstand, lower tier (covered), Friday to Sunday",
+      "Weekend general admission with paddock and pit walk",
+      "Premium grandstand, valid over 3 days",
+      "Grandstand R9, Friday to Sunday",
+      "Pit Lane Walk, 2 or more people"
+    ]) {
+      expect(isConcessionTicket(name), name).toBe(false)
+    }
+  })
+})
+
+describe("the price reader reads every stored price form", () => {
+  it("reads a space after a currency symbol, and a three-letter code", () => {
+    expect(parsePrice("R$ 132")).toMatchObject({ amount: 132, currency: "R$" })
+    expect(parsePrice("R$ 132")).toMatchObject({ text: "R$ 132" })
+    expect(parsePrice("R$ 66 to R$ 222.60")).toMatchObject({
+      amount: 66,
+      currency: "R$"
+    })
+    expect(parsePrice("JPY 9,600")).toMatchObject({
+      amount: 9600,
+      currency: "JPY",
+      text: "JPY 9,600"
+    })
+    expect(parsePrice("US$55")).toMatchObject({ amount: 55, currency: "US$" })
+    expect(parsePrice("CZK 2,340 (€98)")).toMatchObject({
+      amount: 2340,
+      currency: "CZK"
+    })
+  })
+
+  it("counts a pass written in plural days as race-day admission", () => {
+    const sunday = "2027-07-11T14:00:00.000Z"
+    expect(
+      admitsRaceDay({
+        name: "Stirling A (uncovered), 3 days",
+        raceDate: sunday
+      })
+    ).toBe(true)
+    expect(
+      admitsRaceDay({
+        name: "Silver, three days (areas B, D, E and G)",
+        raceDate: sunday
+      })
+    ).toBe(true)
+    expect(
+      admitsRaceDay({
+        name: "Khazar, Bulvar and Giz Galasi grandstands, 4 days",
+        raceDate: sunday
+      })
+    ).toBe(true)
+    expect(
+      admitsRaceDay({
+        name: "Bronze general admission, Friday and Saturday",
+        raceDate: sunday
+      })
+    ).toBe(false)
+    expect(
+      admitsRaceDay({
+        name: "Moto Camp A, one person with a tent, three nights",
+        raceDate: sunday
+      })
+    ).toBe(false)
+  })
+
+  const live = (slug: string, date: string) =>
+    raceTicketsForRace({
+      race: { slug, name: slug, date, weekend_start: null, weekend_end: null },
+      rows: [],
+      checked: RACE_TICKET_STATUS[slug],
+      storeOffer: null,
+      finished: false
+    })
+
+  // Since #419 (December 26, 2026) both races' stored lines are in pounds and
+  // euros and each names a grandstand, so `main` reads them too: the two cases
+  // below hold that reading. The reader's own change is the Fuji and São Paulo
+  // cases and the plural-days case above.
+  it("British Grand Prix 2027: the seven 3-day grandstands set the price", () => {
+    const tickets = live(
+      "british-grand-prix-2027-f1-2027",
+      "2027-07-04T14:00:00.000Z"
+    )
+    expect(tickets.from).toMatchObject({ amount: 635, text: "£635" })
+    expect(tickets.offerCount).toBe(7)
+    expect(tickets.layout).not.toBe("none")
+  })
+
+  it("Italian Grand Prix 2027: the three listed grandstands set the price", () => {
+    const tickets = live(
+      "italian-grand-prix-2027-f1-2027",
+      "2027-09-05T13:00:00.000Z"
+    )
+    expect(tickets.from).toMatchObject({ amount: 899, text: "€899" })
+    expect(tickets.offerCount).toBe(3)
+    const cost = tickets.gift.find(cell => cell.key === "cost")!.text
+    expect(cost).toContain(
+      "Laterale Parabolica A and B grandstand (21A and 21B): €1,798 for two"
+    )
+    // Every bracket that opens in a tier's name closes.
+    expect(cost.split("(").length).toBe(cost.split(")").length)
+  })
+
+  it("6 Hours of Fuji 2027: the yen prices are read", () => {
+    const tickets = live(
+      "6-hours-of-fuji-2027-wec-2027",
+      "2027-09-26T02:00:00.000Z"
+    )
+    expect(tickets.from).toMatchObject({ amount: 9600, currency: "JPY" })
+    expect(tickets.featuredProductId).toContain("super-early-bird")
+    const cost = tickets.gift.find(cell => cell.key === "cost")!.text
+    expect(cost).toContain("JPY 19,200 for two")
+    expect(cost).not.toContain("Not published yet")
+  })
+
+  it("Rolex 6 Hours of São Paulo 2027: the real prices are read, half price stays out", () => {
+    const tickets = live(
+      "rolex-6-hours-of-sao-paulo-2027-wec-2027",
+      "2027-07-11T13:00:00.000Z"
+    )
+    expect(tickets.from).toMatchObject({ amount: 300, currency: "R$" })
+    const products = tickets.sellers.flatMap(seller => seller.products)
+    const featured = products.find(
+      product => product.id === tickets.featuredProductId
+    )!
+    expect(featured.name).toBe("Grandstand A, Sunday (race day), full price")
+    // The half-price rows stay in the list and still admit on race day; they
+    // are kept out of the headline as concession fares.
+    expect(
+      products
+        .filter(
+          product => product.admitsRaceDay && !isConcessionTicket(product.name)
+        )
+        .map(product => product.amount)
+    ).toEqual([300, 445.2, 792, 967.2])
+    expect(
+      products.filter(product => /meia-entrada/.test(product.name))
+    ).toHaveLength(2)
+    const cost = tickets.gift.find(cell => cell.key === "cost")!.text
+    expect(cost).not.toContain("Not published yet")
+    expect(cost).toContain("R$600 for two")
+  })
+
+  it("puts a space after a three-letter code in Cost for two", () => {
+    const tickets = live(
+      "grand-prix-of-czechia-2027-motogp-2027",
+      "2027-05-16T13:00:00.000Z"
+    )
+    const cost = tickets.gift.find(cell => cell.key === "cost")!.text
+    expect(cost).toMatch(/CZK [\d,]+ for two/)
+    expect(cost).not.toMatch(/CZK\d/)
+  })
+})
+
+describe("F1 store sell-out copy, December 25, 2026", () => {
+  const raceFor = (slug: string, name: string, date: string) => ({
+    slug,
+    name,
+    date,
+    weekend_start: date,
+    weekend_end: date
+  })
+  const build = (slug: string, name: string, date: string) =>
+    raceTicketsForRace({
+      race: raceFor(slug, name, date),
+      rows: [],
+      checked: RACE_TICKET_STATUS[slug],
+      storeOffer: null,
+      finished: false
+    })
+  const cell = (tickets: ReturnType<typeof build>, key: string) =>
+    tickets.gift.find(item => item.key === key)!.text
+
+  it("shows Hungary 2027 in forint", () => {
+    const tickets = build(
+      "hungarian-grand-prix-2027-f1-2027",
+      "Hungarian Grand Prix",
+      "2027-08-01T13:00:00.000Z"
+    )
+    expect(tickets.from?.text).toBe("HUF 81,400")
+    expect(tickets.from?.amount).toBe(81400)
+    expect(tickets.from?.currency).toBe("HUF")
+    const featured = tickets.sellers
+      .flatMap(seller => seller.products)
+      .find(product => product.id === tickets.featuredProductId)
+    expect(featured?.name).toBe("General admission, 3 days")
+    expect(featured?.priceText).toBe("HUF 81,400")
+    expect(
+      tickets.sellers
+        .flatMap(seller => seller.products)
+        .find(product => product.name.startsWith("Hungaroring grandstand"))
+        ?.priceText
+    ).toBe("HUF 311,100")
+    expect(cell(tickets, "cost")).toContain(
+      "General admission: HUF 162,800 for two."
+    )
+    expect(cell(tickets, "cost")).toContain(
+      "Hungaroring grandstand (main straight): HUF 622,200 for two."
+    )
+    expect(cell(tickets, "cost")).not.toMatch(/Chicane 3|US\$/)
+  })
+
+  it("shows Belgium 2027 in euros", () => {
+    const tickets = build(
+      "belgian-grand-prix-2027-f1-2027",
+      "Belgian Grand Prix",
+      "2027-07-25T13:00:00.000Z"
+    )
+    // Race-day admission sets "From": Sunday general admission, not the
+    // Friday and Saturday ticket in the €170 headline.
+    expect(tickets.from?.text).toBe("€215")
+    expect(tickets.from?.amount).toBe(215)
+    expect(tickets.from?.currency).toBe("€")
+    const prices = tickets.sellers
+      .flatMap(seller => seller.products)
+      .map(product => product.priceText)
+    expect(prices).toEqual(
+      expect.arrayContaining(["€170", "€215", "€245", "€365", "€410"])
+    )
+    expect(cell(tickets, "cost")).toContain("€430 for two")
+    expect(cell(tickets, "cost")).not.toContain("US$")
   })
 })

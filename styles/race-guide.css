@@ -21,6 +21,7 @@
   --rg-on-ink-muted: #d6cfc4;
   --rg-on-ink-rule: #4a443d;
   --rg-field: var(--field-border);
+  --rg-plug-tile: #fff;
   font-feature-settings: "cv11", "ss01";
 }
 
@@ -28,6 +29,7 @@
   --rg-card-rule: #3a342d;
   --rg-panel: #221e1a;
   --rg-on-ink-rule: #3b3530;
+  --rg-plug-tile: #1a1714;
 }
 
 /* Type. Archivo is for H1 and H2, ticket card headings and the editorial
@@ -447,11 +449,27 @@
   gap: 10px;
 }
 
-.rg-deck .rg-credit {
-  margin-top: 0.5rem;
+/* The credit button: top left on phones, where the title fills the bottom of
+   the photograph, and bottom right from 640px. */
+.rg-hero-credit .photo-attribution {
+  top: 14px;
+  right: auto;
+  bottom: auto;
+  left: 14px;
 }
 
-.rg-hero-credit {
+@media (min-width: 640px) {
+  .rg-hero-credit .photo-attribution {
+    top: auto;
+    right: max(14px, calc((100% - 1232px) / 2));
+    bottom: 10px;
+    left: auto;
+  }
+}
+
+/* A map's credit stays written out: on the hero from 640px, and under it on
+   phones. */
+.rg-hero-map-line {
   position: absolute;
   right: max(24px, calc((100% - 1232px) / 2));
   bottom: 16px;
@@ -466,8 +484,28 @@
 }
 
 @media (min-width: 640px) {
-  .rg-hero-credit {
+  .rg-hero-map-line {
     display: block;
+  }
+}
+
+.rg-deck .rg-wrap > .rg-credit {
+  margin-top: 0.5rem;
+}
+
+.rg-hero-photo-caption {
+  position: absolute;
+  top: 14px;
+  right: 66px;
+  left: 62px;
+}
+
+@media (min-width: 640px) {
+  .rg-hero-photo-caption {
+    top: 20px;
+    right: auto;
+    left: max(24px, calc((100% - 1232px) / 2));
+    max-width: 60%;
   }
 }
 
@@ -1638,7 +1676,10 @@
 }
 
 .rg-knob {
-  grid-row: span 4;
+  /* Span every row of the day, so a day with four or more sessions keeps
+     the knob in the 32px column instead of pushing a session under it. */
+  grid-row: 1 / -1;
+  grid-column: 1;
   position: relative;
   z-index: 1;
   width: 32px;
@@ -1653,6 +1694,11 @@
   box-shadow:
     0 0 0 6px var(--rg-paper),
     0 0 0 7px var(--rg-ink);
+}
+
+/* The day label and every session stay in the wide second column. */
+.rg-timeline li > p {
+  grid-column: 2;
 }
 
 .rg-day {
@@ -2167,10 +2213,6 @@
   width: 100%;
 }
 
-.rg-deck .rg-wrap > .rg-credit {
-  margin-top: 0.5rem;
-}
-
 .rg-deck-ctas:empty {
   display: none;
 }
@@ -2183,11 +2225,6 @@
   width: auto;
 }
 .rg-hero-chip { margin-top: 0.5rem; }
-
-.rg-credit-on-ink {
-  font-size: 11px;
-  color: var(--rg-on-ink-muted);
-}
 
 .rg-section[data-tone="ink"] .rg-three a {
   color: #fff;

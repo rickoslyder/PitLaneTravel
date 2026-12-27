@@ -12,56 +12,64 @@
       "start_local": "2026-04-24T10:45:00+02:00",
       "start_utc": "2026-04-24T08:45:00Z",
       "tz": "Europe/Madrid",
-      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=506917f4-179d-4e1d-b750-805c15bab8d7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=506917f4-179d-4e1d-b750-805c15bab8d7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Practice",
       "start_local": "2026-04-24T15:00:00+02:00",
       "start_utc": "2026-04-24T13:00:00Z",
       "tz": "Europe/Madrid",
-      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=506917f4-179d-4e1d-b750-805c15bab8d7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=506917f4-179d-4e1d-b750-805c15bab8d7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Free Practice 2",
       "start_local": "2026-04-25T10:10:00+02:00",
       "start_utc": "2026-04-25T08:10:00Z",
       "tz": "Europe/Madrid",
-      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=506917f4-179d-4e1d-b750-805c15bab8d7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=506917f4-179d-4e1d-b750-805c15bab8d7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifying 1",
       "start_local": "2026-04-25T10:50:00+02:00",
       "start_utc": "2026-04-25T08:50:00Z",
       "tz": "Europe/Madrid",
-      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=506917f4-179d-4e1d-b750-805c15bab8d7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=506917f4-179d-4e1d-b750-805c15bab8d7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifying 2",
       "start_local": "2026-04-25T11:20:00+02:00",
       "start_utc": "2026-04-25T09:20:00Z",
       "tz": "Europe/Madrid",
-      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=506917f4-179d-4e1d-b750-805c15bab8d7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=506917f4-179d-4e1d-b750-805c15bab8d7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Tissot Sprint",
       "start_local": "2026-04-25T15:00:00+02:00",
       "start_utc": "2026-04-25T13:00:00Z",
       "tz": "Europe/Madrid",
-      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=506917f4-179d-4e1d-b750-805c15bab8d7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=506917f4-179d-4e1d-b750-805c15bab8d7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Warm Up",
       "start_local": "2026-04-26T09:40:00+02:00",
       "start_utc": "2026-04-26T07:40:00Z",
       "tz": "Europe/Madrid",
-      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=506917f4-179d-4e1d-b750-805c15bab8d7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=506917f4-179d-4e1d-b750-805c15bab8d7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Grand Prix race",
       "start_local": "2026-04-26T14:00:00+02:00",
       "start_utc": "2026-04-26T12:00:00Z",
       "tz": "Europe/Madrid",
-      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=506917f4-179d-4e1d-b750-805c15bab8d7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=506917f4-179d-4e1d-b750-805c15bab8d7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942",
+      "checked_on": "2026-11-29"
     }
   ],
   "results": {

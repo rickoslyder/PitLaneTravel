@@ -37,7 +37,7 @@ export const abuDhabiGrandPrixTravelGuideFaq = {
       name: "When is the Abu Dhabi Grand Prix?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The 2027 Abu Dhabi Grand Prix is on December 10–12, 2027, at Yas Marina Circuit, and it will be a Sprint weekend. Session times haven't been announced yet. The 2026 race was held on Sunday, December 6, 2026, as the final round of the season. Dates checked against formula1.com on December 7, 2026; check there before you book."
+        text: "The 2027 Abu Dhabi Grand Prix is on December 10–12, 2027, at Yas Marina Circuit, and it will be a Sprint weekend. Formula 1 lists the race at 17:00 local time (13:00 in the UK) on Sunday, December 12, 2027, with Practice 1 opening the weekend at 13:30 local time on Friday, December 10. Session times checked on formula1.com on December 15, 2026. The 2026 race was held on Sunday, December 6, 2026, as the final round of the season. Dates checked against formula1.com on December 7, 2026; check there before you book."
       }
     },
     {

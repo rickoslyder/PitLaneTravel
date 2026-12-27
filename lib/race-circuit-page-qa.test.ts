@@ -197,7 +197,7 @@ describe("Dutch TT dates and description", () => {
     expect(race.description).not.toMatch(/provisional/i)
     expect(race.description).toContain("Sprint qualifying")
     expect(race.description).toContain(
-      "Session times have not been announced yet."
+      "MotoGP published the series weekend schedule for 2027"
     )
   })
 

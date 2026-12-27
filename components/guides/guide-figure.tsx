@@ -1,4 +1,10 @@
-import type { CSSProperties, ReactNode } from "react"
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
+import {
+  Children,
+  isValidElement,
+  type CSSProperties,
+  type ReactNode
+} from "react"
 
 export type GuideArt = {
   webp: string
@@ -37,17 +43,19 @@ export function CreditLink({
   )
 }
 
+type PhotoCreditProps = {
+  author: string
+  license: string
+  licenseHref: string
+  fileHref: string
+}
+
 export function PhotoCredit({
   author,
   license,
   licenseHref,
   fileHref
-}: {
-  author: string
-  license: string
-  licenseHref: string
-  fileHref: string
-}) {
+}: PhotoCreditProps) {
   return (
     <>
       Photo: {author}, <CreditLink href={licenseHref}>{license}</CreditLink>,
@@ -108,20 +116,41 @@ function pictureMarkup(figure: GuideFigureModel): string {
   return `<picture><source media="(max-width: 639px)" srcset="${figure.mobile.webp}" type="image/webp" width="${figure.mobile.width}" height="${figure.mobile.height}"><source media="(max-width: 639px)" srcset="${figure.mobile.jpg}" type="image/jpeg" width="${figure.mobile.width}" height="${figure.mobile.height}"><source srcset="${figure.desktop.webp}" type="image/webp" width="${figure.desktop.width}" height="${figure.desktop.height}"><img src="${figure.desktop.jpg}" alt="${escapeAttr(figure.alt)}" width="${figure.desktop.width}" height="${figure.desktop.height}" loading="${loading}" decoding="async"${priority} sizes="(max-width: 639px) 100vw, 48rem" class="block h-auto w-full max-w-full"></picture>`
 }
 
+export function findPhotoCredit(node: ReactNode): PhotoCreditProps | null {
+  let found: PhotoCreditProps | null = null
+  Children.forEach(node, child => {
+    if (found || !isValidElement(child)) return
+    if (child.type === PhotoCredit) {
+      found = child.props as PhotoCreditProps
+      return
+    }
+    found = findPhotoCredit((child.props as { children?: ReactNode }).children)
+  })
+  return found
+}
+
 export function GuideFigure({ figure }: { figure: GuideFigureModel }) {
+  const isPhoto = findPhotoCredit(figure.credit) !== null
   return (
     <figure
       data-guide-figure={figure.id}
       className="guide-figure my-6 max-w-full"
     >
       <style>{aspectStyle(figure.id, figure.mobile, figure.desktop)}</style>
-      <div
-        className="contents"
-        dangerouslySetInnerHTML={{ __html: pictureMarkup(figure) }}
-      />
+      <div className="relative">
+        <div
+          className="contents"
+          dangerouslySetInnerHTML={{ __html: pictureMarkup(figure) }}
+        />
+        {isPhoto ? (
+          <PhotoAttribution>
+            <p>{figure.credit}</p>
+          </PhotoAttribution>
+        ) : null}
+      </div>
       <figcaption className="text-muted-foreground mt-3 space-y-2 text-sm leading-relaxed">
         <p>{figure.caption}</p>
-        <p>{figure.credit}</p>
+        {isPhoto ? null : <p>{figure.credit}</p>}
       </figcaption>
     </figure>
   )

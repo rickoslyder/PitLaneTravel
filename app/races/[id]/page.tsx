@@ -1,10 +1,7 @@
 import { cache } from "react"
+import "@/styles/display-headings.css"
 import { Suspense } from "react"
-import {
-  getRaceByIdAction,
-  getRaceBySlugAction,
-  getRacesAction
-} from "@/actions/db/races-actions"
+import { getRacesAction } from "@/actions/db/races-actions"
 import {
   getCircuitWithDetailsAction,
   getHubCircuitsAction
@@ -14,6 +11,11 @@ import { notFound } from "next/navigation"
 import { RaceDetailsPage } from "@/components/races/RaceDetailsPage"
 import { loadRacePageContent } from "@/lib/load-race-page-content"
 import { RaceHeroIsland } from "@/components/races/race-hero-island"
+import { RaceCompanion } from "@/components/races/companion/race-companion"
+import { loadRaceCompanion } from "@/lib/companion/race-companion"
+import { raceCompanionInputForRace } from "@/lib/companion/race-companion-input"
+import { loadRaceRecordForPage } from "@/lib/race-page-lookup"
+import { F1SupportWeekendCard } from "@/components/races/f1-support-weekend-card"
 import { raceNightHero } from "@/data/circuit-photos"
 import { raceHeroMap } from "@/data/race-hero-maps"
 import {
@@ -25,22 +27,20 @@ import {
   nascarHeroForRaceRow,
   nascarWeekendForRaceRow
 } from "@/lib/nascar/race-page"
-import {
-  isNascarRepoRace,
-  nascarRepoCircuit,
-  nascarRepoRace
-} from "@/lib/nascar/repo-race"
+import { isNascarRepoRace, nascarRepoCircuit } from "@/lib/nascar/repo-race"
 import { RaceTrail } from "@/components/races/race-trail"
 import { raceDetailTrail } from "@/lib/race-trail"
 import LocalAttractions from "@/components/races/LocalAttractions"
 import { withAttractionDetails } from "@/lib/attraction-details"
 import { RaceWithDetails } from "@/types/race"
 import { getRaceHistoryAction } from "@/actions/db/race-history-actions"
+import { requireLoaded } from "@/lib/data-loader-error"
 import { getReviewsAction } from "@/actions/db/community-actions"
 import { getPublicCoverageSummariesAction } from "@/actions/db/public-coverage-actions"
 import { Metadata } from "next"
 import {
   buildRacePageMetadata,
+  racePageAlternates,
   RACE_PAGE_NOT_FOUND_DESCRIPTION,
   RACE_PAGE_NOT_FOUND_TITLE
 } from "@/lib/race-page-metadata"
@@ -83,16 +83,12 @@ import {
   type NextEditionRace
 } from "@/lib/finished-race-next-edition"
 import { raceCardImage } from "@/lib/race-series-image"
-import {
-  withCheckedDescription,
-  withCheckedWeekend,
-  withPublicRaceName,
-  withRacePageOverrides
-} from "@/lib/race-page-overrides"
+import { withRacePageOverrides } from "@/lib/race-page-overrides"
 import {
   RACE_HERO_LCP_PRELOAD_MEDIA,
   raceHeroLcpHref
 } from "@/lib/race-hero-lcp"
+import { buildRaceSummary } from "@/lib/race-summary"
 
 export const revalidate = 3600
 
@@ -106,40 +102,10 @@ interface RacePageProps {
   }>
 }
 
-const UUID_RE =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-
 // Helper function to reduce code duplication. Cached so metadata and the page
 // share one race lookup in the same request.
 const getRaceData = cache(async function getRaceData(id: string) {
-  // UUIDs are primary keys; anything else is a slug (series- and season-agnostic).
-  let raceResult
-  if (UUID_RE.test(id)) {
-    raceResult = await getRaceByIdAction(id)
-    if (!raceResult.isSuccess) {
-      raceResult = await getRaceBySlugAction(id)
-    }
-  } else {
-    raceResult = await getRaceBySlugAction(id)
-    if (!raceResult.isSuccess) {
-      raceResult = await getRaceByIdAction(id)
-    }
-  }
-
-  // A NASCAR race that the database has no row for is served from the data
-  // files. A stored row always wins.
-  const stored =
-    raceResult.isSuccess && raceResult.data.circuit ? raceResult.data : null
-  const raceData = stored ?? (UUID_RE.test(id) ? null : nascarRepoRace(id))
-  if (!raceData) {
-    return null
-  }
-
-  return {
-    race: withCheckedDescription(
-      withCheckedWeekend(withPublicRaceName(raceData))
-    )
-  }
+  return loadRaceRecordForPage(id)
 })
 
 // One ticket read per request: the hero and the Tickets section share it.
@@ -147,16 +113,26 @@ const getRaceTicketsOnce = cache((raceId: string) =>
   getRaceTicketsAction(raceId)
 )
 
+// The hero and the details section both ask whether the race has ticket
+// listings, and the hub list is read for the hero's follow-on link and for the
+// circuit hub link. One read each per request keeps a race page's fan-out
+// small; a cold burst of race pages otherwise runs these twice per page.
+const getTicketListingsOnce = cache((raceId: string) =>
+  raceHasTicketListingsAction(raceId)
+)
+
+const getHubCircuitsOnce = cache(() => getHubCircuitsAction())
+
 const getPublicRaceList = cache(async function getPublicRaceList() {
-  const result = await getRacesAction({ excludeCancelled: true })
-  return result.isSuccess ? result.data : []
+  return requireLoaded(
+    "getRacesAction",
+    await getRacesAction({ excludeCancelled: true })
+  )
 })
 
 const getHubCircuitIds = cache(async function getHubCircuitIds() {
-  const result = await getHubCircuitsAction()
-  return result.isSuccess
-    ? new Set(result.data.map(circuit => circuit.id))
-    : new Set<string>()
+  const hubs = requireLoaded("getHubCircuitsAction", await getHubCircuitsOnce())
+  return new Set(hubs.map(circuit => circuit.id))
 })
 
 async function finishedRaceFollowOnFor(
@@ -221,7 +197,7 @@ export async function generateMetadata({
   return {
     title: copy.title,
     description: copy.description,
-    alternates: seo.alternates,
+    alternates: racePageAlternates(seo.alternates, race.slug),
     openGraph: {
       title: copy.openGraph.title,
       description: copy.openGraph.description,
@@ -249,7 +225,7 @@ export default async function RacePage({ params }: RacePageProps) {
   const asOf = new Date()
   const [hasTicketListings, finishedRaceFollowOn, heroTicketsResult] =
     await Promise.all([
-      raceHasTicketListingsAction(raceRow.id),
+      getTicketListingsOnce(raceRow.id),
       raceHasFinished(raceRow, asOf)
         ? finishedRaceFollowOnFor(raceRow, asOf)
         : Promise.resolve(null),
@@ -259,9 +235,8 @@ export default async function RacePage({ params }: RacePageProps) {
     ])
   const heroTickets = raceTicketsForRace({
     race: raceRow,
-    rows: (heroTicketsResult.isSuccess
-      ? (heroTicketsResult.data ?? [])
-      : []) as TicketData["tickets"],
+    rows: (requireLoaded("getRaceTicketsAction", heroTicketsResult) ??
+      []) as TicketData["tickets"],
     checked: officialTicketStatusEntry(raceRow.slug) ?? null,
     storeOffer: officialTicketOffer({
       seriesSlug: raceRow.series?.slug,
@@ -293,7 +268,7 @@ export default async function RacePage({ params }: RacePageProps) {
   })
 
   return (
-    <div className="w-full">
+    <div className="display-headings w-full">
       {heroPreload ? (
         <link
           rel="preload"
@@ -341,6 +316,7 @@ export default async function RacePage({ params }: RacePageProps) {
           nightPhoto={raceNightHero(raceRow.slug)}
         />
       </div>
+      <F1SupportWeekendCard race={raceRow} />
       <Suspense
         fallback={<div aria-hidden="true" style={{ minHeight: "50vh" }} />}
       >
@@ -362,6 +338,7 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
   const circuitResult = repoCircuit
     ? { isSuccess: true as const, data: repoCircuit }
     : await getCircuitWithDetailsAction(raceRow.circuit_id)
+  // Only a circuit that is really missing is not found; a failed read throws.
   if (!circuitResult.isSuccess) {
     return notFound()
   }
@@ -377,33 +354,44 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
     reviewsResult,
     finishedRaceFollowOn,
     ticketsResult,
-    packagesResult
+    packagesResult,
+    companionData
   ] = await Promise.all([
     getRaceHistoryAction(raceRow.id),
     getPublicCoverageSummariesAction([raceRow.id]),
-    raceHasTicketListingsAction(raceRow.id),
+    getTicketListingsOnce(raceRow.id),
     getGrandstandsByCircuitAction(circuitData.id),
-    getHubCircuitsAction(),
+    getHubCircuitsOnce(),
     getReviewsAction(raceRow.id),
     raceHasFinished(raceRow, asOf)
       ? finishedRaceFollowOnFor(raceRow, asOf)
       : Promise.resolve(null),
     getRaceTicketsOnce(raceRow.id),
-    getRacePackagesAction(raceRow.id)
+    getRacePackagesAction(raceRow.id),
+    // A finished or cancelled race has nothing left to pack for.
+    raceHasFinished(raceRow, asOf) || raceRow.status === "cancelled"
+      ? Promise.resolve(null)
+      : loadRaceCompanion(
+          raceCompanionInputForRace(raceRow, {
+            country: circuitData.country ?? raceRow.country ?? null,
+            circuitName: circuitData.name,
+            now: asOf
+          })
+        )
   ])
-  const coverage = coverageResult.isSuccess
-    ? (coverageResult.data[0] ?? null)
-    : null
+  const coverage =
+    requireLoaded("getPublicCoverageSummariesAction", coverageResult)[0] ?? null
 
   // Convert to RaceWithDetails
   const raceWithDetails: RaceWithDetails = {
     ...raceRow,
     status: raceRow.status,
-    circuit_hub_path:
-      hubCircuitsResult.isSuccess &&
-      hubCircuitsResult.data.some(hub => hub.id === circuitData.id)
-        ? circuitHubPath(circuitData.name)
-        : null,
+    circuit_hub_path: requireLoaded(
+      "getHubCircuitsAction",
+      hubCircuitsResult
+    ).some(hub => hub.id === circuitData.id)
+      ? circuitHubPath(circuitData.name)
+      : null,
     circuit: circuitData
       ? {
           id: circuitData.id,
@@ -485,6 +473,7 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
   const pageContent = loadRacePageContent(raceWithDetails)
 
   const pageRace = withRacePageOverrides(raceWithDetails)
+  const summary = buildRaceSummary(pageRace, asOf)
   const siblingRace = selectSameWeekendRace(raceRow, await getPublicRaceList())
   const nascarWeekend = nascarWeekendForRaceRow(raceRow)
   const heroPhoto = raceCardImage(raceRow)
@@ -521,36 +510,36 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
       hasTicketRows={hasTicketListings}
       race={pageRace}
       showHero={false}
+      // A race without a history entry is normal; a failed read throws.
       history={historyResult.isSuccess ? historyResult.data : undefined}
       coverage={coverage}
       ticketListings={publicTicketListingState({
         hasListings: hasTicketListings,
         slug: raceRow.slug
       })}
-      reviewCount={reviewsResult.isSuccess ? reviewsResult.data.length : 0}
+      reviewCount={requireLoaded("getReviewsAction", reviewsResult).length}
       tickets={{
-        tickets: (ticketsResult.isSuccess
-          ? (ticketsResult.data ?? [])
-          : []) as TicketData["tickets"],
-        packages: (packagesResult.isSuccess
-          ? (packagesResult.data ?? [])
-          : []) as TicketData["packages"]
+        tickets: (requireLoaded("getRaceTicketsAction", ticketsResult) ??
+          []) as TicketData["tickets"],
+        packages: (requireLoaded("getRacePackagesAction", packagesResult) ??
+          []) as TicketData["packages"]
       }}
-      grandstandHref={
-        grandstandsResult.isSuccess
-          ? grandstandHrefForRace({
-              circuitName: circuitData.name,
-              grandstandCount: grandstandsResult.data.length,
-              raceSeriesSlug: raceRow.series?.slug
-            })
-          : null
-      }
+      grandstandHref={grandstandHrefForRace({
+        circuitName: circuitData.name,
+        grandstandCount: requireLoaded(
+          "getGrandstandsByCircuitAction",
+          grandstandsResult
+        ).length,
+        raceSeriesSlug: raceRow.series?.slug
+      })}
       scheduleSessions={pageContent.scheduleSessions}
       travelContent={pageContent.travelContent}
       hubHasTravel={pageContent.hubHasTravel}
       raceFacts={pageContent.raceFacts}
       finishedRaceFollowOn={finishedRaceFollowOn}
       experience={experience}
+      summary={summary}
+      companion={companionData ? <RaceCompanion data={companionData} /> : null}
       otherRace={
         siblingRace
           ? { href: racePagePath(siblingRace), name: siblingRace.name }

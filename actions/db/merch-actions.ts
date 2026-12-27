@@ -5,6 +5,7 @@ import { InsertMerch, SelectMerch, merchTable } from "@/db/schema"
 import { ActionState } from "@/types"
 import { eq } from "drizzle-orm"
 import { requireAdmin, AuthError } from "@/lib/auth"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 export async function createMerchAction(
   merch: InsertMerch
@@ -43,7 +44,11 @@ export async function getMerchAction(
     }
   } catch (error) {
     console.error("Error getting merchandise:", error)
-    return { isSuccess: false, message: "Failed to get merchandise" }
+    return loaderFailureInBuild(
+      "getMerchAction",
+      error,
+      "Failed to get merchandise"
+    )
   }
 }
 
@@ -63,7 +68,11 @@ export async function getMerchByRaceAction(
     }
   } catch (error) {
     console.error("Error getting merchandise:", error)
-    return { isSuccess: false, message: "Failed to get merchandise" }
+    return loaderFailureInBuild(
+      "getMerchByRaceAction",
+      error,
+      "Failed to get merchandise"
+    )
   }
 }
 

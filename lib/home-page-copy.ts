@@ -14,14 +14,6 @@ export type HomePageRace = {
 
 export type HomePageCopy = {
   headline: string
-  seriesBadge: string
-  heroSubline: string
-  calendarStat: string
-  upcomingIntro: string
-  ctaIntro: string
-  whyChooseTitle: string
-  whyChooseDescription: string
-  championshipsAnswer: string
   seoDescription: string
   seoShortDescription: string
   seoKeywords: string[]
@@ -33,8 +25,8 @@ export const FEATURED_CIRCUIT_PROFILES = [
   { id: "monza", match: /monza/i, preferredSeriesSlug: "f1" }
 ] as const
 
-/** Badge order used on the home hero, independent of the series seed order. */
-const HOME_SERIES_ORDER = [
+/** Series tab order on the home page, independent of the series seed order. */
+export const HOME_SERIES_ORDER = [
   "f1",
   "motogp",
   "formula-e",
@@ -61,6 +53,32 @@ const BADGE_LABEL: Record<string, string> = {
   indycar: "IndyCar",
   wec: "WEC",
   nascar: "NASCAR"
+}
+
+/** The short series name used on home tabs and card chips. */
+export function seriesBadgeLabel(slug: string): string {
+  return BADGE_LABEL[slug] ?? SERIES_BY_SLUG.get(slug)?.shortName ?? slug
+}
+
+/** Title-tag order: the two endurance and stock car series come last. */
+const TITLE_SERIES_ORDER = [
+  "f1",
+  "motogp",
+  "formula-e",
+  "indycar",
+  "nascar",
+  "wec"
+]
+
+export function homePageTitle(): string {
+  const rank = (slug: string) => {
+    const index = TITLE_SERIES_ORDER.indexOf(slug)
+    return index === -1 ? TITLE_SERIES_ORDER.length : index
+  }
+  const names = SERIES.map(series => series.slug)
+    .sort((a, b) => rank(a) - rank(b))
+    .map(seriesBadgeLabel)
+  return `Race weekend guides for ${andList(names)}`
 }
 
 const FALLBACK_SEO_KEYWORDS = [
@@ -90,16 +108,6 @@ function andListOf(items: readonly string[]): string {
 
 export const HOME_PAGE_COPY_FALLBACK: HomePageCopy = {
   headline: "Formula 1. MotoGP. Formula E.",
-  seriesBadge: HOME_SERIES_ORDER.map(slug => BADGE_LABEL[slug]).join(" · "),
-  heroSubline: `Tickets and race guides for ${FALLBACK_SERIES_NAMES}. The seat, the hotel and the way home, already worked out.`,
-  calendarStat: `${FALLBACK_SERIES_NAMES}, this season and next.`,
-  upcomingIntro: "Upcoming events from the race calendar.",
-  ctaIntro: `Open the ${FALLBACK_SERIES_NAMES} calendar and start from a real event.`,
-  whyChooseTitle: "Six series, one place",
-  whyChooseDescription: `${HOME_SERIES_ORDER.map(slug => BADGE_LABEL[slug])
-    .join(", ")
-    .replace(/, ([^,]*)$/, " and $1")} on one calendar.`,
-  championshipsAnswer: `The calendar currently has ${FALLBACK_SERIES_NAMES}, this season and next, with seat guides, tickets and travel on each race page.`,
   seoDescription: `Tickets and race travel guides for ${FALLBACK_SERIES_NAMES}. Where to sit, where to stay and the quickest way home after the flag.`,
   seoShortDescription: `Go like you've been before: tickets and race guides for ${FALLBACK_SERIES_NAMES}.`,
   seoKeywords: [...FALLBACK_SEO_KEYWORDS]
@@ -147,23 +155,7 @@ function raceTime(date: string): number {
   return Number.isFinite(time) ? time : Number.POSITIVE_INFINITY
 }
 
-function yearOf(date: string): number | null {
-  const time = new Date(date).getTime()
-  if (!Number.isFinite(time)) return null
-  return new Date(time).getUTCFullYear()
-}
-
-function formatThroughDate(iso: string): string | null {
-  const time = new Date(iso).getTime()
-  if (!Number.isFinite(time)) return null
-  const date = new Date(time)
-  const day = date.getUTCDate()
-  const month = date.toLocaleString("en-US", { month: "long", timeZone: "UTC" })
-  const year = date.getUTCFullYear()
-  return `${month} ${day}, ${year}`
-}
-
-function headlineFromRaces(races: readonly HomePageRace[]): string {
+export function headlineFromRaces(races: readonly HomePageRace[]): string {
   const names: string[] = []
   for (const candidate of HEADLINE_CANDIDATES) {
     if (races.some(race => candidate.match.test(race.name))) {
@@ -180,120 +172,6 @@ function headlineFromRaces(races: readonly HomePageRace[]): string {
   }
   if (names.length === 0) return HOME_PAGE_COPY_FALLBACK.headline
   return `${names.join(". ")}.`
-}
-
-function heroSublineFor(
-  seriesNames: readonly string[],
-  packagesLive: boolean
-): string {
-  if (seriesNames.length === 0) return HOME_PAGE_COPY_FALLBACK.heroSubline
-  const packageSeries = seriesNames.filter(
-    name => name === "Formula 1" || name === "MotoGP"
-  )
-  const otherSeries = seriesNames.filter(
-    name => name !== "Formula 1" && name !== "MotoGP"
-  )
-  if (packagesLive && packageSeries.length > 0) {
-    if (otherSeries.length > 0) {
-      return `Race packages and VIP hospitality for ${andList(packageSeries)}, plus tickets and race guides for ${andList(otherSeries)}. The seat, the hotel and the way home, already worked out.`
-    }
-    return `Race packages and VIP hospitality for ${andList(packageSeries)}, plus tickets and race guides. The seat, the hotel and the way home, already worked out.`
-  }
-  return `Tickets and race guides for ${andList(seriesNames)}. The seat, the hotel and the way home, already worked out.`
-}
-
-function calendarStatFor(
-  seriesNames: readonly string[],
-  races: readonly HomePageRace[],
-  asOf: Date
-): string {
-  if (seriesNames.length === 0) return HOME_PAGE_COPY_FALLBACK.calendarStat
-  const years = new Set(
-    races
-      .map(race => yearOf(race.date))
-      .filter((year): year is number => year != null)
-  )
-  const thisYear = asOf.getUTCFullYear()
-  const hasThis = years.has(thisYear)
-  const hasNext = years.has(thisYear + 1)
-  let when = ""
-  if (hasThis && hasNext) when = ", this season and next"
-  else if (hasNext) when = ", next season"
-  else if (hasThis) when = ", this season"
-  return `${andList(seriesNames)}${when}.`
-}
-
-function upcomingIntroFor(
-  seriesNames: readonly string[],
-  races: readonly HomePageRace[]
-): string {
-  if (races.length === 0) return HOME_PAGE_COPY_FALLBACK.upcomingIntro
-  const count = races.length
-  const noun = count === 1 ? "race" : "races"
-  const last = [...races]
-    .sort((a, b) => raceTime(a.date) - raceTime(b.date))
-    .at(-1)
-  const through = last ? formatThroughDate(last.date) : null
-  const across = seriesNames.length > 0 ? ` across ${andList(seriesNames)}` : ""
-  const until = through ? `, through ${through}` : ""
-  return `${count} upcoming ${noun}${across}${until}.`
-}
-
-const SERIES_COUNT_WORDS = [
-  "No series",
-  "One series",
-  "Two series",
-  "Three series",
-  "Four series",
-  "Five series",
-  "Six series"
-]
-
-function seriesCountLabel(count: number): string {
-  return SERIES_COUNT_WORDS[count] ?? `${count} series`
-}
-
-function seasonClause(races: readonly HomePageRace[], asOf: Date): string {
-  const years = new Set(
-    races
-      .map(race => yearOf(race.date))
-      .filter((year): year is number => year != null)
-  )
-  const thisYear = asOf.getUTCFullYear()
-  const hasThis = years.has(thisYear)
-  const hasNext = years.has(thisYear + 1)
-  if (hasThis && hasNext) return ", this season and next"
-  if (hasNext) return ", next season"
-  if (hasThis) return ", this season"
-  return ""
-}
-
-function ctaIntroFor(seriesNames: readonly string[]): string {
-  if (seriesNames.length === 0) {
-    return "Open the race calendar and start from a real event."
-  }
-  return `Open the ${andList(seriesNames)} calendar and start from a real event.`
-}
-
-function championshipsAnswerFor(
-  seriesNames: readonly string[],
-  races: readonly HomePageRace[],
-  asOf: Date,
-  packagesLive: boolean
-): string {
-  const names =
-    seriesNames.length > 0
-      ? andList(seriesNames)
-      : "Formula 1, MotoGP and Formula E"
-  const when =
-    seriesNames.length > 0
-      ? seasonClause(races, asOf)
-      : ", this season and next"
-  const base = `The calendar currently has ${names}${when}, with seat guides, tickets and travel on each race page.`
-  if (packagesLive) {
-    return `${base} Race packages and VIP hospitality are for F1 and MotoGP.`
-  }
-  return base
 }
 
 function seoDescriptionFor(
@@ -364,37 +242,18 @@ export function buildHomePageCopy(
   races: readonly HomePageRace[],
   options: {
     packagesLive?: boolean
-    asOf?: Date
     seriesKeywords?: readonly string[]
   } = {}
 ): HomePageCopy {
   if (races.length === 0) return HOME_PAGE_COPY_FALLBACK
   const packagesLive = options.packagesLive ?? false
-  const asOf = options.asOf ?? new Date()
   const slugs = homeSeriesSlugs()
   const seriesNames = slugs.map(seriesDisplayName)
-  const badgeNames = slugs.map(badgeLabel)
   const seoKeywords = options.seriesKeywords
     ? keywordsForListedSeries(options.seriesKeywords, slugs)
     : keywordsForListedSeries(FALLBACK_SEO_KEYWORDS, slugs)
   return {
     headline: headlineFromRaces(races),
-    seriesBadge: slugs.map(badgeLabel).join(" · "),
-    heroSubline: heroSublineFor(seriesNames, packagesLive),
-    calendarStat: calendarStatFor(seriesNames, races, asOf),
-    upcomingIntro: upcomingIntroFor(seriesNames, races),
-    ctaIntro: ctaIntroFor(seriesNames),
-    whyChooseTitle: `${seriesCountLabel(seriesNames.length)}, one place`,
-    whyChooseDescription:
-      badgeNames.length > 0
-        ? `${andList(badgeNames)} on one calendar.`
-        : HOME_PAGE_COPY_FALLBACK.whyChooseDescription,
-    championshipsAnswer: championshipsAnswerFor(
-      seriesNames,
-      races,
-      asOf,
-      packagesLive
-    ),
     seoDescription: seoDescriptionFor(seriesNames, packagesLive),
     seoShortDescription: seoShortDescriptionFor(seriesNames, packagesLive),
     seoKeywords
@@ -420,12 +279,4 @@ export function selectNextRaceForCircuit<T extends HomePageRace>(
   )
   const pool = preferred.length > 0 ? preferred : atCircuit
   return [...pool].sort((a, b) => raceTime(a.date) - raceTime(b.date))[0]
-}
-
-export function selectFeaturedCircuitRaces<T extends HomePageRace>(
-  races: readonly T[]
-): T[] {
-  return FEATURED_CIRCUIT_PROFILES.map(profile =>
-    selectNextRaceForCircuit(races, profile)
-  ).filter((race): race is T => race != null)
 }

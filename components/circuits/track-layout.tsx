@@ -88,9 +88,10 @@ export function TrackLayout({
               key={id}
               type="button"
               aria-label={layer + " — " + label}
+              data-facility=""
               className={`border-background bg-foreground text-background absolute grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 shadow-md hover:z-10 focus:z-10 sm:size-8 ${focus}`}
               style={{
-                left: narrow ? (x - 360) / 12 + "%" : x / 19.2 + "%",
+                ["--marker-x" as string]: String(x),
                 top: y / 10.8 + "%"
               }}
               onFocus={() => setSelected(id)}

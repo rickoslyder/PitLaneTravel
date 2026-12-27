@@ -39,6 +39,25 @@ projection origin and coverage of each file.
 airport rows as the public race pages served them on November 29, 2026. The
 generator and the label tests read it.
 
+Two points in it were corrected on December 24, 2026: Streets of Arlington and
+Streets of Markham had been stored 5.7 km and 25.5 km from their venues, so
+their basemaps were generated around the wrong place. The calendar seed
+carries the same corrected points, `lib/circuit-seed-points.test.ts` holds
+every stored copy on the venue, and migration `0015` moves the two database
+rows. Apply it with the change, because the locator draws the circuit pin
+from the database row relative to the basemap's origin.
+
+Every other point the calendar seed gives was then read against its circuit's
+own OpenStreetMap feature (December 24, 2026). One more was off: the Bugatti
+Circuit shared the 24-hour Circuit de la Sarthe's point, 2.4 km from its own
+track. It now sits at the centre of its track's mapped bounds, its basemap is
+regenerated around that point, and migration `0016` moves the row. The other
+40 points sit on their venues; the Sanya street circuit is not mapped in
+OpenStreetMap, so its point is held where it is. `lib/circuit-seed-points.test.ts`
+holds a venue reference for every circuit the seed places and fails on a point
+that leaves it. Read new features with Nominatim's `search`, `reverse` and
+`lookup` (`lookup` with `polygon_geojson=1` returns a way's line).
+
 To regenerate, download the three GeoJSON files from version 5.1.2 of
 https://github.com/nvkelso/natural-earth-vector into a directory outside the
 repository, then run:

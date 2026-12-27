@@ -9,13 +9,15 @@ process.env directly.
 </ai_context>
 */
 
+import { mkdirSync, rmSync } from "node:fs"
 import { createRequire } from "node:module"
 import { fileURLToPath } from "node:url"
 
 const require = createRequire(import.meta.url)
 const {
   RacesStylesheetManifestPlugin,
-  embedRacesStylesheetManifest
+  embedRacesStylesheetManifest,
+  racesPrerenderProblems
 } = require("./config/races-stylesheet-manifest.cjs")
 const polyfillModule = require.resolve(
   "next/dist/build/polyfills/polyfill-module.js"
@@ -49,11 +51,14 @@ const nextConfig = {
   // a render-blocking <style> and again in the flight payload, which raises
   // mobile FCP and the /series/f1 main-thread time.
   // Guide markdown is read from disk at build and again when the sitemap
-  // regenerates. Keep the files in the server trace for those routes.
+  // regenerates. The photograph credits list reads it too, to name each
+  // guide that shows a photograph. Keep the files in the server trace for
+  // those routes.
   outputFileTracingIncludes: {
     "/guides": ["./content/guides/**/*"],
     "/guides/[slug]": ["./content/guides/**/*"],
     "/guides/[slug]/[subpage]": ["./content/guides/**/*"],
+    "/image-credits": ["./content/guides/**/*"],
     "/circuits": ["./content/circuit-hubs/**/*"],
     "/circuits/[slug]": ["./content/circuit-hubs/**/*"],
     "/races/[slug]": ["./content/circuit-hubs/**/*"],
@@ -88,6 +93,16 @@ const nextConfig = {
   // posthog-js is prebuilt, so browserslist cannot remove the Math.trunc
   // polyfill Lighthouse reports from its chunk. The loader drops that
   // assignment only.
+  async rewrites() {
+    return [
+      // The JSON twin of a race page: /races/<slug>.json is served by the
+      // dedicated twin handler, never by the raw race row API.
+      {
+        source: "/races/:slug.json",
+        destination: "/race-json/:slug"
+      }
+    ]
+  },
   async redirects() {
     return [
       {
@@ -98,6 +113,13 @@ const nextConfig = {
       {
         source: "/blog/:path*",
         destination: "/guides",
+        permanent: true
+      },
+      // The 2026 matrix used to be a query on the main page.
+      {
+        source: "/f1-support-races",
+        has: [{ type: "query", key: "season", value: "2026" }],
+        destination: "/f1-support-races/2026",
         permanent: true
       },
       // Old dashboard-sidebar links that never had pages.
@@ -155,33 +177,60 @@ const nextConfig = {
   }
 }
 
-// Next calls process.exit() when the build finishes, which skips beforeExit,
-// and it rewrites server bundles during trace collection after the client
-// compiler. Patch the href on the way out of the main build process.
+// Next calls process.exit() when the build finishes, which skips beforeExit.
+// On the way out of the main build process, repeat the stylesheet embed in case
+// a later build step rewrote a server bundle, then check the prerendered /races.
 const isMainNextBuild =
   process.argv.includes("build") &&
   process.env.NEXT_PRIVATE_BUILD_WORKER !== "1"
 if (isMainNextBuild) {
-  let racesStylesheetEmbedded = false
-  const embedRacesStylesheetOrFail = () => {
-    if (racesStylesheetEmbedded) return 0
-    racesStylesheetEmbedded = true
-    const result = embedRacesStylesheetManifest()
-    if (result.hrefs.length === 0 || result.tokenRemaining > 0) {
-      console.error(
-        "Races stylesheet href was not embedded into the server bundle"
-      )
-      return 1
+  // Static generation runs in several worker processes. They share one
+  // directory so each database read for the build is made once, by one worker
+  // (see lib/build-query-cache.ts). Workers inherit the variable from this
+  // process. It is emptied now and again at exit, so a result from an earlier
+  // build or from the restored Vercel build cache can never be served. A
+  // second config load in this process keeps the directory it already made.
+  const buildDbCacheDir = fileURLToPath(
+    new URL("./.next/cache/plt-build-db", import.meta.url)
+  )
+  if (!process.env.PLT_BUILD_DB_CACHE_DIR) {
+    try {
+      rmSync(buildDbCacheDir, { recursive: true, force: true })
+      mkdirSync(buildDbCacheDir, { recursive: true })
+      process.env.PLT_BUILD_DB_CACHE_DIR = buildDbCacheDir
+    } catch {
+      // Without the directory the workers still share reads in memory.
     }
-    return 0
   }
-  process.on("exit", () => {
-    embedRacesStylesheetOrFail()
+  let racesStylesheetChecked = false
+  const checkRacesStylesheets = () => {
+    if (racesStylesheetChecked) return true
+    racesStylesheetChecked = true
+    const result = embedRacesStylesheetManifest()
+    const problems = racesPrerenderProblems()
+    if (result.hrefs.length === 0 || result.tokenRemaining > 0) {
+      problems.unshift("the server bundles have no stylesheet href")
+    }
+    if (problems.length === 0) return true
+    console.error(
+      `Build failed: /races would be served unstyled.\n- ${problems.join("\n- ")}`
+    )
+    return false
+  }
+  // A build that already failed keeps its own exit code and message.
+  const failed = code => code !== undefined && Number(code) !== 0
+  process.on("exit", code => {
+    if (!failed(code) && !checkRacesStylesheets()) process.exitCode = 1
+    try {
+      rmSync(buildDbCacheDir, { recursive: true, force: true })
+    } catch {
+      // Best effort: the directory is rebuilt empty at the next build.
+    }
   })
   const exit = process.exit.bind(process)
   process.exit = code => {
-    const failed = embedRacesStylesheetOrFail()
-    exit(failed === 1 ? 1 : code)
+    const status = code ?? process.exitCode
+    exit(!failed(status) && !checkRacesStylesheets() ? 1 : code)
   }
 }
 

@@ -98,7 +98,9 @@ describe("venue race page layout", () => {
     for (const item of IMS.racePage!.faq) {
       expect(visible(indy)).toContain(item.question)
     }
-    expect(visible(indy)).toContain("Broadcast times haven't been announced")
+    expect(visible(indy)).toContain(
+      "Coverage begins at 10:00 AM ET with the prerace show"
+    )
   })
 
   it("draws our maps with a text alternative and the OpenStreetMap credit", () => {
@@ -331,7 +333,7 @@ describe("venue hero", () => {
     expect(html).toContain("indianapolis-500-indycar-1800.webp")
     expect(html).toContain("indianapolis-500-indycar-mobile.webp")
     expect(visible(html)).toContain("at the 2017 Indianapolis 500")
-    expect(html).toContain("data-race-credit-top")
+    expect(html).toContain("data-race-venue-credit")
     expect(html).toContain("data-race-ticket-chip")
     expect(html).toContain("Oval")
     expect(html).not.toContain("data-race-hero-fallback")
@@ -709,7 +711,7 @@ describe("Batch C photographs", () => {
       expect(visible(html), slug).toContain(
         INDYCAR_VENUE_PHOTOS[slug]!.hero!.caption
       )
-      expect(html, slug).toContain("data-race-credit-top")
+      expect(html, slug).toContain("data-race-venue-credit")
       expect(html, slug).not.toContain("data-race-hero-fallback")
     }
   })

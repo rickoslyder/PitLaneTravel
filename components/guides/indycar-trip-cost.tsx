@@ -4,8 +4,13 @@
  * Any section this layout does not place is still printed, at the end.
  */
 
+import {
+  GuideHeroBand,
+  Inline,
+  RaceCardPhoto
+} from "@/components/guides/indycar-shared"
 import { GuideMarkdown } from "@/components/guides/guide-markdown"
-import { Inline } from "@/components/guides/indycar-shared"
+import type { GuideHeroModel } from "@/components/guides/guide-hero"
 import { resolveGuideFacts } from "@/lib/guide-facts"
 import type { Guide } from "@/lib/guides"
 import {
@@ -144,6 +149,7 @@ function RaceCard({
   const single = links.races.length === 1
   return (
     <div className="icg-card icg-racecard">
+      <RaceCardPhoto circuitSlug={links.circuit} />
       <h3 id={race.id} className="icg-cardtitle icg-racetitle">
         {single ? (
           <Link className="icg-racelink" href={`/races/${links.races[0]}`}>
@@ -215,7 +221,13 @@ function Faq({ section }: { section: MarkdownSection | undefined }) {
   )
 }
 
-export function IndycarTripCost({ guide }: { guide: Guide }) {
+export function IndycarTripCost({
+  guide,
+  hero
+}: {
+  guide: Guide
+  hero: GuideHeroModel
+}) {
   const body = resolveGuideFacts(guide.body).replace(/^# .+\n+/, "")
   const { intro, sections } = splitAtHeadings(body, 2)
   const left = new Map(sections.map(section => [section.title, section]))
@@ -258,6 +270,8 @@ export function IndycarTripCost({ guide }: { guide: Guide }) {
           </p>
         </div>
       </div>
+
+      <GuideHeroBand hero={hero} />
 
       <AtAGlance section={glance} />
       <Prose section={comparison} />

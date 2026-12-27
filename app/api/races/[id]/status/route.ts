@@ -4,14 +4,21 @@ import { racesTable } from "@/db/schema"
 import { deriveRaceStatus } from "@/lib/race-status"
 import { RaceMapper } from "@/services/openf1/race-mapper"
 import { NextResponse } from "next/server"
+import { resolveRaceIdParam } from "@/lib/resolve-race-param"
 
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    // Get race status from our DB (already updated by SessionUpdater)
+    // Get race status from our DB (already updated by SessionUpdater).
+    // `[id]` is the race uuid or its slug; the slug is resolved first,
+    // because the query compares against the uuid column.
     const resolvedParams = await params
+    const raceId = await resolveRaceIdParam(resolvedParams.id)
+    if (!raceId) {
+      return new NextResponse("Race not found", { status: 404 })
+    }
     const race = await db
       .select({
         id: racesTable.id,
@@ -22,7 +29,7 @@ export async function GET(
         openf1SessionKey: racesTable.openf1SessionKey
       })
       .from(racesTable)
-      .where(eq(racesTable.id, resolvedParams.id))
+      .where(eq(racesTable.id, raceId))
       .limit(1)
       .then(rows => rows[0])
 

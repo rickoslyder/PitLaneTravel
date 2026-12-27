@@ -783,7 +783,7 @@ describe("IndyCarVenuePhotos", () => {
     const html = render(
       createElement(IndyCarVenuePhotos, { venue: FIXTURE_VENUE })
     )
-    expect(html).toContain('class="attribution pt-1"')
+    expect(html).toContain('aria-label="Photo credit"')
     expect(html).toContain("Example Photographer")
     const empty = render(
       createElement(IndyCarVenuePhotos, {
