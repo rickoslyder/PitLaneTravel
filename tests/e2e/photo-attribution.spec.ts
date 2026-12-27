@@ -94,6 +94,13 @@ for (const viewport of VIEWPORTS) {
             )
           ).toHaveCount(0)
 
+          // A map's credit is written on the page, never behind the button.
+          await expect(
+            page.locator(
+              "[data-photo-attribution] [data-track-map-credit], [data-photo-attribution] [data-map-credit]"
+            )
+          ).toHaveCount(0)
+
           const buttons = page.locator(
             "[data-photo-attribution] > button:visible"
           )

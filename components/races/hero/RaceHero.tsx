@@ -257,6 +257,14 @@ export function RaceHero({
     ) : null
   }
 
+  // A map's credit is written on the page; a photograph's sits behind a button.
+  const mapOnHero =
+    creditNode !== null &&
+    (venue && !heroMap
+      ? !venuePhoto
+      : mapCredit !== null ||
+        (!night && showPhoto && cardImage.credit?.kind === "map"))
+
   const typeLabel = circuitType ? CIRCUIT_TYPE_LABELS[circuitType] : null
   const eyebrow = venue
     ? [venue.eyebrow, typeLabel].filter(Boolean).join(" · ")
@@ -463,7 +471,11 @@ export function RaceHero({
             </div>
           </div>
         </div>
-        {creditNode ? (
+        {creditNode && mapOnHero ? (
+          <div className="rg-hero-map-line" data-race-hero-credit="">
+            {creditNode}
+          </div>
+        ) : creditNode ? (
           <div className="rg-hero-credit" data-race-hero-credit="">
             {creditNode}
           </div>
@@ -485,6 +497,11 @@ export function RaceHero({
             {buttons("deck")}
           </div>
           {notListedNote}
+          {creditNode && mapOnHero ? (
+            <div className="rg-credit" data-race-hero-credit="">
+              {creditNode}
+            </div>
+          ) : null}
         </div>
       </div>
     </div>

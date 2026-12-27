@@ -42,10 +42,10 @@ export function SeatFeature({
     >
       <div className="rg-wrap">
         <SectionHead
-          eyebrow="Know your seat"
+          eyebrow="Example · Indianapolis 500"
           title="What your grandstand looks onto"
           titleId="seats-title"
-          lead="Every race page lists its stands with cover, seat backs and price. The idea, using the Indianapolis 500."
+          lead="Three stands at Indianapolis Motor Speedway. Every race page lists its own with cover, seat backs and price."
         />
         <div className="hp-seats">
           <figure>
@@ -77,8 +77,8 @@ export function SeatFeature({
               </PhotoAttribution>
             </div>
             <figcaption>
-              Race day in the grandstands, with the Pagoda in the distance
-              (2011).
+              Race day at Indianapolis Motor Speedway, with the Pagoda in the
+              distance (2011).
             </figcaption>
           </figure>
           <div>
@@ -102,7 +102,7 @@ export function SeatFeature({
               ))}
             </ol>
             <p className="rg-small">
-              Indianapolis 500 Race Day reserved seats, checked{" "}
+              Race Day reserved seats, checked{" "}
               {formatIsoCalendarDay(feature.checkedAt)}, before fees.
             </p>
             <div className="hp-links">

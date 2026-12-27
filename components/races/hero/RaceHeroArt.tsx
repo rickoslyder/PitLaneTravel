@@ -1,7 +1,7 @@
-import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import { OpenStreetMapDataCredit } from "@/components/maps/track-map-figure"
 import type { RaceHeroMap } from "@/data/race-hero-maps"
 import type { RaceCardPhotoHero } from "@/data/race-card-photos"
+import "@/styles/race-hero-map.css"
 
 const FILL = "absolute inset-0 size-full object-cover"
 const PHONE = "(max-width: 767px)"
@@ -101,14 +101,13 @@ export function RaceHeroMapCredit({
   }
 }) {
   return (
-    <PhotoAttribution label="Map credit">
-      <OpenStreetMapDataCredit
-        licence={credit.licence}
-        licenceUrl={credit.licenceUrl}
-        holder={credit.holder}
-        holderUrl={credit.holderUrl}
-      />
-    </PhotoAttribution>
+    <OpenStreetMapDataCredit
+      licence={credit.licence}
+      licenceUrl={credit.licenceUrl}
+      holder={credit.holder}
+      holderUrl={credit.holderUrl}
+      className="race-hero-map-credit pointer-events-auto"
+    />
   )
 }
 

@@ -278,11 +278,20 @@ describe("OpenStreetMap locator map heroes", () => {
     expect(visible(html)).toContain(
       "Map data © OpenStreetMap contributors , ODbL"
     )
+    expectWrittenMapCredit(html)
     expect(visible(html)).not.toContain("Photo:")
     expect(html).not.toContain("data-race-hero-fallback")
     expectNoPlaceholder(html, slug)
   })
 })
+
+/** Once on the hero and once under it on phones, never behind a button. */
+function expectWrittenMapCredit(html: string) {
+  expect(html).toContain('class="rg-hero-map-line"')
+  expect(html).toContain('class="rg-credit"')
+  expect(html.match(/race-hero-map-credit/g)).toHaveLength(2)
+  expect(html).not.toContain("data-photo-attribution")
+}
 
 describe("a venue hero without a photograph falls back to the page's map", () => {
   const slug = "detroit-grand-prix-2027-indycar-2027"
@@ -315,6 +324,7 @@ describe("a venue hero without a photograph falls back to the page's map", () =>
     expect(visible(html)).toContain(
       "Map data © OpenStreetMap contributors , ODbL"
     )
+    expectWrittenMapCredit(html)
     expect(html).toContain('href="https://www.openstreetmap.org/copyright"')
     // The venue's own title and eyebrow still lead the page.
     expect(visible(html)).toContain(model.title)

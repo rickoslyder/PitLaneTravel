@@ -467,6 +467,32 @@
   }
 }
 
+/* A map's credit stays written out: on the hero from 640px, and under it on
+   phones. */
+.rg-hero-map-line {
+  position: absolute;
+  right: max(24px, calc((100% - 1232px) / 2));
+  bottom: 16px;
+  display: none;
+  max-width: 60%;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgb(20 17 14 / 0.55);
+  color: rgb(255 255 255 / 0.92);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+@media (min-width: 640px) {
+  .rg-hero-map-line {
+    display: block;
+  }
+}
+
+.rg-deck .rg-wrap > .rg-credit {
+  margin-top: 0.5rem;
+}
+
 .rg-hero-photo-caption {
   position: absolute;
   top: 14px;

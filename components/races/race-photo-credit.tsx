@@ -1,3 +1,4 @@
+import { MapCredit } from "@/components/photos/map-credit"
 import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import { creditNotesCrop, type RaceImageCredit } from "@/lib/race-series-image"
 import "@/styles/race-photo-credit.css"
@@ -163,8 +164,9 @@ export function CreditLinks({
 }
 
 /**
- * Public credit for a hosted race photograph: the shared "i" button, or for a
- * thumbnail too small to carry one, the credit for screen readers only.
+ * Public credit for a hosted race picture. A photograph has the shared "i"
+ * button; a map's credit is written on it. A thumbnail too small for either
+ * keeps the credit for screen readers only.
  */
 export function RacePhotoCredit({
   credit,
@@ -183,12 +185,16 @@ export function RacePhotoCredit({
     )
   }
 
+  if (credit.kind === "map") {
+    return (
+      <MapCredit>
+        <CreditLinks credit={credit} />
+      </MapCredit>
+    )
+  }
+
   return (
-    <PhotoAttribution
-      label={credit.kind === "map" ? "Map credit" : "Photo credit"}
-      corner={corner}
-      data-race-photo-credit=""
-    >
+    <PhotoAttribution corner={corner} data-race-photo-credit="">
       <CreditLinks credit={credit} className={linkClass} />
     </PhotoAttribution>
   )

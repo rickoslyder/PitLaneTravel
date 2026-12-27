@@ -1,6 +1,5 @@
 "use client"
 
-import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import Image from "next/image"
 import Link from "next/link"
 import {
@@ -125,9 +124,9 @@ function CircuitCard({
           {photo ? (
             <RacePhotoCredit credit={photo.credit} />
           ) : trackMap ? (
-            <PhotoAttribution label="Map credit">
+            <div className="ci-credit" data-kind="track">
               <TrackMapCredit map={trackMap} />
-            </PhotoAttribution>
+            </div>
           ) : null}
         </div>
         <div className="ci-body">

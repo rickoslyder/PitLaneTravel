@@ -106,8 +106,11 @@ describe("RacePhotoCredit", () => {
         sourceName: "OpenStreetMap"
       }
     })
-    expect(html).toContain('aria-label="Map credit"')
+    // Written out on the map, with no button to open it.
+    expect(html).toContain('class="race-map-credit"')
+    expect(html).not.toMatch(/<button|popover|hidden|sr-only/)
     expect(html).toContain("Map data ©")
+    expect(html).toContain('href="https://opendatacommons.org/licenses/odbl/"')
     expect(html).not.toContain("Photo:")
     expect(html).not.toContain("Wikimedia Commons")
     expect(html).not.toContain("cropped")

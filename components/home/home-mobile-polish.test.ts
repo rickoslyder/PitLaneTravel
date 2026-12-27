@@ -179,6 +179,18 @@ describe("homepage image delivery", () => {
     expect(markup).toContain('height="1012"')
   })
 
+  it("names the Indianapolis 500 before the seats photo and stands", () => {
+    const markup = renderToStaticMarkup(
+      createElement(SeatFeature, {
+        races: [{ slug: HOME_SEAT_FEATURE.raceSlug }],
+        now: new Date("2026-12-23T12:00:00Z")
+      })
+    )
+    const head = markup.slice(0, markup.indexOf("<figure"))
+    expect(head).toContain("Example · Indianapolis 500")
+    expect(head).toContain("Indianapolis Motor Speedway")
+  })
+
   it("gives each circuit thumbnail a small candidate for the 104px box", () => {
     const stored = [
       "Circuit de Monaco",
