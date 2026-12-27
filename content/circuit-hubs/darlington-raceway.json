@@ -1,0 +1,133 @@
+{
+  "slug": "darlington-raceway",
+  "sources": [
+    "https://www.darlingtonraceway.com/",
+    "https://web.archive.org/web/20250913232324id_/https://www.darlingtonraceway.com/maps/",
+    "https://web.archive.org/web/20250409194632id_/https://www.darlingtonraceway.com/areaaccommodations/",
+    "https://web.archive.org/web/20251208151657id_/https://www.darlingtonraceway.com/about-us/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Florence Regional Airport",
+        "code": "FLO",
+        "distance": "about 20.8 km (12.9 miles)",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Florence, South Carolina",
+        "summary": "Darlington Raceway sits in Darlington County in South Carolina's PeeDee region; nearby hotels are centred in Florence, SC."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Darlington Raceway is in Darlington, South Carolina. The address is 1301 Harry Byrd Hwy, Darlington, SC 29532. The 1.366-mile (2.20 km) asphalt oval has turns banked at 23 to 25 degrees. It hosts the Goodyear 400 on April 4, 2027 and the Cook Out Southern 500 on September 5, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Florence Regional Airport (FLO)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "label": "General lots",
+              "text": "Parking lots are at Gate 34 off Indian Branch Rd and Gate 40 off Harry Byrd Hwy."
+            },
+            {
+              "label": "Motorcycles",
+              "text": "Motorcycle parking is at Gate 34 off Indian Branch Rd."
+            },
+            {
+              "label": "Accessible parking",
+              "text": "ADA parking is at Gate 39B off Harry Byrd Hwy."
+            },
+            {
+              "label": "Road entrances",
+              "text": "Road entrances sit off Harry Byrd Hwy, W Smith Ave, Hillcrest Rd and Blackwell Cir."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "label": "General and paid parking",
+              "text": "General parking is free. Paid options include Pole Position Parking, Too Tough To Tame Tailgate Parking, Brasington VIP Parking and Turn 2 Tailgate Parking."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Florence, South Carolina",
+          "body": "Darlington Raceway sits in Darlington County in South Carolina's PeeDee region; nearby hotels are centred in Florence, SC."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at darlington-raceway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "darlington-raceway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at darlington-raceway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near darlington-raceway",
+      "src": null
+    }
+  ]
+}

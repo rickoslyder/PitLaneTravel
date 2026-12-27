@@ -26,6 +26,7 @@ import {
   INDYCAR_VENUE_PHOTOS,
   type IndyCarPhotoImage
 } from "@/data/indycar-venue-photos"
+import { NASCAR_VENUE_PHOTOS } from "@/data/nascar/venue-photos"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
 import type {
   SelectCircuit,
@@ -73,6 +74,7 @@ import { circuitSourceName } from "@/data/circuit-source-names"
 import { guideSlugForRace } from "@/lib/race-guide-links"
 import { raceDatesLabel, ticketKeyFact } from "@/lib/race-key-facts"
 import {
+  creditNotesCrop,
   raceCardPhotoCredit,
   resolveRaceImage,
   type RaceImageCredit
@@ -618,9 +620,40 @@ function hubPhoto(
   }
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+}
+
+/** A credited NASCAR venue photograph, as a licensed hub photograph. */
+function nascarHubPhoto(slug: string): CircuitHubPhoto | null {
+  const photo = NASCAR_VENUE_PHOTOS[slug]
+  if (!photo) return null
+  const link = (href: string, text: string) =>
+    `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(text)}</a>`
+  const cropped = creditNotesCrop(photo) ? " (cropped)" : ""
+  return {
+    src: photo.src,
+    srcSet: photo.srcSet!,
+    width: photo.width,
+    height: photo.height,
+    alt: photo.alt,
+    caption: photo.caption,
+    author: photo.author,
+    sourcePageUrl: photo.commonsUrl,
+    credit: `Photo: ${photo.author}, ${photo.licence}${cropped}, via Wikimedia Commons`,
+    creditHtml: `Photo: ${link(photo.commonsUrl, photo.author)}, ${link(photo.licenceUrl, photo.licence)}${cropped}, via ${link(photo.commonsUrl, "Wikimedia Commons")}`,
+    licence: photo.licence,
+    licenceUrl: photo.licenceUrl
+  }
+}
+
 /**
  * The licensed hero photograph when one is on file, then the venue's IndyCar
- * hero. Otherwise a credited stored photograph: where Formula 1 races, only its own photographs are used;
+ * hero, then its NASCAR venue photograph. Otherwise a credited stored photograph: where Formula 1 races, only its own photographs are used;
  * elsewhere, only one filed against a race held here.
  */
 function heroImage(
@@ -657,6 +690,8 @@ function heroImage(
       mobileSrc: mobile?.commonsUrl === hero.commonsUrl ? mobile.src : null
     }
   }
+  const nascar = nascarHubPhoto(slug)
+  if (nascar) return { kind: "licensed", ...nascar }
   for (const race of races) {
     if (formulaOne && !isFormulaOne(race)) continue
     const src = resolveRaceImage({
