@@ -23,6 +23,9 @@ const UNIT_LABELS: Record<UnitSystem, string> = {
 const SELECT_CLASS =
   "border-input bg-background text-foreground focus-visible:ring-ring h-11 rounded-md border px-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
 
+// Label over the select on phones, so the two fields sit side by side.
+const LABEL_CLASS = "flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2"
+
 /**
  * Units and currency, each "Automatic" (by the visitor's country) or a choice
  * that is remembered. Native selects, so keyboard and touch work as usual.
@@ -54,7 +57,7 @@ export function UnitSwitcher({ className }: { className?: string }) {
         className
       )}
     >
-      <label htmlFor={`${id}-units`} className="flex items-center gap-2">
+      <label htmlFor={`${id}-units`} className={LABEL_CLASS}>
         Units
         <select
           id={`${id}-units`}
@@ -72,7 +75,7 @@ export function UnitSwitcher({ className }: { className?: string }) {
           ))}
         </select>
       </label>
-      <label htmlFor={`${id}-currency`} className="flex items-center gap-2">
+      <label htmlFor={`${id}-currency`} className={LABEL_CLASS}>
         Currency
         <select
           id={`${id}-currency`}
