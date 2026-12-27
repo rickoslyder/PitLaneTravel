@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54" width="120" height="120" class="plug-diagram" data-plug-type="H" data-plug-view="socket" role="img" aria-labelledby="h-socket-title h-socket-desc"><title id="h-socket-title">Type H socket (SI 32, Israel): three round holes in a Y</title>
+<desc id="h-socket-desc">Front view of an Israeli Type H wall socket on a square plate 50 by 50 mm. Two round holes 4.9 mm across sit 19 mm apart on a horizontal line with a matching earth hole centred 9.5 mm below and ringed in copper. Sockets made since 1989 also take the older flat pins.</desc>
+<style>/* Theming (see SPEC.md): light by default; dark on OS preference or under .dark / [data-theme=dark]; .light beats the OS. */
+.plug-diagram{--plug-plate:#FCFBF8;--plug-recess:#EAE3D7;--plug-stroke:#1C1916;--plug-muted:#6B6258;--plug-hole:#1C1916;--plug-accent:#8B5A2E;--plug-ring:var(--plug-muted)}
+@media (prefers-color-scheme:dark){.plug-diagram:not(.light *,[data-theme=light] *,.light,[data-theme=light]){--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}}
+.dark .plug-diagram,[data-theme=dark] .plug-diagram,.plug-diagram.dark,.plug-diagram[data-theme=dark]{--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}</style>
+<g id="h-socket" transform="translate(27 27)"><g id="h-socket-plate"><rect x="-25" y="-25" width="50" height="50" rx="8" fill="var(--plug-plate)" stroke="var(--plug-stroke)" stroke-width="0.76"/>
+<rect x="-22.84" y="-22.84" width="45.68" height="45.68" rx="5.84" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.38"/></g>
+<g id="h-socket-apertures"><g id="h-socket-ap-n" data-contact="N" data-role="neutral"><circle cx="-9.5" cy="-4.75" r="2.83" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="-9.5" cy="-4.75" r="2.45" fill="var(--plug-hole)"/>
+<path d="M-7.52 -4.03A2.11 2.11 0 0 1 -8.78 -2.77" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="h-socket-ap-l" data-contact="L" data-role="line"><circle cx="9.5" cy="-4.75" r="2.83" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="9.5" cy="-4.75" r="2.45" fill="var(--plug-hole)"/>
+<path d="M11.48 -4.03A2.11 2.11 0 0 1 10.22 -2.77" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="h-socket-ap-e" data-contact="E" data-role="earth"><circle cx="0" cy="4.75" r="2.83" fill="var(--plug-accent)" fill-opacity="0.6"/>
+<circle cx="0" cy="4.75" r="2.45" fill="var(--plug-hole)"/>
+<path d="M1.98 5.47A2.11 2.11 0 0 1 0.72 6.73" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></svg>

@@ -21,6 +21,7 @@
   --rg-on-ink-muted: #d6cfc4;
   --rg-on-ink-rule: #4a443d;
   --rg-field: var(--field-border);
+  --rg-plug-tile: #fff;
   font-feature-settings: "cv11", "ss01";
 }
 
@@ -28,6 +29,7 @@
   --rg-card-rule: #3a342d;
   --rg-panel: #221e1a;
   --rg-on-ink-rule: #3b3530;
+  --rg-plug-tile: #1a1714;
 }
 
 /* Type. Archivo is for H1 and H2, ticket card headings and the editorial

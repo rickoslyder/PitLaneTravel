@@ -114,7 +114,7 @@ describe("PLT-009 smoke locator and anonymous-boundary source contract", () => {
     expect(source).not.toMatch(/x_fb_cd_content_ids/)
     expect(source).not.toMatch(/item_name:\s*race\.name/)
     expect(source).toMatch(
-      /useEffect\(\s*\(\)\s*=>\s*\{[\s\S]*captureAnalyticsEvent\(\{\s*event:\s*["']race viewed["']\s*\}\)/
+      /useEffect\(\s*\(\)\s*=>\s*\{[\s\S]*captureAnalyticsEvent\(\{\s*event:\s*["']race viewed["']\s*(?:,\s*\.\.\.raceAnalyticsContext\(race\)\s*)?\}\)/
     )
     expect(source).not.toMatch(/typeof\s+window/)
     expect(source).not.toMatch(

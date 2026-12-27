@@ -3,7 +3,7 @@
  *
  * A guide about one venue gets that venue's credited photograph. A guide
  * about a whole series, or about several, has no single venue to show, so its
- * card carries the series colour instead of a borrowed picture. A guide that
+ * card carries a plain ink rule instead of a borrowed picture. A guide that
  * is not listed here still appears on the guides page under "More guides".
  */
 
@@ -49,6 +49,14 @@ export const GUIDE_HUB: Readonly<Record<string, GuideHubEntry>> = {
     series: "indycar",
     circuitSlug: "phoenix-raceway"
   },
+  "kansas-speedway-2027-indycar-nascar-weekend-guide": {
+    series: "multi",
+    circuitSlug: "kansas-speedway"
+  },
+  "long-beach-grand-prix-2027-tickets-travel-guide": {
+    series: "indycar",
+    circuitSlug: "streets-of-long-beach"
+  },
   "indycar-race-trip-cost-2027": { series: "indycar" },
   "motogp-2027-first-timer-guide": { series: "motogp" },
   "motogp-sachsenring-2027-tickets-travel-guide": {
@@ -76,16 +84,6 @@ export const GUIDE_SERIES_LABEL: Readonly<Record<GuideSeries, string>> = {
   wec: "World Endurance Championship",
   "formula-e": "Formula E",
   multi: "More than one series"
-}
-
-/** Accent colours match config/series.ts; "multi" uses the site ink. */
-export const GUIDE_SERIES_ACCENT: Readonly<Record<GuideSeries, string>> = {
-  f1: "#e10600",
-  indycar: "#0033a0",
-  motogp: "#cc0000",
-  wec: "#00843d",
-  "formula-e": "#00b1eb",
-  multi: "#3f3f46"
 }
 
 export const GUIDE_SERIES_ORDER: readonly GuideSeries[] = [

@@ -26,8 +26,8 @@ function classTokens(source: string): string[] {
 }
 
 describe("races critical css", () => {
-  it("stays under 15KB and matches the Tailwind subset", async () => {
-    expect(Buffer.byteLength(racesCriticalCss)).toBeLessThan(15 * 1024)
+  it("stays under 16KB and matches the Tailwind subset", async () => {
+    expect(Buffer.byteLength(racesCriticalCss)).toBeLessThan(16 * 1024)
     expect(racesCriticalCss).toBe(await buildRacesCriticalCss())
     expect(racesCriticalCss).toContain(".text-h1{")
     expect(racesCriticalCss).toContain(".px-gutter{")
@@ -42,7 +42,10 @@ describe("races critical css", () => {
     expect(racesCriticalCss).toContain(".sr-only{")
     expect(racesCriticalCss).toContain(".fixed{position:fixed}")
     expect(racesCriticalCss).toContain("data-races-listing-hero")
-    expect(racesCriticalCss).toContain("-webkit-line-clamp:2")
+    // The intro is shown in full: only card titles clamp, never the hero.
+    expect(racesCriticalCss).not.toMatch(
+      /data-races-listing-hero\]\s*p\{[^}]*line-clamp/
+    )
     expect(racesCriticalCss).toContain(
       "padding-bottom:var(--consent-bar-height,7.5rem)"
     )

@@ -601,8 +601,9 @@ test.describe("production smoke", () => {
       .getByRole("button", { name: "Reject non-essential", exact: true })
       .click()
 
-    await assertImagelessHomeCard(page)
-    await assertPageOmitsPlaceholderPhoto(page, "home 1440")
+    // The "All" tab shows one race per series and prefers a venue photo, so
+    // Formula E shows its earliest photographed race there. The imageless
+    // card is found on the Formula E tab.
     const photo = page.locator("[data-race-card]", {
       has: page.getByRole("heading", { name: E2E_RACE_NAME, exact: true })
     })
@@ -611,6 +612,11 @@ test.describe("production smoke", () => {
     const photoSrc = `${await photoImg.getAttribute("src")} ${await photoImg.getAttribute("srcset")}`
     expect(photoSrc).toContain("android-chrome-512x512")
     expect(photoSrc).not.toContain("placeholder.jpg")
+    await assertPageOmitsPlaceholderPhoto(page, "home 1440 all")
+
+    await page.getByRole("tab", { name: "Formula E", exact: true }).click()
+    await assertImagelessHomeCard(page)
+    await assertPageOmitsPlaceholderPhoto(page, "home 1440")
 
     await page.setViewportSize({ width: 375, height: 812 })
     await assertImagelessHomeCard(page)
@@ -794,7 +800,25 @@ test("/races in dark mode computes every dark brand token, before and after the 
     brandText: "#d9a273",
     brandTint: "#2a2622"
   })
-  await page.waitForLoadState("networkidle")
+  // Wait for the deferred /races stylesheets, not networkidle.
+  await expect
+    .poll(async () =>
+      page.evaluate(() => {
+        const sheets = [
+          ...document.querySelectorAll('link[rel="stylesheet"]')
+        ].filter((link): link is HTMLLinkElement => {
+          if (!(link instanceof HTMLLinkElement)) return false
+          return (link.getAttribute("href") || "").includes("/_next/static/css/")
+        })
+        if (sheets.length === 0) return false
+        const loaded = sheets.every(link => Boolean(link.sheet))
+        const applied = sheets.some(
+          link => link.media === "all" || link.media === ""
+        )
+        return loaded && applied
+      })
+    )
+    .toBe(true)
   expect(await brandTokens()).toEqual({
     dark: true,
     brand: "#d9a273",

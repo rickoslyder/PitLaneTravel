@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 60" width="120" height="150" class="plug-diagram" data-plug-type="O" data-plug-view="socket" role="img" aria-labelledby="o-socket-title o-socket-desc"><title id="o-socket-title">Type O socket (TIS 166-2549, Thailand): two round holes under an earth hole ringed in copper</title>
+<desc id="o-socket-desc">Front view of a Thai Type O wall socket on an oval plate 44 by 56 mm. Two round holes 5.2 mm across sit 19 mm apart on a horizontal line, with an earth hole of the same size centred 11.9 mm above them and ringed in copper.</desc>
+<style>/* Theming (see SPEC.md): light by default; dark on OS preference or under .dark / [data-theme=dark]; .light beats the OS. */
+.plug-diagram{--plug-plate:#FCFBF8;--plug-recess:#EAE3D7;--plug-stroke:#1C1916;--plug-muted:#6B6258;--plug-hole:#1C1916;--plug-accent:#8B5A2E;--plug-ring:var(--plug-muted)}
+@media (prefers-color-scheme:dark){.plug-diagram:not(.light *,[data-theme=light] *,.light,[data-theme=light]){--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}}
+.dark .plug-diagram,[data-theme=dark] .plug-diagram,.plug-diagram.dark,.plug-diagram[data-theme=dark]{--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}</style>
+<g id="o-socket" transform="translate(24 30)"><g id="o-socket-plate"><path d="M-22 0a22 28 0 1 0 44 0a22 28 0 1 0 -44 0Z" fill="var(--plug-plate)" stroke="var(--plug-stroke)" stroke-width="0.84"/>
+<path d="M-19.6 0a19.6 25.6 0 1 0 39.2 0a19.6 25.6 0 1 0 -39.2 0Z" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.42"/></g>
+<g id="o-socket-apertures"><g id="o-socket-ap-n" data-contact="N" data-role="neutral"><circle cx="9.5" cy="5.5" r="3.02" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="9.5" cy="5.5" r="2.6" fill="var(--plug-hole)"/>
+<path d="M11.59 6.26A2.22 2.22 0 0 1 10.26 7.59" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="o-socket-ap-l" data-contact="L" data-role="line"><circle cx="-9.5" cy="5.5" r="3.02" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="-9.5" cy="5.5" r="2.6" fill="var(--plug-hole)"/>
+<path d="M-7.41 6.26A2.22 2.22 0 0 1 -8.74 7.59" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="o-socket-ap-e" data-contact="E" data-role="earth"><circle cx="0" cy="-6.39" r="3.02" fill="var(--plug-accent)" fill-opacity="0.6"/>
+<circle cx="0" cy="-6.39" r="2.6" fill="var(--plug-hole)"/>
+<path d="M2.09 -5.63A2.22 2.22 0 0 1 0.76 -4.3" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></svg>
