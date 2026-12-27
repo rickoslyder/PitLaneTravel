@@ -1,4 +1,3 @@
-import { Binoculars } from "lucide-react"
 import { Metadata } from "next"
 import Link from "next/link"
 import { PageContainer, PageIntro } from "@/components/design/page-intro"
@@ -37,48 +36,7 @@ export default async function GrandstandsPage() {
           { name: "Grandstands", path: "/circuits/grandstands" }
         ]}
       />
-      <PageIntro
-        eyebrow={<Binoculars className="text-primary size-12" />}
-        title="Grandstand Guides"
-        lede={copy.grandstandLede}
-      />
-
-      {hasContent ? (
-        <dl
-          data-hub-summary=""
-          className="grid grid-cols-1 gap-3 sm:grid-cols-3"
-        >
-          {[
-            ["Circuits", String(circuits.length)],
-            [
-              "Stands compared",
-              String(
-                circuits.reduce(
-                  (total, circuit) => total + circuit.grandstands.length,
-                  0
-                )
-              )
-            ],
-            [
-              "With official seating facts",
-              String(
-                circuits.filter(circuit =>
-                  officialCircuitFacts(slugify(circuit.name))
-                ).length
-              )
-            ]
-          ].map(([label, value]) => (
-            <div key={label} className="bg-card rounded-lg border p-4">
-              <dt className="text-muted-foreground text-small font-medium">
-                {label}
-              </dt>
-              <dd className="text-foreground text-2xl font-semibold">
-                {value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      ) : null}
+      <PageIntro title="Grandstand Guides" lede={copy.grandstandLede} />
 
       {hasContent ? (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

@@ -183,7 +183,7 @@ describe("/newsletter landing page", () => {
 
     getCircuitsActionMock.mockRejectedValue(new Error("DB unavailable"))
     const fallbackHtml = renderToStaticMarkup(await NewsletterPage())
-    expect(fallbackHtml).toContain("72 circuits")
+    expect(fallbackHtml).toContain("93 circuits")
     expect(fallbackHtml).toContain("TT Circuit Assen")
   })
 

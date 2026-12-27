@@ -17,13 +17,8 @@ export default async function ContactPage() {
     <PageContainer className="py-section">
       <PageIntro
         className="mb-12 py-0"
-        eyebrow={
-          <span className="bg-brand-tint inline-block rounded-full p-3">
-            <Mail className="text-foreground size-6" />
-          </span>
-        }
         title="Contact Us"
-        lede="Have questions about planning your F1 race weekend? Our team is here to help."
+        lede="Have questions about planning your race weekend? Our team is here to help."
       />
 
       <div className="grid gap-12 md:grid-cols-2">

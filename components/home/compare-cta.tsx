@@ -8,7 +8,6 @@ export function CompareCta() {
       aria-labelledby="compare-title"
     >
       <div className="rg-wrap">
-        <p className="rg-eyebrow">Side by side</p>
         <h2 className="rg-h2" id="compare-title">
           Compare two race weekends
         </h2>

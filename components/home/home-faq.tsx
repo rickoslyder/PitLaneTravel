@@ -34,7 +34,6 @@ export function HomeFaq({ packagesLive }: { packagesLive: boolean }) {
   return (
     <div id="faq" className="hp-faq">
       <div>
-        <p className="rg-eyebrow">Questions</p>
         <h2 className="rg-h2" id="faq-title">
           Before you buy
         </h2>

@@ -92,11 +92,7 @@ function List({
       {title ? <p className="font-medium">{title}</p> : null}
       {bullets(shown, 0)}
       {rest.length > 0 ? (
-        <MoreDisclosure
-          label={title ? title.toLowerCase().replace(/[:.]$/, "") : "items"}
-          count={items.length}
-          name="list-items"
-        >
+        <MoreDisclosure label="items" count={items.length} name="list-items">
           {bullets(rest, VISIBLE_LIST_ITEMS)}
         </MoreDisclosure>
       ) : null}

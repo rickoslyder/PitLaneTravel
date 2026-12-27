@@ -316,7 +316,9 @@ export default async function RacePage({ params }: RacePageProps) {
           nightPhoto={raceNightHero(raceRow.slug)}
         />
       </div>
-      <F1SupportWeekendCard race={raceRow} />
+      <div className="max-w-page px-gutter mx-auto w-full pt-4 empty:hidden">
+        <F1SupportWeekendCard race={raceRow} />
+      </div>
       <Suspense
         fallback={<div aria-hidden="true" style={{ minHeight: "50vh" }} />}
       >

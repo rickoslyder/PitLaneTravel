@@ -82,9 +82,6 @@ export function SeatFeature({
             </figcaption>
           </figure>
           <div>
-            <p className="rg-sketch">
-              A stand number says where you sit. Not what you&apos;ll look at.
-            </p>
             <ol className="hp-picks">
               {feature.picks.map((pick, index) => (
                 <li key={pick.stand}>

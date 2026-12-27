@@ -588,7 +588,7 @@ export function CircuitFinder({
           </div>
           <div
             id="circuit-filters"
-            className="space-y-3 pb-3 max-lg:hidden lg:flex lg:min-w-0 lg:flex-1 lg:flex-nowrap lg:items-center lg:gap-2 lg:space-y-0 lg:pb-0"
+            className="space-y-3 pb-3 max-lg:hidden lg:flex lg:min-w-0 lg:flex-1 lg:flex-wrap lg:items-center lg:gap-2 lg:space-y-0 lg:pb-0"
           >
             <div className="flex flex-col gap-3 lg:shrink-0 lg:flex-row lg:items-center lg:gap-2">
               <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
@@ -647,8 +647,9 @@ export function CircuitFinder({
                 className="text-small font-medium"
               >
                 {TRAVEL_HUB_UI.showingCount(filtered.length, circuits.length)}
-                {" · "}
-                {TRAVEL_HUB_UI.notesCount(notesReady, circuits.length)}
+                {notesReady < circuits.length
+                  ? ` · ${TRAVEL_HUB_UI.notesCount(notesReady, circuits.length)}`
+                  : null}
               </p>
               {filtersActive ? (
                 <button

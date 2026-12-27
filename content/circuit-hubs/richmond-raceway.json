@@ -1,0 +1,157 @@
+{
+  "slug": "richmond-raceway",
+  "sources": [
+    "https://www.richmondraceway.com/",
+    "https://www.richmondraceway.com/parking/",
+    "https://www.richmondraceway.com/maps/",
+    "https://www.richmondraceway.com/hotel-area-info/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Richmond International Airport",
+        "code": "RIC",
+        "distance": "about 13.2 km (8.2 miles)",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Richmond, Virginia",
+        "summary": "Hotels are spread across the Historic Richmond Region; Richmond Region tourism lists them at visitrichmondva.com and virginia.org, and runs the Richmond Region Visitor Center at 405 North 3rd Street."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Richmond Raceway is in Richmond, Virginia. The address is 600 E. Laburnum Ave., Richmond, VA 23222. The 0.75-mile (1.21 km) D-shaped oval hosts the Cook Out 400 on September 11, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Richmond International Airport (RIC)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "label": "On-site general parking (Lot D)",
+              "text": "Enter through Gate 4 at 810 E. Laburnum Avenue or Gate 6 at 4200 Carolina Avenue."
+            },
+            {
+              "label": "Off-site general parking (Lot J)",
+              "text": "Enter through Gates 14 and 15 at 5900 Richmond-Henrico Turnpike; a free air-conditioned shuttle runs to and from the track."
+            },
+            {
+              "label": "Route to Gate 4",
+              "text": "From westbound Laburnum Avenue turn right into Gate 4 (810 E. Laburnum Ave); from eastbound Laburnum Avenue turn left."
+            },
+            {
+              "label": "Route to Gate 6",
+              "text": "From westbound Laburnum Avenue turn right on Carolina Avenue then left into Gate 6 (4200 E. Carolina Ave); from eastbound Laburnum Avenue turn left on Carolina Avenue then left into Gate 6."
+            },
+            {
+              "label": "Route to Gates 14 and 15",
+              "text": "From westbound Meadowridge Road turn right into Gate 14/15 (5900 Richmond-Henrico Turnpike); from eastbound Richmond-Henrico Turnpike turn left."
+            },
+            {
+              "label": "Leaving the track",
+              "text": "All exits connect to I-95, I-64 and I-295; traffic control may route you out through a different gate from the one you entered."
+            },
+            {
+              "label": "Rideshare",
+              "text": "Uber and Lyft drop-off and pick-up is at Dominion Car Wash Parking Lot, 609 E. Laburnum Avenue, across from the track; use the crosswalk at Laburnum Avenue and Richmond-Henrico Turnpike."
+            },
+            {
+              "label": "Cup Race Day routing",
+              "text": "General parking is free while space lasts; on Cup Race Day traffic is directed to Gate 4 or 6 for Lot D, or Gate 14/15 for Lot J."
+            },
+            {
+              "label": "Lot J shuttle",
+              "text": "Runs on Cup Race Day only in continuous loops every 30 to 45 minutes."
+            },
+            {
+              "label": "Other gate addresses",
+              "text": "Main Gate is at 600 E. Laburnum Ave, Gate 2 at 700 E. Laburnum Ave, Gate 7 at 4690 Carolina Ave and Gate 10 at 3967 Richmond-Henrico Turnpike."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "label": "General and reserved parking",
+              "text": "Free parking is available on a first-come, first-served basis alongside paid reserved options."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Richmond, Virginia",
+          "body": "Hotels are spread across the Historic Richmond Region; Richmond Region tourism lists them at visitrichmondva.com and virginia.org, and runs the Richmond Region Visitor Center at 405 North 3rd Street."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at richmond-raceway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "richmond-raceway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at richmond-raceway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near richmond-raceway",
+      "src": null
+    }
+  ]
+}

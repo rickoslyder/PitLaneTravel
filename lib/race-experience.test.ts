@@ -31,6 +31,14 @@ describe("experience sketch", () => {
     )
   })
 
+  it("keeps decimals inside their sentence", () => {
+    const text =
+      "The race is at the Indianapolis Motor Speedway in Indiana. It is 200 laps of a 2.5-mile (4.0 km) oval. A third sentence follows."
+    expect(experienceSketch(text)).toBe(
+      "The race is at the Indianapolis Motor Speedway in Indiana. It is 200 laps of a 2.5-mile (4.0 km) oval."
+    )
+  })
+
   it("refuses stock copy and very short copy", () => {
     expect(
       experienceSketch("An unforgettable weekend awaits every fan here.")

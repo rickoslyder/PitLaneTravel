@@ -22,6 +22,9 @@ export function RaceExperienceBand({
       {experience.photos.length > 0 ? (
         <MoreDisclosure
           label="photos"
+          summary={
+            experience.photos.length === 1 ? "Show the photo" : undefined
+          }
           count={experience.photos.length}
           name="experience-photos"
         >

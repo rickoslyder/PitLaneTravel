@@ -4,20 +4,20 @@ export function SectionHead({
   titleId,
   lead
 }: {
-  eyebrow: string
+  eyebrow?: string
   title: string
   titleId: string
-  lead: string
+  lead?: string
 }) {
   return (
     <div className="hp-head">
       <div>
-        <p className="rg-eyebrow">{eyebrow}</p>
+        {eyebrow ? <p className="rg-eyebrow">{eyebrow}</p> : null}
         <h2 className="rg-h2" id={titleId}>
           {title}
         </h2>
       </div>
-      <p className="rg-lead">{lead}</p>
+      {lead ? <p className="rg-lead">{lead}</p> : null}
     </div>
   )
 }

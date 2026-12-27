@@ -49,7 +49,9 @@ export function experienceSketch(
 ): string | null {
   const clean = source?.replace(/\s+/g, " ").trim()
   if (!clean) return null
-  const sentences = clean.match(/[^.!?]+[.!?]+(?:\s|$)/g) ?? [clean]
+  // Split only where punctuation is followed by a space, so decimals such as
+  // "2.5-mile (4.0 km)" stay inside their sentence.
+  const sentences = clean.split(/(?<=[.!?])\s+/)
   let text = ""
   for (const sentence of sentences.slice(0, 2)) {
     const next = `${text} ${sentence.trim()}`.trim()

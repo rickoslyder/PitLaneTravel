@@ -50,8 +50,8 @@ const HUBS_WITH_FILLED_AIRPORT_DISTANCES = [
 describe("circuit travel content loader", () => {
   const slugs = listCircuitTravelContentSlugs()
 
-  it("publishes all 72 circuit hubs as structured content, not notes files", () => {
-    expect(slugs).toHaveLength(72)
+  it("publishes all 93 circuit hubs as structured content, not notes files", () => {
+    expect(slugs).toHaveLength(93)
     expect(slugs).toContain("tempelhof-airport-street-circuit")
     expect(slugs).toContain("shanghai-international-circuit")
     expect(slugs).toContain("autodromo-internacional-do-algarve")
