@@ -7,12 +7,10 @@ import type { TravelHub } from "@/lib/travel-hubs"
 export function HubHero({
   hub,
   intro,
-  stats,
   photo
 }: {
   hub: TravelHub
   intro: string
-  stats: readonly { label: string; value: string }[]
   photo: LicensedHubPhoto | null
 }) {
   return (
@@ -26,19 +24,6 @@ export function HubHero({
           source={intro}
           className="max-w-reading mt-4 space-y-3"
         />
-        <dl className="mt-6 grid grid-cols-3 gap-2">
-          {stats.map(stat => (
-            <div
-              key={stat.label}
-              className="border-border bg-card rounded-lg border px-3 py-2.5"
-            >
-              <dt className="text-muted-foreground text-small leading-5">
-                {stat.label}
-              </dt>
-              <dd className="text-h3 font-semibold">{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
       {photo ? (
         <CreditedPhoto

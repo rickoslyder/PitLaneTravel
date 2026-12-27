@@ -10,7 +10,6 @@ import {
   GitCompare,
   HelpCircle,
   Info,
-  LifeBuoy,
   MapPin,
   MessageCircle,
   ScrollText
@@ -103,11 +102,6 @@ export default async function HelpPage() {
     <PageContainer className="py-section">
       <PageIntro
         className="mb-10 py-0"
-        eyebrow={
-          <span className="bg-brand-tint inline-block rounded-full p-3">
-            <LifeBuoy className="text-foreground size-6" />
-          </span>
-        }
         title="Help Center"
         lede={copy.helpSubtitle}
       />

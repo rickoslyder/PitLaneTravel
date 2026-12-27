@@ -38,18 +38,6 @@ export const RACE_GUIDE_LABELS: Record<RaceGuideSectionId, string> = {
   tips: "Tips"
 }
 
-/** The section heading eyebrow of each section. */
-export const RACE_GUIDE_EYEBROWS: Record<RaceGuideSectionId, string> = {
-  glance: "At a glance",
-  experience: "What it's like",
-  tickets: "Tickets",
-  seats: "Seats and circuit",
-  weekend: "Race weekend",
-  travel: "Travel",
-  essentials: "Pack and plan",
-  tips: "Tips and FAQ"
-}
-
 /** Old `?tab=` values and where each now lives on the page. */
 export const LEGACY_TAB_TARGETS: Record<string, RaceGuideSectionId> = {
   info: "glance",

@@ -459,24 +459,3 @@ export function buildTravelHubCircuits(
 export function compareTravelHubCircuitNames(a: string, b: string): number {
   return a.localeCompare(b, "en", { sensitivity: "base" })
 }
-
-export function travelHubStats(
-  kind: TravelHubSlug,
-  circuits: readonly TravelHubCircuitRecord[]
-): { label: string; value: string }[] {
-  const series = new Set(
-    circuits.flatMap(circuit => circuit.series.map(item => item.slug))
-  )
-  const withNotes = circuits.filter(circuit => circuit.hasNotes).length
-  const notesLabel =
-    kind === "flights"
-      ? "With airport notes"
-      : kind === "hotels"
-        ? "With stay notes"
-        : "With transport notes"
-  return [
-    { label: "Circuits", value: String(circuits.length) },
-    { label: "Series", value: String(series.size) },
-    { label: notesLabel, value: String(withNotes) }
-  ]
-}

@@ -17,7 +17,11 @@ export function TipSteps({
         {title}
       </h2>
       <ol
-        className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:grid sm:grid-cols-5 sm:overflow-visible sm:pb-0"
+        className={`mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:grid sm:overflow-visible sm:pb-0 ${
+          steps.length > 3
+            ? "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
+            : "sm:grid-cols-3"
+        }`}
         tabIndex={0}
         aria-label={`${title} steps`}
       >
