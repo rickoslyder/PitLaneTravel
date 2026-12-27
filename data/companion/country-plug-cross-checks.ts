@@ -39,7 +39,7 @@ export const plugCrossChecks: readonly PlugCrossCheck[] = [
     code: "AZ",
     plug_types: ["C"],
     frequency_hz: [50],
-    note: "The curated record also lists Type F. The table is a 2002 edition, so a newer socket standard may explain the difference."
+    note: "Our list also includes Type F. The table is a 2002 edition, so a newer socket standard may explain the difference."
   },
   {
     code: "BE",
@@ -55,19 +55,19 @@ export const plugCrossChecks: readonly PlugCrossCheck[] = [
     code: "BR",
     plug_types: ["A", "B", "C"],
     frequency_hz: [50, 60],
-    note: "The 2002 table also lists Types A and B; the curated record also lists Type N; the frequencies differ. The table is a 2002 edition, so a newer socket standard may explain the difference."
+    note: "The 2002 table also lists Types A and B; our list also includes Type N; the frequencies differ. The table is a 2002 edition, so a newer socket standard may explain the difference."
   },
   {
     code: "CA",
     plug_types: ["B"],
     frequency_hz: [60],
-    note: "The curated record also lists Type A. The table is a 2002 edition, so a newer socket standard may explain the difference."
+    note: "Our list also includes Type A. The table is a 2002 edition, so a newer socket standard may explain the difference."
   },
   {
     code: "CN",
     plug_types: ["C", "D", "G", "H"],
     frequency_hz: [50],
-    note: "The 2002 table also lists Types D, G and H; the curated record also lists Types A and I. The table is a 2002 edition, so a newer socket standard may explain the difference."
+    note: "The 2002 table also lists Types D, G and H; our list also includes Types A and I. The table is a 2002 edition, so a newer socket standard may explain the difference."
   },
   {
     code: "CZ",
@@ -78,7 +78,7 @@ export const plugCrossChecks: readonly PlugCrossCheck[] = [
     code: "DE",
     plug_types: ["F"],
     frequency_hz: [50],
-    note: "The curated record also lists Type C. The table is a 2002 edition, so a newer socket standard may explain the difference."
+    note: "Our list also includes Type C. The table is a 2002 edition, so a newer socket standard may explain the difference."
   },
   {
     code: "ES",
@@ -89,7 +89,7 @@ export const plugCrossChecks: readonly PlugCrossCheck[] = [
     code: "FR",
     plug_types: ["E"],
     frequency_hz: [50],
-    note: "The curated record also lists Type C. The table is a 2002 edition, so a newer socket standard may explain the difference."
+    note: "Our list also includes Type C. The table is a 2002 edition, so a newer socket standard may explain the difference."
   },
   {
     code: "GB",
@@ -112,7 +112,7 @@ export const plugCrossChecks: readonly PlugCrossCheck[] = [
     code: "IT",
     plug_types: ["L"],
     frequency_hz: [50],
-    note: "The curated record also lists Types C and F. The table is a 2002 edition, so a newer socket standard may explain the difference."
+    note: "Our list also includes Types C and F. The table is a 2002 edition, so a newer socket standard may explain the difference."
   },
   {
     code: "JP",
@@ -134,7 +134,7 @@ export const plugCrossChecks: readonly PlugCrossCheck[] = [
     code: "MY",
     plug_types: ["G"],
     frequency_hz: [50],
-    note: "The curated record also lists Types A, C and M. The table is a 2002 edition, so a newer socket standard may explain the difference."
+    note: "Our list also includes Types A, C and M. The table is a 2002 edition, so a newer socket standard may explain the difference."
   },
   {
     code: "NL",
@@ -161,13 +161,13 @@ export const plugCrossChecks: readonly PlugCrossCheck[] = [
     code: "SG",
     plug_types: ["D", "G"],
     frequency_hz: [50],
-    note: "The 2002 table also lists Type D; the curated record also lists Types C and M. The table is a 2002 edition, so a newer socket standard may explain the difference."
+    note: "The 2002 table also lists Type D; our list also includes Types C and M. The table is a 2002 edition, so a newer socket standard may explain the difference."
   },
   {
     code: "TH",
     plug_types: ["A", "B", "C", "E", "F"],
     frequency_hz: [50],
-    note: "The 2002 table also lists Type E; the curated record also lists Type O. The table is a 2002 edition, so a newer socket standard may explain the difference."
+    note: "The 2002 table also lists Type E; our list also includes Type O. The table is a 2002 edition, so a newer socket standard may explain the difference."
   },
   {
     code: "TR",
