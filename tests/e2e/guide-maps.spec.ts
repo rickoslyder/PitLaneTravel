@@ -493,6 +493,28 @@ async function openRacePage(page: Page) {
   await expect(page.locator("h1").first()).toBeVisible()
 }
 
+/**
+ * Opens the flight search by clicking its summary until the disclosure reads
+ * open.
+ *
+ * Just after the page has loaded, React can still be replacing the lazily
+ * loaded travel section while the main thread is busy for a few dozen
+ * milliseconds. A press and a release that straddle that moment reach
+ * different elements, so no click reaches the summary and the disclosure
+ * stays closed. A second click opens it. A click that did open it is not
+ * repeated, and a disclosure that opens but never mounts the map still
+ * fails the "mounted" expectation that follows.
+ */
+async function openFlightSearch(page: Page) {
+  const flightSearch = page.locator('details[data-more="flight-search"]')
+  await expect(async () => {
+    await flightSearch.locator("summary").click()
+    await expect(flightSearch).toHaveAttribute("open", /.*/, {
+      timeout: 2000
+    })
+  }).toPass()
+}
+
 test.describe("race page map loads on demand", () => {
   test("makes no Mapbox request, script or stylesheet before a map is opened", async ({
     page
@@ -547,7 +569,7 @@ test.describe("race page map loads on demand", () => {
     const holder = page.locator("[data-travel-map]")
     await expect(holder).toHaveAttribute("data-travel-map", "idle")
 
-    await flightSearch.locator("summary").click()
+    await openFlightSearch(page)
     await expect(flightSearch).toHaveAttribute("open", /.*/)
 
     // The map chunk, with its stylesheet, is requested only now.
@@ -574,7 +596,7 @@ test.describe("race page map loads on demand", () => {
     page
   }) => {
     await openRacePage(page)
-    await page.locator('details[data-more="flight-search"] summary').click()
+    await openFlightSearch(page)
     await expect(page.locator("[data-travel-map]")).toHaveAttribute(
       "data-travel-map",
       "mounted"

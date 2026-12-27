@@ -1122,6 +1122,149 @@ describe("age-band and concession tiers never set the headline price", () => {
   })
 })
 
+describe("the price reader reads every stored price form", () => {
+  it("reads a space after a currency symbol, and a three-letter code", () => {
+    expect(parsePrice("R$ 132")).toMatchObject({ amount: 132, currency: "R$" })
+    expect(parsePrice("R$ 132")).toMatchObject({ text: "R$ 132" })
+    expect(parsePrice("R$ 66 to R$ 222.60")).toMatchObject({
+      amount: 66,
+      currency: "R$"
+    })
+    expect(parsePrice("JPY 9,600")).toMatchObject({
+      amount: 9600,
+      currency: "JPY",
+      text: "JPY 9,600"
+    })
+    expect(parsePrice("US$55")).toMatchObject({ amount: 55, currency: "US$" })
+    expect(parsePrice("CZK 2,340 (€98)")).toMatchObject({
+      amount: 2340,
+      currency: "CZK"
+    })
+  })
+
+  it("counts a pass written in plural days as race-day admission", () => {
+    const sunday = "2027-07-11T14:00:00.000Z"
+    expect(
+      admitsRaceDay({
+        name: "Stirling A (uncovered), 3 days",
+        raceDate: sunday
+      })
+    ).toBe(true)
+    expect(
+      admitsRaceDay({
+        name: "Silver, three days (areas B, D, E and G)",
+        raceDate: sunday
+      })
+    ).toBe(true)
+    expect(
+      admitsRaceDay({
+        name: "Khazar, Bulvar and Giz Galasi grandstands, 4 days",
+        raceDate: sunday
+      })
+    ).toBe(true)
+    expect(
+      admitsRaceDay({
+        name: "Bronze general admission, Friday and Saturday",
+        raceDate: sunday
+      })
+    ).toBe(false)
+    expect(
+      admitsRaceDay({
+        name: "Moto Camp A, one person with a tent, three nights",
+        raceDate: sunday
+      })
+    ).toBe(false)
+  })
+
+  const live = (slug: string, date: string) =>
+    raceTicketsForRace({
+      race: { slug, name: slug, date, weekend_start: null, weekend_end: null },
+      rows: [],
+      checked: RACE_TICKET_STATUS[slug],
+      storeOffer: null,
+      finished: false
+    })
+
+  // Since #419 (December 26, 2026) both races' stored lines are in pounds and
+  // euros and each names a grandstand, so `main` reads them too: the two cases
+  // below hold that reading. The reader's own change is the Fuji and São Paulo
+  // cases and the plural-days case above.
+  it("British Grand Prix 2027: the seven 3-day grandstands set the price", () => {
+    const tickets = live(
+      "british-grand-prix-2027-f1-2027",
+      "2027-07-04T14:00:00.000Z"
+    )
+    expect(tickets.from).toMatchObject({ amount: 635, text: "£635" })
+    expect(tickets.offerCount).toBe(7)
+    expect(tickets.layout).not.toBe("none")
+  })
+
+  it("Italian Grand Prix 2027: the three listed grandstands set the price", () => {
+    const tickets = live(
+      "italian-grand-prix-2027-f1-2027",
+      "2027-09-05T13:00:00.000Z"
+    )
+    expect(tickets.from).toMatchObject({ amount: 899, text: "€899" })
+    expect(tickets.offerCount).toBe(3)
+    const cost = tickets.gift.find(cell => cell.key === "cost")!.text
+    expect(cost).toContain(
+      "Laterale Parabolica A and B grandstand (21A and 21B): €1,798 for two"
+    )
+    // Every bracket that opens in a tier's name closes.
+    expect(cost.split("(").length).toBe(cost.split(")").length)
+  })
+
+  it("6 Hours of Fuji 2027: the yen prices are read", () => {
+    const tickets = live(
+      "6-hours-of-fuji-2027-wec-2027",
+      "2027-09-26T02:00:00.000Z"
+    )
+    expect(tickets.from).toMatchObject({ amount: 9600, currency: "JPY" })
+    expect(tickets.featuredProductId).toContain("super-early-bird")
+    const cost = tickets.gift.find(cell => cell.key === "cost")!.text
+    expect(cost).toContain("JPY 19,200 for two")
+    expect(cost).not.toContain("Not published yet")
+  })
+
+  it("Rolex 6 Hours of São Paulo 2027: the real prices are read, half price stays out", () => {
+    const tickets = live(
+      "rolex-6-hours-of-sao-paulo-2027-wec-2027",
+      "2027-07-11T13:00:00.000Z"
+    )
+    expect(tickets.from).toMatchObject({ amount: 300, currency: "R$" })
+    const products = tickets.sellers.flatMap(seller => seller.products)
+    const featured = products.find(
+      product => product.id === tickets.featuredProductId
+    )!
+    expect(featured.name).toBe("Grandstand A, Sunday (race day), full price")
+    // The half-price rows stay in the list and still admit on race day; they
+    // are kept out of the headline as concession fares.
+    expect(
+      products
+        .filter(
+          product => product.admitsRaceDay && !isConcessionTicket(product.name)
+        )
+        .map(product => product.amount)
+    ).toEqual([300, 445.2, 792, 967.2])
+    expect(
+      products.filter(product => /meia-entrada/.test(product.name))
+    ).toHaveLength(2)
+    const cost = tickets.gift.find(cell => cell.key === "cost")!.text
+    expect(cost).not.toContain("Not published yet")
+    expect(cost).toContain("R$600 for two")
+  })
+
+  it("puts a space after a three-letter code in Cost for two", () => {
+    const tickets = live(
+      "grand-prix-of-czechia-2027-motogp-2027",
+      "2027-05-16T13:00:00.000Z"
+    )
+    const cost = tickets.gift.find(cell => cell.key === "cost")!.text
+    expect(cost).toMatch(/CZK [\d,]+ for two/)
+    expect(cost).not.toMatch(/CZK\d/)
+  })
+})
+
 describe("F1 store sell-out copy, December 25, 2026", () => {
   const raceFor = (slug: string, name: string, date: string) => ({
     slug,
