@@ -1334,3 +1334,30 @@ describe("F1 store sell-out copy, December 25, 2026", () => {
     expect(cell(tickets, "cost")).not.toContain("US$")
   })
 })
+
+describe("children's rule from a sourced guide", () => {
+  const kids = (slug: string) =>
+    buildRaceTickets({
+      race: {
+        slug,
+        name: "Abu Dhabi Grand Prix",
+        date: "2027-12-12T13:00:00.000Z"
+      }
+    }).gift.find(cell => cell.key === "kids")
+
+  it("answers Abu Dhabi 2027 with the dated 2026 rule and the guide link", () => {
+    const cell = kids("abu-dhabi-grand-prix-2027-f1-2027")
+    expect(cell?.unknown).toBe(false)
+    expect(cell?.text).toContain("In 2026, under-3s went free")
+    expect(cell?.text).toContain("headphones for children")
+    expect(cell?.link?.href).toBe(
+      "/guides/abu-dhabi-grand-prix-travel-guide/with-kids"
+    )
+  })
+
+  it("leaves other races unanswered", () => {
+    const cell = kids("qatar-grand-prix-2027-f1-2027")
+    expect(cell?.unknown).toBe(true)
+    expect(cell?.link).toBeUndefined()
+  })
+})

@@ -40,6 +40,7 @@ const LOADERS = [
   "listSeriesTicketedRaceIdsAction",
   "getPublicCoverageSummariesAction",
   "listRaceIdsWithTicketListingsAction",
+  "listTicketRowStatesByRaceAction",
   "raceHasTicketListingsAction",
   "getRaceTicketsAction",
   "getRacePackagesAction",
@@ -150,6 +151,8 @@ vi.mock("@/actions/db/public-coverage-actions", () => ({
 vi.mock("@/actions/db/ticket-listing-actions", () => ({
   listRaceIdsWithTicketListingsAction: (...args: unknown[]) =>
     mocks.fns.listRaceIdsWithTicketListingsAction(...args),
+  listTicketRowStatesByRaceAction: (...args: unknown[]) =>
+    mocks.fns.listTicketRowStatesByRaceAction(...args),
   raceHasTicketListingsAction: (...args: unknown[]) =>
     mocks.fns.raceHasTicketListingsAction(...args)
 }))
@@ -192,6 +195,7 @@ function resetLoaders() {
   fn("listSeriesTicketedRaceIdsAction").mockResolvedValue([])
   fn("getPublicCoverageSummariesAction").mockResolvedValue(ok([]))
   fn("listRaceIdsWithTicketListingsAction").mockResolvedValue([])
+  fn("listTicketRowStatesByRaceAction").mockResolvedValue({})
   fn("raceHasTicketListingsAction").mockResolvedValue(false)
   fn("getRaceTicketsAction").mockResolvedValue(ok([]))
   fn("getRacePackagesAction").mockResolvedValue(ok([]))

@@ -237,7 +237,14 @@ function giftCell(cell: GiftCell) {
       data-unknown={cell.unknown ? "" : undefined}
     >
       <dt>{cell.label}</dt>
-      <dd>{cell.text}</dd>
+      <dd>
+        {cell.text}
+        {cell.link ? (
+          <a className="rg-gift-link" href={cell.link.href}>
+            {cell.link.label}
+          </a>
+        ) : null}
+      </dd>
     </div>
   )
 }

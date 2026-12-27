@@ -29,8 +29,12 @@ interface FilterSheetProps {
   open: boolean
   /** Callback when the open state changes */
   onOpenChange: (open: boolean) => void
-  /** Races in the current timing, used only for month and country counts. */
-  races: readonly { date: RaceDateInput; country: string | null }[]
+  /** Races in the current timing, used only for the option counts. */
+  races: readonly {
+    date: RaceDateInput
+    country: string | null
+    availability: string | null
+  }[]
   /** Current filter options */
   filters: Filters
   /** Callback when a filter changes */
@@ -122,12 +126,13 @@ export function FilterSheet({
         aria-label="Race filters"
       >
         <SheetHeader>
-          <div className="flex items-center justify-between">
+          {/* The right padding keeps "Clear all" clear of the close button. */}
+          <div className="flex min-h-11 items-center justify-between pr-12">
             <SheetTitle>Filters</SheetTitle>
             {activeFilterCount > 0 && (
               <Button
                 variant="ghost"
-                className="text-muted-foreground h-auto p-0"
+                className="text-muted-foreground -my-2 min-h-11 px-3"
                 onClick={onClearFilters}
                 aria-label="Clear all filters"
               >
@@ -197,7 +202,7 @@ export function FilterSheet({
                                 )
                               }
                               if (group.field === "availability") {
-                                return false // Availability not in RaceWithCircuit
+                                return race.availability === option.value
                               }
                               return race.country === option.value
                             }).length
