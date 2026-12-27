@@ -71,6 +71,7 @@ describe("parseNascarFeed", () => {
           race_name: " DAYTONA 500",
           track_name: "Daytona International Speedway",
           date_scheduled: "2027-02-21T00:00:00",
+          race_date: "2027-02-21T00:00:00",
           scheduled_laps: 200,
           scheduled_distance: 500,
           television_broadcaster: "FOX",
@@ -94,6 +95,29 @@ describe("parseNascarFeed", () => {
         raceTypeId: 1
       }
     ])
+  })
+
+  it("reads the date the snapshot is written from, not the originally scheduled one", () => {
+    // The official feed carries both fields. The stored calendar's date comes
+    // from race_date (scripts/refresh-nascar-feed.ts), so the comparison reads
+    // the same field: a rescheduled race moves race_date.
+    const feed = parseNascarFeed({
+      series_1: [
+        {
+          race_id: 5700,
+          race_name: "DAYTONA 500",
+          track_name: "Daytona International Speedway",
+          date_scheduled: "2027-02-21T00:00:00",
+          race_date: "2027-02-28T00:00:00",
+          scheduled_laps: 200,
+          scheduled_distance: 500,
+          television_broadcaster: "FOX",
+          playoff_round: 0,
+          race_type_id: 1
+        }
+      ]
+    })
+    expect(feed[0].date).toBe("2027-02-28")
   })
 
   it("rejects a payload without series_1", () => {
@@ -144,6 +168,32 @@ describe("diffNascarCalendar", () => {
         { field: "tv", stored: "FOX", feed: "FS1" }
       ])
     )
+  })
+
+  it("reports a rescheduled race whose race_date moves and date_scheduled does not", () => {
+    const stored = storedCalendar([race({})])
+    const feed = parseNascarFeed({
+      series_1: [
+        {
+          race_id: 5700,
+          race_name: "DAYTONA 500",
+          track_name: "Daytona International Speedway",
+          date_scheduled: "2027-02-21T00:00:00",
+          race_date: "2027-02-28T00:00:00",
+          scheduled_laps: 200,
+          scheduled_distance: 500,
+          television_broadcaster: "FOX",
+          playoff_round: 0,
+          race_type_id: 1
+        }
+      ]
+    })
+    const diff = diffNascarCalendar(stored, feed)
+    expect(diff.changed).toHaveLength(1)
+    expect(diff.changed[0].fields).toEqual([
+      { field: "date", stored: "2027-02-21", feed: "2027-02-28" }
+    ])
+    expect(diff.unchanged).toBe(0)
   })
 
   it("reports events that only the feed has and events only the calendar has", () => {
