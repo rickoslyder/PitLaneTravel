@@ -21,6 +21,8 @@ const RACE_ANNOUNCEMENT =
 const TICKETS_ON_SALE =
   "https://www.circuitcat.com/en/news/indycar/the-circuit-de-barcelona-catalunya-opens-ticket-sales-for-the-indycar-grand-prix-of-barcelona/"
 const INDYCAR_EVENT = "https://www.indycar.com/Schedule/2027/Barcelona"
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
+const INDYCAR_BROADCAST_TIMES = "https://www.indycar.com/news/2026/12/12-15-nics-broadcast-times"
 const INDYCAR_MARQUEE =
   "https://www.indycar.com/news/2026/10/10-23-barcelona-2027"
 const INDYCAR_FOLLOW_UP =
@@ -59,7 +61,7 @@ const cityDistance = (text: string) =>
 const RACE_PAGE: IndyCarRacePage = {
   title: BARCELONA_2027_DISPLAY_TITLE,
   statusText:
-    "Tickets on sale since December 1, 2026. Schedule provisional. Race day is Sunday, July 18, 2027.",
+    "Tickets on sale since December 1, 2026. Schedule provisional. The circuit's site lists the race from 6:00 PM on Sunday, July 18, 2027, and Fox's coverage begins at 5:00 PM at the track (11:00 AM ET).",
   summary: {
     key: "summary",
     title: "Summary",
@@ -68,7 +70,7 @@ const RACE_PAGE: IndyCarRacePage = {
         paragraphs: [
           "IndyCar's first race in Barcelona is on July 16–18, 2027, at the Circuit de Barcelona-Catalunya in Montmeló. It is the first IndyCar race in Europe since 2007 and the first outside North America since 2013.",
           "The circuit (run by Fira Circuit) and Penske Entertainment announced a multiyear agreement on October 23, 2026. The Catalan Government supports it.",
-          "Àlex Palou, the five-time series champion, is the local favourite. The race is billed as a sunset race. The start time is provisional."
+          "Àlex Palou, the five-time series champion, is the local favourite. The race is billed as a sunset race. The race start is published; practice, qualifying and gate times are not yet published for 2027, and the schedule can still change."
         ]
       }
     ]
@@ -100,9 +102,8 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Race start",
-        text: "Provisional: from 6:00 PM CEST. Not confirmed.",
-        wide: true,
-        sourceUrl: TICKETING_SITE
+        text: "From 6:00 PM at the track on the circuit's site (provisional). IndyCar's schedule lists 11:00 AM ET (5:00 PM), when Fox's coverage begins with an hour-long prerace show",
+        sourceUrl: INDYCAR_BROADCAST_TIMES
       },
       {
         label: "Distance",
@@ -144,7 +145,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "The schedule is provisional. Gate times, session times and the race distance aren't published yet."
+          "The schedule is provisional. The circuit's site lists the race from 6:00 PM CEST. IndyCar's schedule lists 11:00 AM ET (5:00 PM at the track), when Fox's coverage begins with an hour-long prerace show. Practice, qualifying and gate times, and the race distance, aren't published yet."
         ]
       },
       {
@@ -168,7 +169,8 @@ const RACE_PAGE: IndyCarRacePage = {
             dateText: "Sunday, July 18",
             items: [
               {
-                text: "Pre-race ceremony. IndyCar race, a sunset race from 6:00 PM CEST (provisional). Podium on the main straight."
+                time: "6:00 PM",
+                text: "Pre-race ceremony. Race, a sunset race. The circuit's site lists it from 6:00 PM CEST (provisional). IndyCar's schedule lists the start at 11:00 AM ET (5:00 PM at the track), when Fox's coverage begins with an hour-long prerace show. Podium on the main straight."
               }
             ]
           }
@@ -431,7 +433,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        "The provisional schedule says from 6:00 PM CEST. It isn't confirmed."
+        "From 6:00 PM at the track on Sunday, July 18, 2027, as the circuit's site lists it. The schedule is provisional, so the time can still change. IndyCar's schedule lists 11:00 AM ET (5:00 PM at the track), when Fox's coverage begins with an hour-long prerace show."
     },
     {
       question: "How much are tickets?",
@@ -492,6 +494,12 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         publisher: "IndyCar",
         text: [
+          {
+            text: "2027 schedule (race start), checked December 21, 2026",
+            url: INDYCAR_SCHEDULE,
+            checkedOn: "2026-12-21"
+          },
+          ", ",
           source("Barcelona event page", INDYCAR_EVENT),
           ", ",
           source(

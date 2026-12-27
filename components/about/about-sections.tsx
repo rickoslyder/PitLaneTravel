@@ -154,14 +154,7 @@ export function AboutHowItWorks() {
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {sampleSeasons.map(({ entry, season }) => (
             <li key={entry.slug} className="bg-card rounded-xl border p-4">
-              <h3 className="text-foreground flex items-center gap-2 font-semibold">
-                <span
-                  aria-hidden
-                  className="size-2.5 shrink-0 rounded-full"
-                  style={{ backgroundColor: entry.accentColor }}
-                />
-                {entry.name}
-              </h3>
+              <h3 className="text-foreground font-semibold">{entry.name}</h3>
               <p className="text-foreground mt-1 text-sm">
                 {season.count} {season.countNoun} in {season.season}
               </p>
