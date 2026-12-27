@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
@@ -82,7 +83,7 @@ export function CircuitsFeature({
                 {circuit.facts.map(fact => (
                   <div key={fact.label}>
                     <dt>{fact.label}</dt>
-                    <dd>{fact.value}</dd>
+                    <dd>{measured(fact.value)}</dd>
                   </div>
                 ))}
               </dl>
