@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import { MoreDisclosure } from "@/components/races/guide/more-disclosure"
 import Link from "next/link"
 import { BedDouble, MapPin, Plane, TriangleAlert } from "lucide-react"
@@ -86,7 +87,7 @@ export function IndyCarGettingThere({
           {airport.name} ({airport.code})
         </p>
         {airport.distanceKm === null ? null : (
-          <p>{indyCarRoadDistance(airport.distanceKm)}</p>
+          <p>{measured(indyCarRoadDistance(airport.distanceKm))}</p>
         )}
         {airport.notes.map(note => (
           <p key={note} className="text-muted-foreground">
@@ -104,7 +105,7 @@ export function IndyCarGettingThere({
           <span className="font-semibold">{area.name}</span>
           {area.distanceKm === null
             ? null
-            : `: ${indyCarRoadDistance(area.distanceKm)}`}
+            : measured(`: ${indyCarRoadDistance(area.distanceKm)}`)}
         </span>
       </p>
       {area.distanceKm === null ? null : (

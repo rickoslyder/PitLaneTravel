@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import { Fragment, type ReactNode } from "react"
 import Image from "next/image"
@@ -1010,7 +1011,7 @@ function GettingThere({ hub }: { hub: CircuitHub }) {
                     <span className="min-w-0">
                       <span className="font-medium">{airport.name}</span>
                       {airport.distance
-                        ? `, ${airport.distance} from the circuit`
+                        ? measured(`, ${airport.distance} from the circuit`)
                         : null}
                     </span>
                   </li>

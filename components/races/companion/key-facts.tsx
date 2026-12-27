@@ -6,6 +6,8 @@ import {
   joinWithAnd,
   monthNameOf
 } from "@/lib/companion/format"
+import { measured } from "@/components/units/measure"
+import { DISPLAY_CURRENCIES } from "@/lib/units/preference"
 import { describeVoltage, describeFrequency } from "./plugs-card"
 import { shortRate } from "./money-card"
 
@@ -22,14 +24,35 @@ function forecastDay(data: RaceCompanionData) {
   )
 }
 
+/**
+ * One line per currency a visitor can read in; the stylesheet shows theirs.
+ * A visitor whose currency is the host's has nothing to exchange, and a rate
+ * that could not be read falls back to the first one there is.
+ */
+function rateLines(
+  country: NonNullable<RaceCompanionData["country"]>,
+  rates: RaceCompanionData["rates"]
+): ReactNode {
+  return DISPLAY_CURRENCIES.map(code => {
+    const rate = rates.find(r => r.base_currency === code) ?? rates[0]
+    return (
+      <span key={code} className="u-cur" data-cur={code}>
+        {code === country.currency.code
+          ? "No exchange needed"
+          : `${currencyUnit(rate.base_currency)} ≈ ${country.currency.symbol}${shortRate(rate.rate)}`}
+      </span>
+    )
+  })
+}
+
 function weatherFact(data: RaceCompanionData): Fact | null {
   const { weather } = data
   if (weather.kind === "climatology") {
     return {
       key: "weather",
       label: `Typical ${monthNameOf(weather.month)} weather`,
-      value: `${formatTemperature(weather.mean_max_c)} high`,
-      sub: `${formatTemperature(weather.mean_min_c)} low`
+      value: <>{measured(formatTemperature(weather.mean_max_c))} high</>,
+      sub: <>{measured(formatTemperature(weather.mean_min_c))} low</>
     }
   }
   const day = forecastDay(data)
@@ -37,8 +60,8 @@ function weatherFact(data: RaceCompanionData): Fact | null {
     return {
       key: "weather",
       label: "Forecast",
-      value: `${formatTemperature(day.temp_max_c)} high`,
-      sub: `${formatTemperature(day.temp_min_c)} low`
+      value: <>{measured(formatTemperature(day.temp_max_c))} high</>,
+      sub: <>{measured(formatTemperature(day.temp_min_c))} low</>
     }
   }
   return null
@@ -80,14 +103,11 @@ export function KeyFacts({ data }: { data: RaceCompanionData }) {
   const weather = weatherFact(data)
   if (weather) facts.push(weather)
   if (country) {
-    const rate = rates[0]
     facts.push({
       key: "money",
       label: "Money",
       value: `${country.currency.name} (${country.currency.symbol})`,
-      sub: rate
-        ? `${currencyUnit(rate.base_currency)} ≈ ${country.currency.symbol}${shortRate(rate.rate)}`
-        : undefined
+      sub: rates.length > 0 ? rateLines(country, rates) : undefined
     })
   }
   const policy = circuitNotes?.bag_policy ?? null

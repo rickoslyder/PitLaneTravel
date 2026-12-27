@@ -56,6 +56,13 @@ export function WeatherAndSchedule({
   const [useFahrenheit, setUseFahrenheit] = useState(false)
   const [useMiles, setUseMiles] = useState(false)
 
+  // Start in the visitor's units; the toggles still change them here.
+  useEffect(() => {
+    const units = document.documentElement.dataset.units
+    setUseFahrenheit(units === "us")
+    setUseMiles(units === "us" || units === "uk")
+  }, [])
+
   useEffect(() => {
     const fetchWeather = async () => {
       try {

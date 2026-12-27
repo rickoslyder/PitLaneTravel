@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import { Clock, MapPin } from "lucide-react"
 import { AttractionDetailsList } from "@/components/races/attraction-details"
 import { isRealItineraryItem } from "@/components/races/tabs/race-tab-visibility"
@@ -47,7 +48,7 @@ export function LocalAttractionsList({
                 {distance ? (
                   <p className="flex items-center">
                     <MapPin className="mr-2 size-4" aria-hidden="true" />
-                    {distance} from the circuit
+                    {measured(distance)} from the circuit
                   </p>
                 ) : null}
                 {activity.estimated_duration ? (

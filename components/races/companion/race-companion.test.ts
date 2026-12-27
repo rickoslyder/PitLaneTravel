@@ -57,9 +57,13 @@ function html(data: RaceCompanionData): string {
   return renderToStaticMarkup(createElement(RaceCompanion, { data }))
 }
 
-/** What a reader sees: tags and attributes gone, entities decoded. */
+/**
+ * What a reader on the default units sees: the other readings, tags and
+ * attributes gone, entities decoded.
+ */
 function visibleText(markup: string): string {
   return markup
+    .replace(/<span class="u-(?:f|mi)">[^<]*<\/span>/g, "")
     .replace(/<[^>]+>/g, " ")
     .replace(/&#x27;/g, "'")
     .replace(/&quot;/g, '"')

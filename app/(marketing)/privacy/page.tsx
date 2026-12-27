@@ -153,6 +153,10 @@ export default async function PrivacyPage() {
           <li>Session management</li>
           <li>Security features</li>
           <li>Basic functionality</li>
+          <li>
+            Units and currency: your country code, used to choose a default, and
+            your own choice if you change it
+          </li>
         </ul>
 
         <h3>7.2 Analytics Cookies</h3>
