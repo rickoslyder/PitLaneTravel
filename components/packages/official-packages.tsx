@@ -329,15 +329,13 @@ export function OfficialPackageRaceSection({
         </div>
         {photo ? (
           <figure className="order-first space-y-1 md:order-none">
-            <div className="bg-muted aspect-[16/6] overflow-hidden rounded-lg md:aspect-[16/10]">
+            <div className="bg-muted relative aspect-[16/6] overflow-hidden rounded-lg md:aspect-[16/10]">
               <HubPhotoImage
                 photo={photo}
                 sizes="(min-width: 768px) 300px, 100vw"
               />
-            </div>
-            <figcaption>
               <HubPhotoCredit photo={photo} />
-            </figcaption>
+            </div>
           </figure>
         ) : null}
       </header>

@@ -841,13 +841,6 @@ from the site's theme variables, so dark mode follows.
 .guide-card-photo-frame img {
   object-fit: cover;
 }
-.guide-card-credit {
-  padding: 0.5rem 1rem;
-}
-.guide-card-credit a {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
 .guide-card-body {
   display: flex;
   flex: 1;

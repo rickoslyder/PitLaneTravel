@@ -16,6 +16,7 @@ import {
   findGrandstandGuide,
   loadGrandstandGuideCircuits
 } from "@/lib/grandstand-guides"
+import { compareGrandstandsByView } from "@/lib/grandstand-order"
 import { GrandstandAtAGlance } from "@/components/grandstands/grandstand-at-a-glance"
 import { GrandstandGuide } from "@/components/grandstands/grandstand-guide"
 import { GrandstandHero } from "@/components/grandstands/grandstand-hero"
@@ -91,7 +92,7 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
   const raceLink = upcomingRaceLink(races, new Date())
 
   const ranked = withGrandstandOverrides(slug, circuit.grandstands).sort(
-    (a, b) => (b.viewRating ?? 0) - (a.viewRating ?? 0)
+    compareGrandstandsByView
   )
   const preparedMap = getCircuitSeatingMap(slug)
   const londonVenue =

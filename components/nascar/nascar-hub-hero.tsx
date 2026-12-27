@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import Link from "next/link"
 import { SeriesBadge } from "@/components/series/series-badge"
 import { PhotoCreditLine, VenuePhoto } from "@/components/nascar/nascar-photo"
@@ -106,10 +107,9 @@ export function NascarHubHero({
         </div>
       </div>
       {photo ? (
-        <PhotoCreditLine
-          photo={photo}
-          className="px-gutter pb-3 text-white/80 md:px-10"
-        />
+        <PhotoAttribution corner="top-right">
+          <PhotoCreditLine photo={photo} />
+        </PhotoAttribution>
       ) : null}
     </header>
   )

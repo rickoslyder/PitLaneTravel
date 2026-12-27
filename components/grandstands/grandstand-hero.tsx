@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import type { ReactNode } from "react"
 import type { GrandstandPhoto } from "@/lib/grandstand-media"
 
@@ -19,7 +20,12 @@ export function GrandstandHero({
 }) {
   return (
     <header data-grandstand-hero="" className="min-w-0 space-y-1.5">
-      <div className="bg-muted grid min-w-0 overflow-hidden rounded-xl">
+      <div className="bg-muted relative grid min-w-0 overflow-hidden rounded-xl">
+        <PhotoAttribution
+          html={photo.creditHtml}
+          corner="top-right"
+          data-grandstand-hero-credit=""
+        />
         {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files with their own srcset */}
         <img
           src={photo.src}
@@ -43,11 +49,6 @@ export function GrandstandHero({
           ) : null}
         </div>
       </div>
-      <p
-        data-grandstand-hero-credit=""
-        className="attribution"
-        dangerouslySetInnerHTML={{ __html: photo.creditHtml }}
-      />
       {children}
     </header>
   )

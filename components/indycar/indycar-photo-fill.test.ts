@@ -231,7 +231,7 @@ describe("the Barcelona getting-there credit", () => {
     const html = circuitOutput("circuit-de-barcelona-catalunya")
     const from = html.indexOf('data-indycar-place="getting-there"')
     const place = html.slice(from, html.indexOf("<section", from))
-    const start = place.indexOf('<p class="attribution">')
+    const start = place.indexOf("<p>", place.indexOf("photo-attribution-panel"))
     const credit = place
       .slice(start, place.indexOf("</p>", start))
       .replace(/<[^>]+>/g, "")

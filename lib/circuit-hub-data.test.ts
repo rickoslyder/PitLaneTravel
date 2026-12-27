@@ -462,7 +462,7 @@ describe("circuit hub stored photograph", () => {
       })
     )
     expect(hub.hero.image?.kind).toBe("stored")
-    expect(html).toContain("<figcaption")
+    expect(html).toContain('aria-label="Photo credit"')
     expect(html).toContain("Aerial view of Circuit Zandvoort")
   })
 
@@ -674,6 +674,45 @@ describe("circuit hub series labelling", () => {
   })
 })
 
+describe("circuit hub seating order", () => {
+  const tied = (id: string, name: string): SelectGrandstand => ({
+    ...stand(),
+    id,
+    slug: id,
+    name,
+    viewRating: 4
+  })
+  const stands: SelectGrandstand[] = [
+    tied("stand-north", "North Grandstand"),
+    tied("stand-south", "South Grandstand"),
+    tied("stand-main", "Main Grandstand"),
+    {
+      ...stand(),
+      id: "stand-pit-wall",
+      slug: "stand-pit-wall",
+      name: "Pit Wall",
+      viewRating: 2
+    }
+  ]
+  const order = (rows: readonly SelectGrandstand[]) =>
+    buildCircuitHub(input({ grandstands: rows })).seating?.stands.map(
+      entry => entry.id
+    )
+
+  it("lists stands that share a view rating in one order, whichever way the database returns them", () => {
+    expect(order(stands)).toEqual([
+      "stand-main",
+      "stand-north",
+      "stand-south",
+      "stand-pit-wall"
+    ])
+    expect(order([...stands].reverse())).toEqual(order(stands))
+    expect(order([stands[2], stands[3], stands[0], stands[1]])).toEqual(
+      order(stands)
+    )
+  })
+})
+
 describe("circuit hub licensed hero", () => {
   const { hub, html } = render(
     input({
@@ -781,8 +820,8 @@ describe("circuit hub body photographs", () => {
   it("credits every photograph beneath it and again under Sources", () => {
     const captions = matches(
       html,
-      /<figcaption[^>]*>(.*?)<\/figcaption>/g
-    ).filter(caption => !caption.includes("data-track-map-credit"))
+      /<div[^>]*class="photo-attribution-panel"[^>]*>(.*?)<\/div>/g
+    )
     const sources = html.slice(html.indexOf('<h2 id="sources"'))
     const listed = sources.slice(sources.indexOf("Photo credits</h3>"))
     expect(captions).toHaveLength(photos.length)
@@ -1368,7 +1407,7 @@ describe("image credit listing", () => {
       createElement(RacePhotoCredit, { credit: raceCardPhotoCredit(imola!) })
     )
     expect(credit).toContain("Marcin Pultyn")
-    expect(credit).toContain("CC BY-SA 4.0 (cropped)")
+    expect(credit).toContain("CC BY-SA 4.0</a> (cropped)")
     expect(credit).toContain("Wikimedia Commons")
 
     const sharedMandalika = IMAGE_CREDIT_PHOTOS.filter(entry =>
@@ -1427,7 +1466,7 @@ describe("image credit listing", () => {
     expect(page).toContain("race cards and circuit hubs")
     expect(page).toContain("IMAGE_CREDIT_PHOTOS")
     expect(page).toContain('? "Cropped from the original. "')
-    expect(page).toContain("RacePhotoCredit")
+    expect(page).toContain("ImageCreditPill")
     expect(page).toContain('className="attribution"')
     expect(page).not.toMatch(/\/cursor\/|handoff/)
   })

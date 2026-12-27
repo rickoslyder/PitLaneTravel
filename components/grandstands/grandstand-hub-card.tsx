@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import Link from "next/link"
 import { Binoculars } from "lucide-react"
 import type { GrandstandPhoto } from "@/lib/grandstand-media"
@@ -37,7 +38,7 @@ export function GrandstandHubCard({
   return (
     <article
       data-hub-card={circuitSlug}
-      className="bg-card hover:border-primary group flex min-w-0 flex-col overflow-hidden rounded-xl border transition-colors"
+      className="bg-card hover:border-primary group relative flex min-w-0 flex-col overflow-hidden rounded-xl border transition-colors"
     >
       <Link href={href} className="flex min-w-0 flex-1 flex-col">
         <div className="bg-muted aspect-[3/2] w-full overflow-hidden">
@@ -92,10 +93,10 @@ export function GrandstandHubCard({
         </div>
       </Link>
       {photo ? (
-        <p
-          className="attribution px-4 pb-3"
-          dangerouslySetInnerHTML={{ __html: photo.creditHtml }}
-        />
+        // Beside the link, not in it, laid over the photograph at the top.
+        <div className="pointer-events-none absolute inset-x-0 top-0 aspect-[3/2]">
+          <PhotoAttribution html={photo.creditHtml} />
+        </div>
       ) : null}
     </article>
   )

@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import type { NightHeroPhoto } from "@/data/circuit-photos"
 import "@/styles/night-hero.css"
 
@@ -39,13 +40,11 @@ export function NightHeroImage({
   )
 }
 
-/** The whole credit line, always visible on the photograph. */
+/** The credit button in the corner of the photograph. */
 export function NightHeroCredit({ photo }: { photo: NightHeroPhoto }) {
   return (
-    <p
-      className="night-hero-credit"
-      data-night-hero-credit=""
-      dangerouslySetInnerHTML={{ __html: photo.creditHtml }}
-    />
+    <PhotoAttribution data-night-hero-credit="" corner="top-right">
+      <p dangerouslySetInnerHTML={{ __html: photo.creditHtml }} />
+    </PhotoAttribution>
   )
 }

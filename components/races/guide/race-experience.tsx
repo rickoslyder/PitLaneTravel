@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import type { RaceExperience } from "@/lib/race-experience"
 import { MoreDisclosure } from "./more-disclosure"
 import { InlineText } from "@/components/races/inline-text"
@@ -27,7 +28,7 @@ export function RaceExperienceBand({
           <div className="rg-essay" data-race-essay="">
             {experience.photos.map((photo, index) => (
               <figure key={photo.src}>
-                <div className="rg-ph">
+                <div className="rg-ph relative">
                   {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized licensed files */}
                   <img
                     src={photo.src}
@@ -39,24 +40,20 @@ export function RaceExperienceBand({
                     loading="lazy"
                     decoding="async"
                   />
+                  <PhotoAttribution>
+                    <a
+                      href={photo.creditHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-essay-credit={index}
+                    >
+                      {photo.credit}
+                    </a>
+                  </PhotoAttribution>
                 </div>
-                <figcaption>
-                  {photo.caption ? (
-                    <>
-                      {photo.caption}
-                      <br />
-                    </>
-                  ) : null}
-                  <a
-                    href={photo.creditHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rg-credit-on-ink underline underline-offset-2"
-                    data-essay-credit={index}
-                  >
-                    {photo.credit}
-                  </a>
-                </figcaption>
+                {photo.caption ? (
+                  <figcaption>{photo.caption}</figcaption>
+                ) : null}
               </figure>
             ))}
           </div>

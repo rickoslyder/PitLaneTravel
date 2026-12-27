@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import Image from "next/image"
 import Link from "next/link"
 import { BedDouble, Bus, Info, Plane } from "lucide-react"
@@ -45,24 +46,24 @@ function CatalogPhoto({ photo }: { photo: CircuitHub["gettingTherePhoto"] }) {
   if (!photo) return null
   return (
     <figure className="min-w-0">
-      {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files with their own srcset */}
-      <img
-        src={photo.src}
-        srcSet={photo.srcSet}
-        sizes={BODY_PHOTO_SIZES}
-        width={photo.width}
-        height={photo.height}
-        alt={photo.alt}
-        loading="lazy"
-        decoding="async"
-        className="h-auto w-full rounded-lg"
-      />
-      <figcaption className="attribution pt-1">
-        {photo.caption ? (
-          <span className="block pb-0.5">{photo.caption}</span>
-        ) : null}
-        <span dangerouslySetInnerHTML={{ __html: photo.creditHtml }} />
-      </figcaption>
+      <div className="relative">
+        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files with their own srcset */}
+        <img
+          src={photo.src}
+          srcSet={photo.srcSet}
+          sizes={BODY_PHOTO_SIZES}
+          width={photo.width}
+          height={photo.height}
+          alt={photo.alt}
+          loading="lazy"
+          decoding="async"
+          className="h-auto w-full rounded-lg"
+        />
+        <PhotoAttribution html={photo.creditHtml} />
+      </div>
+      {photo.caption ? (
+        <figcaption className="attribution pt-1">{photo.caption}</figcaption>
+      ) : null}
     </figure>
   )
 }

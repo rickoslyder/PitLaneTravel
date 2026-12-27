@@ -1,0 +1,142 @@
+/* The photograph credit: a small "i" in a corner of the picture, and the
+   panel it opens. The button is a 44px touch target; only the 24px disc
+   inside it is painted. */
+.photo-attribution {
+  position: absolute;
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  line-height: 0;
+  pointer-events: auto;
+}
+
+.photo-attribution[data-corner="bottom-right"] {
+  right: 0;
+  bottom: 0;
+}
+
+.photo-attribution[data-corner="bottom-left"] {
+  bottom: 0;
+  left: 0;
+}
+
+.photo-attribution[data-corner="top-right"] {
+  top: 0;
+  right: 0;
+}
+
+.photo-attribution[data-corner="top-left"] {
+  top: 0;
+  left: 0;
+}
+
+.photo-attribution-button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* White on dark with a light rim, so it reads over any photograph in either
+   theme. */
+.photo-attribution-face {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 999px;
+  background: rgb(20 17 14 / 0.62);
+  color: #fff;
+}
+
+.photo-attribution-button:hover .photo-attribution-face,
+.photo-attribution[data-state="open"] .photo-attribution-face {
+  background: rgb(20 17 14 / 0.9);
+}
+
+.photo-attribution-button:focus {
+  outline: none;
+}
+
+.photo-attribution-button:focus-visible .photo-attribution-face {
+  outline: 2px solid #fff;
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px rgb(20 17 14);
+}
+
+/* Theme colours, set in full: the panel must not take the look of the caption
+   or dark band it happens to sit in. */
+.photo-attribution .photo-attribution-panel {
+  position: fixed;
+  inset: auto;
+  z-index: 60;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  margin: 0;
+  overflow: auto;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  background: hsl(var(--popover));
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.22);
+  color: hsl(var(--popover-foreground));
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: normal;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  text-align: left;
+  text-shadow: none;
+  text-transform: none;
+  white-space: normal;
+}
+
+.photo-attribution .photo-attribution-panel:not([data-open]) {
+  display: none;
+}
+
+.photo-attribution .photo-attribution-panel :is(p, span) {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.photo-attribution .photo-attribution-panel a {
+  display: inline;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Phones with the first-visit bar open: a series page's photographs reach
+   under the bar, so the button moves to the top of the picture. It is a
+   little smaller there, to clear the bar inside a shortened card. */
+@media (max-width: 639px) {
+  html:has([data-analytics-consent-bar])
+    [data-series-page]
+    .photo-attribution[data-corner="bottom-right"] {
+    top: 4px;
+    bottom: auto;
+    height: 32px;
+  }
+
+  html:has([data-analytics-consent-bar])
+    [data-series-page]
+    .photo-attribution[data-corner="bottom-right"]
+    .photo-attribution-button {
+    height: 32px;
+  }
+}

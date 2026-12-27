@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import type { IndyCarPhotoImage } from "@/data/indycar-venue-photos"
 import { creditNotesCrop } from "@/lib/race-series-image"
 import "@/styles/indycar-venue.css"
@@ -41,7 +42,7 @@ export function IndyCarPhotoCreditLine({
   )
 }
 
-/** A photograph with its caption and credit. */
+/** A photograph with its caption and credit button. */
 export function IndyCarPhotoFigure({
   photo,
   mobileSrc,
@@ -60,33 +61,37 @@ export function IndyCarPhotoFigure({
       data-indycar-photo=""
       className="bg-card min-w-0 self-start overflow-hidden rounded-lg border"
     >
-      <picture>
-        {mobileSrc ? (
-          <source media="(max-width: 767px)" srcSet={mobileSrc} />
-        ) : null}
-        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files with their own srcset */}
-        <img
-          src={photo.src}
-          srcSet={photo.srcSet}
-          sizes={sizes}
-          width={photo.width}
-          height={photo.height}
-          alt={photo.alt}
-          loading={priority ? "eager" : "lazy"}
-          fetchPriority={priority ? "high" : undefined}
-          decoding="async"
-          className={
-            mobileSrc
-              ? "indycar-photo-art h-auto w-full object-cover"
-              : "aspect-video h-auto w-full object-cover"
-          }
-        />
-      </picture>
-      <figcaption className="space-y-1 p-3">
+      <div className="relative">
+        <picture>
+          {mobileSrc ? (
+            <source media="(max-width: 767px)" srcSet={mobileSrc} />
+          ) : null}
+          {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files with their own srcset */}
+          <img
+            src={photo.src}
+            srcSet={photo.srcSet}
+            sizes={sizes}
+            width={photo.width}
+            height={photo.height}
+            alt={photo.alt}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : undefined}
+            decoding="async"
+            className={
+              mobileSrc
+                ? "indycar-photo-art h-auto w-full object-cover"
+                : "aspect-video h-auto w-full object-cover"
+            }
+          />
+        </picture>
+        <PhotoAttribution>
+          <p>
+            <IndyCarPhotoCreditLine photo={photo} />
+          </p>
+        </PhotoAttribution>
+      </div>
+      <figcaption className="p-3">
         <p className="break-words text-sm">{photo.caption}</p>
-        <p className="attribution">
-          <IndyCarPhotoCreditLine photo={photo} />
-        </p>
       </figcaption>
     </figure>
   )

@@ -1,97 +1,5 @@
-/* Same 11px size as the shared .attribution style, so the overlay covers as
-   little of the photograph as possible.
-   Muted light text on dark ink keeps well above 4.5:1 over any photo. */
-.race-photo-credit-pill,
-.race-photo-credit-details {
-  font-size: 11px;
-  line-height: 0.875rem;
-  background-color: rgb(28 25 22 / 0.85);
-  color: #ddd5ca;
-}
-
-/* A long name breaks and the credit grows in height, so nothing is cut off. */
-.race-photo-credit-pill,
-.race-photo-credit-details {
-  white-space: normal;
-  word-break: break-word;
-  overflow-wrap: anywhere;
-}
-
-/* Half the height of a one-line pill, so one line stays fully rounded and a
-   wrapped credit keeps its text inside the corners. */
-.race-photo-credit-pill {
-  border-radius: 0.5625rem;
-  /* At least 24px to hit; the text stays 11px. */
-  min-height: 24px;
-  display: inline-flex;
-  align-items: center;
-}
-
-/* Keep the details stacked above the pill at every width. The panel
-   follows the button in the DOM so Tab reaches the links in order. */
-.race-photo-credit:not(.sr-only) {
-  display: flex;
-  flex-direction: column-reverse;
-  flex-wrap: nowrap;
-  align-items: flex-start;
-  width: 100%;
-}
-
-/* Below md the closed pill is a 12rem corner chip, but never wider
-   than the photograph. From md up it shrinks to the credit text. */
-@media (max-width: 767px) {
-  .race-photo-credit-pill {
-    max-width: min(100%, 12rem);
-  }
-}
-
-/* Phones with the first-visit bar open: the series calendar's next card
-   and the bottom of a race hero sit under the bar, so a bottom-left credit
-   would be covered. Anchor the credit to the top-right of the photo
-   instead (the series badge is top-left), opening downwards. The credit
-   stays visible. */
-@media (max-width: 639px) {
-  html:has([data-analytics-consent-bar])
-    [data-series-page]
-    [data-race-card]
-    [data-race-photo-credit-anchor],
-  html:has([data-analytics-consent-bar]) [data-race-hero-credit] {
-    top: 0;
-    bottom: auto;
-  }
-
-  html:has([data-analytics-consent-bar])
-    [data-series-page]
-    [data-race-card]
-    [data-race-photo-credit-anchor]
-    .race-photo-credit:not(.sr-only),
-  html:has([data-analytics-consent-bar])
-    [data-race-hero-credit]
-    .race-photo-credit:not(.sr-only) {
-    flex-direction: column;
-    align-items: flex-end;
-  }
-
-  /* The card photo is short while the bar is open, so let the credit use its
-     full width and stay on one line where it fits. */
-  html:has([data-analytics-consent-bar])
-    [data-series-page]
-    [data-race-card]
-    .race-photo-credit-pill {
-    max-width: 100%;
-  }
-
-  /* The top-right credit is up to three 14px lines plus padding. Start the
-     hero copy below it so the status badge is never under the credit. */
-  html:has([data-analytics-consent-bar])
-    :has(> [data-race-hero-credit])
-    > [data-race-hero-content] {
-    padding-top: 3.75rem;
-  }
-}
-
-/* A short caption beside a hosted photograph on a dark hero. 11px like the
-   credit, but lighter than the page background so it reads over any photo. */
+/* A short caption beside a hosted photograph on a dark hero. Light text that
+   reads over any photo. */
 .race-photo-caption {
   font-size: 11px;
   line-height: 0.875rem;
@@ -100,43 +8,37 @@
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.55);
 }
 
-/* A credit anchored to the top of a photograph opens downwards, from the
-   right-hand corner. */
-[data-race-credit-top] .race-photo-credit:not(.sr-only) {
-  flex-direction: column;
-  align-items: flex-end;
+/* The written credit on a map card. Muted light text on dark ink keeps above
+   4.5:1 over either map theme. */
+.race-map-credit {
+  position: absolute;
+  z-index: 20;
+  bottom: 4px;
+  left: 4px;
+  width: fit-content;
+  max-width: calc(100% - 8px);
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: 9px;
+  background: rgb(28 25 22 / 0.85);
+  color: #ddd5ca;
+  font-size: 11px;
+  line-height: 14px;
+  pointer-events: auto;
 }
 
-/* The always-open credit line: each link is a 24 pixel tap target (14px line
-   plus 5px above and below) while the text stays at the small credit size. */
-.race-photo-credit-line a {
-  display: inline-block;
-  padding-block: 0.3125rem;
+/* Padding on an inline link widens what can be pressed without moving text. */
+.race-map-credit a {
+  padding-block: 5px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
-/* The face wraps the label and icon. It adds no box of its own, so the pill
-   looks the same everywhere except where a route asks for a larger target. */
-.race-photo-credit-face {
-  display: contents;
-}
-
-/* /races: the button is a 44px target, and the dark pill is painted by the
-   face inside it, so the credit looks the same size as before. */
-[data-races-listing] .race-photo-credit-pill {
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0;
-  background-color: transparent;
-}
-
-[data-races-listing] .race-photo-credit-pill .race-photo-credit-face {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  min-width: 0;
-  max-width: 100%;
-  min-height: 24px;
-  padding: 0.125rem 0.375rem 0.125rem 0.5rem;
-  border-radius: 0.5625rem;
-  background-color: rgb(28 25 22 / 0.85);
+/* Phones with the first-visit bar open: a series page's cards reach under the
+   bar, so the credit moves to the top of the map. */
+@media (max-width: 639px) {
+  html:has([data-analytics-consent-bar]) [data-series-page] .race-map-credit {
+    top: 4px;
+    bottom: auto;
+  }
 }

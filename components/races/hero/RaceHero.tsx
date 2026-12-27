@@ -208,7 +208,6 @@ export function RaceHero({
       <RaceVenueHeroCredits
         photo={venuePhoto}
         mobilePhoto={venue.mobilePhoto}
-        expanded={venue.openCredit}
       />
     ) : outline ? (
       <RaceHeroMapCredit credit={outline} />
@@ -254,14 +253,17 @@ export function RaceHero({
     ) : night ? (
       <NightHeroCredit photo={night} />
     ) : showPhoto && cardImage.credit ? (
-      <>
-        {photoCaption ? (
-          <p className="race-photo-caption">{photoCaption}</p>
-        ) : null}
-        <RacePhotoCredit credit={cardImage.credit} />
-      </>
+      <RacePhotoCredit credit={cardImage.credit} />
     ) : null
   }
+
+  // A map's credit is written on the page; a photograph's sits behind a button.
+  const mapOnHero =
+    creditNode !== null &&
+    (venue && !heroMap
+      ? !venuePhoto
+      : mapCredit !== null ||
+        (!night && showPhoto && cardImage.credit?.kind === "map"))
 
   const typeLabel = circuitType ? CIRCUIT_TYPE_LABELS[circuitType] : null
   const eyebrow = venue
@@ -469,10 +471,19 @@ export function RaceHero({
             </div>
           </div>
         </div>
-        {creditNode ? (
+        {creditNode && mapOnHero ? (
+          <div className="rg-hero-map-line" data-race-hero-credit="">
+            {creditNode}
+          </div>
+        ) : creditNode ? (
           <div className="rg-hero-credit" data-race-hero-credit="">
             {creditNode}
           </div>
+        ) : null}
+        {photoCaption && showPhoto && !night && !mapCredit ? (
+          <p className="race-photo-caption rg-hero-photo-caption">
+            {photoCaption}
+          </p>
         ) : null}
       </div>
       <div className="rg-deck">
@@ -486,7 +497,7 @@ export function RaceHero({
             {buttons("deck")}
           </div>
           {notListedNote}
-          {creditNode ? (
+          {creditNode && mapOnHero ? (
             <div className="rg-credit" data-race-hero-credit="">
               {creditNode}
             </div>

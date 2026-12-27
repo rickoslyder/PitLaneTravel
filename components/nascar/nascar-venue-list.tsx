@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import Link from "next/link"
 import { ExternalLink } from "lucide-react"
 import { CircuitTypeChip } from "@/components/race-trip/circuit-type-chip"
@@ -104,7 +105,7 @@ function VenueRow({
       className="grid min-w-0 scroll-mt-24 gap-4 py-5 sm:grid-cols-[14rem_1fr] lg:grid-cols-[18rem_1fr]"
     >
       <figure className="min-w-0">
-        <div className="bg-muted aspect-[16/10] overflow-hidden rounded-lg">
+        <div className="bg-muted relative aspect-[16/10] overflow-hidden rounded-lg">
           {photo ? (
             <VenuePhoto
               photo={photo}
@@ -113,12 +114,12 @@ function VenueRow({
           ) : (
             <VenueTile type={venue.circuitType} label={summary.name} />
           )}
+          {photo ? (
+            <PhotoAttribution>
+              <PhotoCreditLine photo={photo} />
+            </PhotoAttribution>
+          ) : null}
         </div>
-        {photo ? (
-          <figcaption className="text-muted-foreground mt-1">
-            <PhotoCreditLine photo={photo} />
-          </figcaption>
-        ) : null}
       </figure>
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
