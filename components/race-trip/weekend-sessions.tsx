@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import { Flag, Tv } from "lucide-react"
 import { notAnnouncedYet } from "@/lib/dated-check"
 import { cn } from "@/lib/utils"
@@ -100,7 +101,7 @@ export function WeekendSessionCards({
                     <dt className="text-muted-foreground w-16 shrink-0">
                       Distance
                     </dt>
-                    <dd>{session.distanceText}</dd>
+                    <dd>{measured(session.distanceText)}</dd>
                   </div>
                 ) : null}
                 {noneAnnounced ? null : (

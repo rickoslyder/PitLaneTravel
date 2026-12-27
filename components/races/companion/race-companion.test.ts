@@ -58,12 +58,13 @@ function html(data: RaceCompanionData): string {
 }
 
 /**
- * What a reader on the default units sees: the other readings, tags and
- * attributes gone, entities decoded.
+ * The copy as written: temperatures and rainfall metric first, distances miles
+ * first. The other readings, tags and attributes are gone, entities decoded.
  */
 function visibleText(markup: string): string {
   return markup
-    .replace(/<span class="u-(?:f|mi)">[^<]*<\/span>/g, "")
+    .replace(/<span class="u-(?:f|km)">[^<]*<\/span>/g, "")
+    .replace(/<span class="u-(?:c|mi)">([^<]*)<\/span>/g, "$1")
     .replace(/<[^>]+>/g, " ")
     .replace(/&#x27;/g, "'")
     .replace(/&quot;/g, '"')

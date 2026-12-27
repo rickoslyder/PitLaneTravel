@@ -90,7 +90,7 @@ function ClimatologyView({
         can differ. A forecast replaces this inside two weeks of the race, once
         one is available.
       </p>
-      {caveat ? <p className="rc-note">{caveat}</p> : null}
+      {caveat ? <p className="rc-note">{measured(caveat)}</p> : null}
       <p className="rc-fresh" data-companion-freshness="">
         <span>
           Checked{" "}

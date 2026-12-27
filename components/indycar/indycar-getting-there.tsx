@@ -122,7 +122,9 @@ export function IndyCarGettingThere({
         </span>
       )}
       {area.note ? (
-        <p className="text-muted-foreground break-words">{area.note}</p>
+        <p className="text-muted-foreground break-words">
+          {measured(area.note)}
+        </p>
       ) : null}
     </li>
   )

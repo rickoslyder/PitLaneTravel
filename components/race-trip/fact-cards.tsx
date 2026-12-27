@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import type { ReactNode } from "react"
 import { Hourglass } from "lucide-react"
 import { notAnnouncedYet } from "@/lib/dated-check"
@@ -47,7 +48,7 @@ export function FactCards({
             <span className="min-w-0 break-words">{fact.label}</span>
           </dt>
           <dd className="break-words text-lg font-bold leading-snug">
-            {fact.value ?? (
+            {measured(fact.value) ?? (
               <span className="text-base font-semibold">
                 {notAnnouncedYet(checkedOn)}
               </span>
@@ -55,7 +56,7 @@ export function FactCards({
           </dd>
           {fact.meta ? (
             <dd className="text-muted-foreground break-words text-sm">
-              {fact.meta}
+              {measured(fact.meta)}
             </dd>
           ) : null}
         </div>

@@ -720,7 +720,7 @@ function KeyFacts({ hub }: { hub: CircuitHub }) {
                   )
                 ) : null}
                 {fact.link && fact.text ? ", " : null}
-                {fact.text}
+                {measured(fact.text)}
               </dd>
             </div>
           )
@@ -732,9 +732,9 @@ function KeyFacts({ hub }: { hub: CircuitHub }) {
               {fact.label}
             </dt>
             <dd data-figure={isFigure(fact.value) ? "" : undefined}>
-              {fact.value}
+              {measured(fact.value)}
             </dd>
-            {fact.note ? <dd data-note="">{fact.note}</dd> : null}
+            {fact.note ? <dd data-note="">{measured(fact.note)}</dd> : null}
           </div>
         ))}
       </dl>

@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import Link from "next/link"
 import { Check, Minus } from "lucide-react"
 import {
@@ -130,7 +131,9 @@ function SeriesTile({
           {supportStatusText(flag, finished, races)}
         </p>
         {on ? (
-          <p className="text-muted-foreground mt-1 text-sm">{info.summary}</p>
+          <p className="text-muted-foreground mt-1 text-sm">
+            {measured(info.summary)}
+          </p>
         ) : null}
       </div>
     </li>
@@ -314,7 +317,9 @@ export function F1SupportWeekendCard({
       </ul>
 
       {weekend.note ? (
-        <p className="text-muted-foreground mt-4 text-sm">{weekend.note}</p>
+        <p className="text-muted-foreground mt-4 text-sm">
+          {measured(weekend.note)}
+        </p>
       ) : null}
 
       {finished ? null : <SessionDays weekend={weekend} />}
