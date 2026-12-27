@@ -226,7 +226,7 @@ export default function Header() {
                   </div>
 
                   <SignUpButton>
-                    <Button className="bg-foreground text-background hover:bg-foreground/90 hover:text-background h-11 whitespace-nowrap px-3 text-sm max-[359px]:hidden sm:px-4 lg:text-base">
+                    <Button className="h-11 whitespace-nowrap px-3 text-sm max-[359px]:hidden sm:px-4 lg:text-base">
                       Sign up
                     </Button>
                   </SignUpButton>
@@ -301,9 +301,7 @@ export default function Header() {
                 </Button>
               </SignInButton>
               <SignUpButton>
-                <Button className="bg-foreground text-background hover:bg-foreground/90 hover:text-background h-11 flex-1">
-                  Sign up
-                </Button>
+                <Button className="h-11 flex-1">Sign up</Button>
               </SignUpButton>
             </div>
           </SignedOut>

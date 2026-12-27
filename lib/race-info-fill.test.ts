@@ -531,6 +531,88 @@ describe("buildRaceInfoFill", () => {
     )
   })
 
+  it("adds the three 2027 guides to Formula 1 2027 race pages only", () => {
+    const f1Series = {
+      id: "s-f1",
+      name: "Formula 1",
+      short_name: "F1",
+      slug: "f1",
+      event_noun: "Grand Prix",
+      accent_color: null
+    }
+    const guidesFor = (season: number, slug: string, series = f1Series) => {
+      const fill = buildRaceInfoFill(
+        race({
+          season,
+          slug,
+          series,
+          circuit: {
+            ...race().circuit!,
+            name: "Test Circuit",
+            location: "Test City",
+            country: "Testland"
+          }
+        })
+      )
+      const guides = fill.sections.find(section => section.id === "guides")!
+      return Object.fromEntries(
+        guides.links.map(link => [link.href, link.label])
+      )
+    }
+
+    const newGuides = {
+      "/guides/f1-tickets-after-you-buy-refunds-transfers-resale":
+        "F1 tickets after you buy: refunds, transfers and resale",
+      "/guides/f1-race-trip-cost-2027":
+        "F1 race trip cost 2027: what each part costs and where the numbers come from",
+      "/guides/f1-hospitality-vs-grandstand-2027":
+        "F1 hospitality vs grandstand 2027: what you actually pay for"
+    }
+    const existingGuides = [
+      "/guides/where-to-stay-f1-race-weekend",
+      "/guides/f1-which-day-to-go",
+      "/guides/f1-2027-ticket-on-sale-dates"
+    ]
+
+    const f1_2027 = guidesFor(2027, "test-grand-prix-2027-f1-2027")
+    for (const [href, label] of Object.entries(newGuides)) {
+      expect(f1_2027[href], href).toBe(label)
+    }
+    for (const href of existingGuides) {
+      expect(f1_2027[href], href).toBeTruthy()
+    }
+
+    const f1_2026 = guidesFor(2026, "test-grand-prix-2026-f1-2026")
+    for (const href of Object.keys(newGuides)) {
+      expect(f1_2026[href], href).toBeUndefined()
+    }
+    for (const href of existingGuides) {
+      expect(f1_2026[href], href).toBeTruthy()
+    }
+
+    const f1_2025 = guidesFor(2025, "test-grand-prix-2025-f1-2025")
+    for (const href of Object.keys(newGuides)) {
+      expect(f1_2025[href], href).toBeUndefined()
+    }
+    for (const href of existingGuides) {
+      expect(f1_2025[href], href).toBeTruthy()
+    }
+
+    const motogp_2027 = guidesFor(2027, "test-motogp-2027-motogp-2027", {
+      ...f1Series,
+      id: "s-motogp",
+      name: "MotoGP",
+      short_name: "MotoGP",
+      slug: "motogp"
+    })
+    for (const href of Object.keys(newGuides)) {
+      expect(motogp_2027[href], href).toBeUndefined()
+    }
+    for (const href of existingGuides) {
+      expect(motogp_2027[href], href).toBeUndefined()
+    }
+  })
+
   it("links the trip-cost guide from every 2027 IndyCar circuit page", () => {
     const source = readFileSync(
       path.join(__dirname, "race-info-fill.ts"),

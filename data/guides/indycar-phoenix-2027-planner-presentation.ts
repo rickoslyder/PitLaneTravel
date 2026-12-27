@@ -65,7 +65,7 @@ export const indycarPhoenix2027PlannerPresentation: GuidePresentation = {
         type: "timeline",
         title: "The Desert Double with NASCAR",
         caption:
-          "The weekend of March 12–14, 2027, as the track sets it out. Start times will be announced in the coming weeks.",
+          "The weekend of March 12–14, 2027, as the track sets it out. The IndyCar race starts at 7:00 PM at the track (9:00 PM Eastern) on Saturday, as IndyCar announced on December 15, 2026; NASCAR's start times are not announced yet.",
         stops: [
           {
             when: "Friday, March 12",
@@ -110,7 +110,10 @@ export const indycarPhoenix2027PlannerPresentation: GuidePresentation = {
                 value:
                   "First-timers who want IndyCar plus a second series for one day"
               },
-              { label: "Start times", value: "Not yet announced" }
+              {
+                label: "IndyCar start",
+                value: "7:00 PM at the track (9:00 PM Eastern)"
+              }
             ]
           },
           {
@@ -290,7 +293,7 @@ export const indycarPhoenix2027PlannerPresentation: GuidePresentation = {
         type: "callout",
         tone: "note",
         title: "Times",
-        text: "Arizona stays on Mountain Standard Time all year, so the track's times are local times. We will add the UK time once start times are announced."
+        text: "Arizona stays on Mountain Standard Time all year, so the track's times are local times. The Würth 250 starts at 7:00 PM at the track, which is 2:00 AM on Sunday, March 14 in the UK."
       }
     ]
   }

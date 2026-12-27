@@ -46,3 +46,15 @@
     justify-content: flex-start;
   }
 }
+
+/* On a photograph the credit takes the whole top edge, so the series badge
+   and ticket chip stack at the bottom. A designed tile keeps them on top. */
+@media (max-width: 639px) {
+  html:has([data-analytics-consent-bar])
+    [data-series-page]
+    [data-race-card]
+    .race-card-media:has(> img)
+    > [data-race-card-media-top] {
+    justify-content: flex-end;
+  }
+}

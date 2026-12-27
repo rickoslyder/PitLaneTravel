@@ -63,7 +63,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(guide!.body).not.toContain("buying-f1-tickets-safely")
     expect(guide!.body).toContain("Our only affiliate link here is to Airalo")
     expect(guide!.body).toContain("https://airalo.pxf.io/PzEM6e")
-    expect(guide!.updatedAt).toBe("2026-12-25")
+    expect(guide!.updatedAt).toBe("2026-12-26")
 
     const buckets = {
       Confirmed: 0,
@@ -285,8 +285,8 @@ describe("2027 F1 ticket on-sale guide", () => {
         "from US$304.15"
       ],
       "british-grand-prix-2027-f1-2027": [
-        "8 of 16 3-day grandstand products are sold out",
-        "from US$810.22"
+        "9 of 16 3-day grandstand products are sold out",
+        "from £635"
       ],
       "austrian-grand-prix-2027-f1-2027": [
         "Tickets selling fast",
@@ -299,10 +299,7 @@ describe("2027 F1 ticket on-sale guide", () => {
         "HUF 81,400",
         "HUF 311,100"
       ],
-      "italian-grand-prix-2027-f1-2027": [
-        "8 of 18 3-day grandstands",
-        "US$959.41"
-      ],
+      "italian-grand-prix-2027-f1-2027": ["7 of 18 3-day grandstands", "€899"],
       "azerbaijan-grand-prix-2027-f1-2027": [
         "16 of 18 4-day grandstand products",
         "US$504.12"
@@ -311,14 +308,16 @@ describe("2027 F1 ticket on-sale guide", () => {
     for (const [slug, parts] of Object.entries(headlines)) {
       const entry = RACE_TICKET_STATUS[slug]
       expect(entry.status, slug).toBe("on_sale")
-      const italy = slug === "italian-grand-prix-2027-f1-2027"
       const austria = slug === "austrian-grand-prix-2027-f1-2027"
       const dec25 =
         slug === "hungarian-grand-prix-2027-f1-2027" ||
         slug === "belgian-grand-prix-2027-f1-2027"
+      const dec26 =
+        slug === "british-grand-prix-2027-f1-2027" ||
+        slug === "italian-grand-prix-2027-f1-2027"
       expect(entry.checkedOn, slug).toBe(
-        italy
-          ? "2026-12-20"
+        dec26
+          ? "2026-12-26"
           : austria
             ? "2026-12-24"
             : dec25
@@ -337,28 +336,28 @@ describe("2027 F1 ticket on-sale guide", () => {
       Monaco:
         "every 3-day pass is sold out except Grandstand T Low (US$1,910.27)",
       Britain:
-        "general admission and 8 of 16 3-day grandstand products are sold out",
+        "9 of 16 3-day grandstand products are sold out, including Abbey A",
       Austria: "only the three T3 grandstand 3-day passes are left",
       Belgium: "The other 30 ticket types are on sale, from €170",
       Hungary: "17 of 19 3-day products are sold out",
-      Italy: "10 of 18 3-day grandstands are sold out",
+      Italy: "11 of 18 3-day grandstands are sold out",
       Azerbaijan:
         "16 of 18 4-day grandstand products are on sale, from US$504.12"
     }
     for (const [race, part] of Object.entries(rows)) {
       const row = f1TicketSales2027.find(r => r.race.startsWith(race))!
-      const italy = race === "Italy"
       const austria = race === "Austria"
       const dec25 = race === "Hungary" || race === "Belgium"
-      const storeCheck = italy
-        ? "December 20"
+      const dec26 = race === "Britain" || race === "Italy"
+      const storeCheck = dec26
+        ? "December 26"
         : austria
           ? "December 24"
           : dec25
             ? "December 25"
             : "December 17"
-      const sourceDate = italy
-        ? "Dec 20"
+      const sourceDate = dec26
+        ? "Dec 26"
         : austria
           ? "Dec 24"
           : dec25

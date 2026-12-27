@@ -245,7 +245,10 @@ export function GuideMarkdown({
   afterHeading?: Readonly<Record<string, ReactNode>>
 }) {
   return (
-    <div className="prose prose-neutral dark:prose-invert prose-headings:scroll-mt-24 prose-p:leading-relaxed prose-a:font-medium max-w-none">
+    <div
+      data-analytics-placement="guide_body"
+      className="prose prose-neutral dark:prose-invert prose-headings:scroll-mt-24 prose-p:leading-relaxed prose-a:font-medium max-w-none"
+    >
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[

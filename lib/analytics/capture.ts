@@ -4,7 +4,6 @@ import {
 } from "@/lib/analytics-events"
 import { isAnalyticsGranted } from "@/lib/analytics-consent"
 import {
-  ANALYTICS_SCHEMA_VERSION,
   sanitizeAnalyticsEvent,
   type AnalyticsEventInput,
   type SanitizeSuccess
@@ -46,29 +45,24 @@ function toGtmEventName(event: SanitizeSuccess["event"]): string {
 // object+verb names. $pageview is the PostHog pageview event name.
 // https://posthog.com/docs/product-analytics/capture-events
 // https://posthog.com/docs/references/posthog-js#capture
+// Both vendors receive the same sanitized property bag. GTM gets the
+// snake_case event name beside it.
 function translate(sanitized: SanitizeSuccess): VendorTranslation {
-  const schema_version = ANALYTICS_SCHEMA_VERSION
+  const properties: Record<string, unknown> = { ...sanitized.properties }
   if (sanitized.event === "page viewed") {
-    const properties = {
-      route: sanitized.properties.route,
-      schema_version
-    }
     return {
       posthogEvent: "$pageview",
       posthogProperties: properties,
-      gtmEvent: {
-        event: "page_view",
-        ...properties
-      }
+      gtmEvent: { event: "page_view", ...properties }
     }
   }
 
   return {
     posthogEvent: sanitized.event,
-    posthogProperties: { schema_version },
+    posthogProperties: properties,
     gtmEvent: {
       event: toGtmEventName(sanitized.event),
-      schema_version
+      ...properties
     }
   }
 }
