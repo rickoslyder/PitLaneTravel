@@ -4,6 +4,7 @@ import { RaceWithDetails } from "@/types/race"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { formatRaceCalendarDate } from "@/lib/race-datetime"
 import { raceWeekendSessions } from "@/lib/race-weekend-sessions"
+import { formatWindSpeed, type WeatherUnitGroup } from "@/lib/units/wind"
 import { Cloud, CloudRain, CloudSun, Sun, Umbrella, Wind } from "lucide-react"
 import { motion } from "framer-motion"
 import { useEffect, useState } from "react"
@@ -111,7 +112,8 @@ export function WeatherAndSchedule({
   }, [race])
 
   // Get the weather data for the current unit system
-  const currentWeather = useFahrenheit ? weather.us : weather.metric
+  const dataset: WeatherUnitGroup = useFahrenheit ? "us" : "metric"
+  const currentWeather = weather[dataset]
 
   const sessions = raceWeekendSessions(new Date(race.date), race.slug)
   const showWeather = !loading && !error && currentWeather.length > 0
@@ -199,9 +201,7 @@ export function WeatherAndSchedule({
                         Wind
                       </div>
                       <div>
-                        {useMiles
-                          ? `${Math.round(Number(day.windSpeed) * 0.621371)} mph`
-                          : `${day.windSpeed} km/h`}
+                        {formatWindSpeed(day.windSpeed, dataset, useMiles)}
                       </div>
                     </div>
 
