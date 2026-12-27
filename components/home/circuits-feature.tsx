@@ -25,7 +25,6 @@ export function CircuitsFeature({
     >
       <div className="rg-wrap">
         <SectionHead
-          eyebrow="Circuits"
           title="Three circuits worth a trip"
           titleId="circuits-title"
           lead="What the track is like to watch from, and how to get in and out."

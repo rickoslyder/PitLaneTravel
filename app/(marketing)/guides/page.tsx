@@ -98,33 +98,6 @@ export default function GuidesIndexPage() {
 
       <PageIntro className="mt-6 py-0" title="Guides" lede={description} />
 
-      <dl className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {[
-          { label: "Guides", value: String(guides.length) },
-          {
-            label: "Series covered",
-            value: `${seriesCount} of 5`
-          },
-          {
-            label: "Latest update",
-            value: formatGuideDate(latest)
-          },
-          {
-            label: "Every guide shows",
-            value: "Its sources and check dates"
-          }
-        ].map(item => (
-          <div key={item.label} className="bg-card rounded-xl border p-4">
-            <dt className="text-muted-foreground text-small font-medium uppercase tracking-wide">
-              {item.label}
-            </dt>
-            <dd className="text-foreground mt-1 text-lg font-semibold leading-snug">
-              {item.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-
       <nav aria-label="Guides by series" className="mt-8">
         <p className="text-muted-foreground text-small font-medium uppercase tracking-wide">
           Jump to a series
