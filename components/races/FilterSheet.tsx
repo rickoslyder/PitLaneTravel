@@ -121,7 +121,7 @@ export function FilterSheet({
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
-        className="w-full sm:max-w-md"
+        className="flex w-full flex-col sm:max-w-md"
         role="dialog"
         aria-label="Race filters"
       >
@@ -141,10 +141,10 @@ export function FilterSheet({
             )}
           </div>
         </SheetHeader>
-        <Separator className="my-4" />
-        <ScrollArea className="h-[calc(100vh-8rem)]">
+        <Separator className="my-4 shrink-0" />
+        <ScrollArea className="min-h-0 flex-1">
           <div
-            className="space-y-4 pb-4"
+            className="space-y-4 pb-4 pr-4"
             role="group"
             aria-label="Filter options"
           >
