@@ -1185,13 +1185,17 @@ describe("the price reader reads every stored price form", () => {
       finished: false
     })
 
-  it("British Grand Prix 2027: the eight 3-day grandstands set the price", () => {
+  // Since #419 (December 26, 2026) both races' stored lines are in pounds and
+  // euros and each names a grandstand, so `main` reads them too: the two cases
+  // below hold that reading. The reader's own change is the Fuji and São Paulo
+  // cases and the plural-days case above.
+  it("British Grand Prix 2027: the seven 3-day grandstands set the price", () => {
     const tickets = live(
       "british-grand-prix-2027-f1-2027",
       "2027-07-04T14:00:00.000Z"
     )
-    expect(tickets.from).toMatchObject({ amount: 810.22, text: "US$810.22" })
-    expect(tickets.offerCount).toBe(8)
+    expect(tickets.from).toMatchObject({ amount: 635, text: "£635" })
+    expect(tickets.offerCount).toBe(7)
     expect(tickets.layout).not.toBe("none")
   })
 
@@ -1200,12 +1204,14 @@ describe("the price reader reads every stored price form", () => {
       "italian-grand-prix-2027-f1-2027",
       "2027-09-05T13:00:00.000Z"
     )
-    expect(tickets.from).toMatchObject({ amount: 959.41, text: "US$959.41" })
+    expect(tickets.from).toMatchObject({ amount: 899, text: "€899" })
     expect(tickets.offerCount).toBe(3)
-    // The tier's name is cut at a comma inside its brackets, so the bracket goes.
     const cost = tickets.gift.find(cell => cell.key === "cost")!.text
-    expect(cost).toContain("Laterale Parabolica A and B: US$1,918.82 for two")
-    expect(cost).not.toContain("(21A")
+    expect(cost).toContain(
+      "Laterale Parabolica A and B grandstand (21A and 21B): €1,798 for two"
+    )
+    // Every bracket that opens in a tier's name closes.
+    expect(cost.split("(").length).toBe(cost.split(")").length)
   })
 
   it("6 Hours of Fuji 2027: the yen prices are read", () => {
