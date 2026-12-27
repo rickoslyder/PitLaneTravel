@@ -295,7 +295,7 @@ describe("race and circuit coverage", () => {
     expect(Object.keys(CIRCUIT_HUB_COUNTRY_CODES).sort()).toEqual(
       circuitHubSlugs()
     )
-    expect(circuitHubSlugs()).toHaveLength(72)
+    expect(circuitHubSlugs()).toHaveLength(93)
   })
 
   it("lists exactly the countries the seeds and circuit hubs reference", () => {
