@@ -16,7 +16,8 @@ import { fileURLToPath } from "node:url"
 const require = createRequire(import.meta.url)
 const {
   RacesStylesheetManifestPlugin,
-  embedRacesStylesheetManifest
+  embedRacesStylesheetManifest,
+  racesPrerenderProblems
 } = require("./config/races-stylesheet-manifest.cjs")
 const polyfillModule = require.resolve(
   "next/dist/build/polyfills/polyfill-module.js"
@@ -176,9 +177,9 @@ const nextConfig = {
   }
 }
 
-// Next calls process.exit() when the build finishes, which skips beforeExit,
-// and it rewrites server bundles during trace collection after the client
-// compiler. Patch the href on the way out of the main build process.
+// Next calls process.exit() when the build finishes, which skips beforeExit.
+// On the way out of the main build process, repeat the stylesheet embed in case
+// a later build step rewrote a server bundle, then check the prerendered /races.
 const isMainNextBuild =
   process.argv.includes("build") &&
   process.env.NEXT_PRIVATE_BUILD_WORKER !== "1"
@@ -201,21 +202,25 @@ if (isMainNextBuild) {
       // Without the directory the workers still share reads in memory.
     }
   }
-  let racesStylesheetEmbedded = false
-  const embedRacesStylesheetOrFail = () => {
-    if (racesStylesheetEmbedded) return 0
-    racesStylesheetEmbedded = true
+  let racesStylesheetChecked = false
+  const checkRacesStylesheets = () => {
+    if (racesStylesheetChecked) return true
+    racesStylesheetChecked = true
     const result = embedRacesStylesheetManifest()
+    const problems = racesPrerenderProblems()
     if (result.hrefs.length === 0 || result.tokenRemaining > 0) {
-      console.error(
-        "Races stylesheet href was not embedded into the server bundle"
-      )
-      return 1
+      problems.unshift("the server bundles have no stylesheet href")
     }
-    return 0
+    if (problems.length === 0) return true
+    console.error(
+      `Build failed: /races would be served unstyled.\n- ${problems.join("\n- ")}`
+    )
+    return false
   }
-  process.on("exit", () => {
-    embedRacesStylesheetOrFail()
+  // A build that already failed keeps its own exit code and message.
+  const failed = code => code !== undefined && Number(code) !== 0
+  process.on("exit", code => {
+    if (!failed(code) && !checkRacesStylesheets()) process.exitCode = 1
     try {
       rmSync(buildDbCacheDir, { recursive: true, force: true })
     } catch {
@@ -224,8 +229,8 @@ if (isMainNextBuild) {
   })
   const exit = process.exit.bind(process)
   process.exit = code => {
-    const failed = embedRacesStylesheetOrFail()
-    exit(failed === 1 ? 1 : code)
+    const status = code ?? process.exitCode
+    exit(!failed(status) && !checkRacesStylesheets() ? 1 : code)
   }
 }
 

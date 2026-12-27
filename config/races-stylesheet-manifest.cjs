@@ -130,17 +130,80 @@ function embedRacesStylesheetManifest() {
   return { replaced, hrefs: manifest.hrefs, tokenRemaining }
 }
 
+/** The document as the browser parses it, without the flight payload scripts. */
+function withoutScripts(html) {
+  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+}
+
+/**
+ * Problems in the prerendered /races files. An empty list means the first
+ * request after a deploy gets the same stylesheets as a revalidated page.
+ *
+ * @param {string} [distDir]
+ * @returns {string[]}
+ */
+function racesPrerenderProblems(distDir = path.join(process.cwd(), ".next")) {
+  const manifest = manifestFromAssets(
+    cssAssetsOnDisk(path.join(distDir, "static", "css"))
+  )
+  const { fontHref } = manifest
+  const sheetHrefs = manifest.hrefs.filter(href => href !== fontHref)
+  const problems = []
+  if (sheetHrefs.length === 0) problems.push("no Tailwind sheet in static/css")
+  if (!fontHref) problems.push("no font sheet in static/css")
+
+  const read = name => {
+    const file = path.join(distDir, "server", "app", name)
+    if (fs.existsSync(file)) return fs.readFileSync(file, "utf8")
+    problems.push(`${name} was not prerendered`)
+    return null
+  }
+
+  const html = read("races.html")
+  if (html !== null) {
+    const markup = withoutScripts(html)
+    if (!markup.includes("data-races-stylesheets")) {
+      problems.push("races.html lacks data-races-stylesheets")
+    }
+    const deferred = markup.match(/<link\b[^>]*\bdata-races-defer\b[^>]*>/g)
+    if (!deferred) problems.push("races.html lacks data-races-defer")
+    for (const href of sheetHrefs) {
+      if (!deferred?.some(link => link.includes(`href="${href}"`))) {
+        problems.push(`races.html lacks the stylesheet link ${href}`)
+      }
+    }
+    const fontScript = html.match(
+      /<script\b[^>]*\bid="defer-inter-font"[^>]*>[\s\S]*?<\/script>/
+    )
+    if (fontHref && !fontScript?.[0].includes(fontHref)) {
+      problems.push(`races.html lacks the font stylesheet ${fontHref}`)
+    }
+  }
+
+  const rsc = read("races.rsc")
+  if (rsc !== null) {
+    for (const needle of [
+      "data-races-stylesheets",
+      "data-races-defer",
+      ...sheetHrefs,
+      ...(fontHref ? [fontHref] : [])
+    ]) {
+      if (!rsc.includes(needle)) problems.push(`races.rsc lacks ${needle}`)
+    }
+  }
+  return problems
+}
+
 class RacesStylesheetManifestPlugin {
   apply(compiler) {
-    // Server and edge workers finish before the client compiler writes CSS.
-    // Patch the server bundles from the client compilation, after those files
-    // and the hashed sheet are both on disk.
-    if (compiler.name !== "client") return
+    // Server and edge bundles are written before the client compiler writes
+    // CSS. Patch them when the client compilation finishes, which is before
+    // Next prerenders. Read the name from the options: `compiler.name` is not
+    // set yet while plugins are being applied.
+    if (compiler.options.name !== "client") return
     if (compiler.options.mode !== "production") return
     compiler.hooks.done.tap("RacesStylesheetManifestPlugin", stats => {
       if (stats.hasErrors()) return
-      // Best effort. Next rewrites these bundles again while collecting
-      // traces; next.config repeats the embed on the main process before exit.
       embedRacesStylesheetManifest()
     })
   }
@@ -150,5 +213,6 @@ module.exports = {
   RacesStylesheetManifestPlugin,
   manifestFromAssets,
   embedRacesStylesheetManifest,
+  racesPrerenderProblems,
   MANIFEST_TOKEN
 }
