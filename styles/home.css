@@ -859,12 +859,6 @@ a.hp-next:focus-visible,
   margin-top: 0;
 }
 
-@media (max-width: 639px) {
-  .hp-ink .hp-head > .rg-lead {
-    display: none;
-  }
-}
-
 @media (min-width: 640px) {
   .hp-seats figure img {
     aspect-ratio: 4 / 3;
