@@ -82,11 +82,9 @@ describe("the Tickets header", () => {
     )
     expect(html).toContain("On sale at Formula E")
     expect(html).not.toContain("On sale at Official Formula E ticket page")
-    // The eyebrow that repeats the heading, and the chip that repeats the
-    // sentence, are hidden from screen readers.
-    expect(html).toMatch(
-      /<p class="rg-eyebrow" aria-hidden="true">Tickets<\/p>/
-    )
+    // No eyebrow repeats the heading, and the chip that repeats the status
+    // sentence is hidden from screen readers.
+    expect(html).not.toContain("rg-eyebrow")
     expect(html).toMatch(/rg-status[^>]*aria-hidden="true"/)
   })
 })

@@ -107,7 +107,7 @@ export function SiteFooter({
               <FooterLink href="/contact">Contact us</FooterLink>
             </li>
             <li>
-              <FooterLink href="/help">Help centre</FooterLink>
+              <FooterLink href="/help">Help center</FooterLink>
             </li>
           </FooterGroup>
 

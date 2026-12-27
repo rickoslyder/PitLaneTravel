@@ -13,7 +13,6 @@ export function UpcomingRaces({ shelf }: { shelf: HomeShelf }) {
     >
       <div className="rg-wrap">
         <SectionHead
-          eyebrow="Calendar"
           title="Upcoming races"
           titleId="races-title"
           lead={shelf.lead}

@@ -347,7 +347,6 @@ function HeroHeading({
         onPhoto ? "relative px-5 pt-16 text-white md:px-9" : "ch-hero-head"
       )}
     >
-      <p className={cn("ch-kicker", onPhoto && "text-white")}>Circuit guide</p>
       <h1 id="hero" className="text-h1 break-words font-bold">
         {hub.name}
       </h1>

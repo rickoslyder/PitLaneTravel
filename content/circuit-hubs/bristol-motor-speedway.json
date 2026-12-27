@@ -1,0 +1,117 @@
+{
+  "slug": "bristol-motor-speedway",
+  "sources": [
+    "https://www.bristolmotorspeedway.com/",
+    "https://www.bristolmotorspeedway.com/fans/fan-faq/",
+    "https://www.bristolmotorspeedway.com/events/food-city-500/parking/",
+    "https://www.bristolmotorspeedway.com/fans/lodging/",
+    "https://www.bristolmotorspeedway.com/media/news/things-you-may-not-have-known-about-bristol-motor-speedway.html"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Tri-Cities Regional Airport",
+        "code": "TRI",
+        "distance": "about 14.2 km (8.8 miles)",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Bristol, Tennessee",
+        "summary": "Accommodation options include condos across the street from Bristol Motor Speedway, local hotels around Bristol, and private home rentals arranged through Race Lodging, LLC."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Bristol Motor Speedway is in Bristol, Tennessee. The address is 151 Speedway Blvd, Bristol, TN 37620. The 0.533-mile (0.86 km) concrete oval has turns banked at 24 to 28 degrees. Speedway Motorsports operates the track. It hosts the Food City 500 on April 11, 2027 and the Bass Pro Shops Night Race on August 14, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Tri-Cities Regional Airport (TRI)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": "The address is 151 Speedway Blvd, Bristol, TN 37620.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "label": "On-site parking",
+              "text": "On-site parking is available in Lot L (Landing Parking), with free trams to the track."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Bristol, Tennessee",
+          "body": "Accommodation options include condos across the street from Bristol Motor Speedway, local hotels around Bristol, and private home rentals arranged through Race Lodging, LLC."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at bristol-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "bristol-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at bristol-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near bristol-motor-speedway",
+      "src": null
+    }
+  ]
+}

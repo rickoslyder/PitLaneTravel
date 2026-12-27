@@ -215,7 +215,7 @@ function UnknownCard() {
     <section
       aria-labelledby={HEADING_ID}
       data-f1-support-weekend=""
-      className="bg-card mx-4 rounded-lg border p-5 sm:mx-0 sm:p-6"
+      className="bg-card rounded-lg border p-5 sm:p-6"
     >
       <h2 id={HEADING_ID} className="text-h2 font-semibold">
         Racing this weekend
@@ -265,7 +265,7 @@ export function F1SupportWeekendCard({
       aria-labelledby={HEADING_ID}
       data-f1-support-weekend=""
       data-sprint={String(weekend.series.sprint === true)}
-      className="bg-card mx-4 rounded-lg border p-5 sm:mx-0 sm:p-6"
+      className="bg-card rounded-lg border p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 id={HEADING_ID} className="text-h2 font-semibold">
