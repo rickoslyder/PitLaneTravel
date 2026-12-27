@@ -16,7 +16,6 @@ import { slugify } from "@/lib/series"
 import { pageSeo } from "@/lib/site-metadata"
 import {
   buildTravelHubCircuits,
-  travelHubStats,
   type TravelHubCircuitInput,
   type TravelHubRaceInput
 } from "@/lib/travel-hub-circuits"
@@ -237,12 +236,7 @@ export async function TravelHubPage({ slug }: { slug: TravelHubSlug }) {
   return (
     <article className="travel-hub-atlas max-w-page space-y-section px-gutter mx-auto w-full py-12 sm:py-16">
       <CircuitListJsonLd circuits={circuits} />
-      <HubHero
-        hub={hub}
-        intro={hub.intro}
-        stats={travelHubStats(slug, circuits)}
-        photo={photo}
-      />
+      <HubHero hub={hub} intro={hub.intro} photo={photo} />
       <OnThisPage items={onThisPage(slug)} />
       <Guidance hub={hub} />
       <CircuitFinder kind={slug} circuits={circuits} />

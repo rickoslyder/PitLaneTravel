@@ -1,21 +1,17 @@
 import type { ReactNode } from "react"
 import { cn } from "@/lib/utils"
-import {
-  RACE_GUIDE_EYEBROWS,
-  type RaceGuideSectionId
-} from "./race-guide-sections"
+import type { RaceGuideSectionId } from "./race-guide-sections"
 import "@/styles/race-guide.css"
 
 export type RaceGuideTone = "paper" | "stone" | "ink"
 
 /**
- * One section of the race page: its id, an eyebrow, the h2 and a lead.
+ * One section of the race page: its id, the h2 and a lead.
  * The h2 takes focus when the jump nav lands on the section.
  */
 export function RaceGuideSection({
   id,
   title,
-  eyebrow,
   lead,
   tone = "paper",
   first = false,
@@ -24,7 +20,6 @@ export function RaceGuideSection({
 }: {
   id: RaceGuideSectionId
   title: ReactNode
-  eyebrow?: string
   lead?: ReactNode
   tone?: RaceGuideTone
   first?: boolean
@@ -32,8 +27,6 @@ export function RaceGuideSection({
   className?: string
 }) {
   const headingId = `${id}-heading`
-  // An eyebrow that only repeats the heading is for the eye, not the reader.
-  const eyebrowText = eyebrow ?? RACE_GUIDE_EYEBROWS[id]
   return (
     <section
       id={id}
@@ -46,12 +39,6 @@ export function RaceGuideSection({
       <div className="rg-wrap">
         <div className="rg-section-head">
           <div>
-            <p
-              className="rg-eyebrow"
-              aria-hidden={eyebrowText === title ? "true" : undefined}
-            >
-              {eyebrowText}
-            </p>
             <h2 id={headingId} tabIndex={-1} className="rg-h2">
               {title}
             </h2>

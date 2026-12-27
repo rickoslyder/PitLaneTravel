@@ -4,7 +4,6 @@ import {
   buildTravelHubCircuits,
   seasonChipForRaces,
   seasonChipLabel,
-  travelHubStats,
   compareTravelHubCircuitNames
 } from "@/lib/travel-hub-circuits"
 import { TRAVEL_HUB_SLUGS } from "@/lib/travel-hubs"
@@ -191,17 +190,6 @@ describe("buildTravelHubCircuits", () => {
         ).toBe(true)
       }
     }
-  })
-
-  it("computes stat tiles from the records rather than typed totals", () => {
-    const stats = travelHubStats("flights", flights)
-    expect(stats[0]).toEqual({
-      label: "Circuits",
-      value: String(flights.length)
-    })
-    expect(Number(stats[2]?.value)).toBe(
-      flights.filter(circuit => circuit.hasNotes).length
-    )
   })
 
   it("keeps public records free of internal paths and review shorthand", () => {

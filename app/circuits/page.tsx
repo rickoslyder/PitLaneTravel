@@ -109,11 +109,6 @@ export default async function CircuitsPage() {
       <CircuitIndexHeader
         title="Circuits"
         lede={<>Pick a circuit to see its races and how to plan the trip.</>}
-        stats={[
-          { value: hubItems.length, label: "circuit guides" },
-          { value: filters.length, label: "racing series" },
-          { value: countries.size, label: "countries" }
-        ]}
       />
 
       <Suspense

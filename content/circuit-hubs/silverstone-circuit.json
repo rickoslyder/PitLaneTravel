@@ -10,7 +10,7 @@
         "name": "London Luton",
         "code": "LTN",
         "distance": "68 km",
-        "note": "(42 miles) from the circuit. Take a car, or the train to Milton Keynes and then the station bus.",
+        "note": "Take a car, or the train to Milton Keynes and then the station bus.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
@@ -18,7 +18,7 @@
         "name": "Birmingham",
         "code": "BHX",
         "distance": "88 km",
-        "note": "(55 miles) from the circuit. Take a car.",
+        "note": "Take a car.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
       }

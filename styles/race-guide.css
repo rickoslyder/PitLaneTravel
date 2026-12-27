@@ -242,6 +242,11 @@
   color: var(--rg-copper-lt);
 }
 
+.rg-section[data-tone="ink"] .rg-more > summary > span,
+.rg-section[data-tone="ink"] .rg-more > summary svg {
+  color: var(--rg-on-ink-muted);
+}
+
 .rg-section[data-tone="ink"] .rg-small,
 .rg-section[data-tone="ink"] .rg-credit {
   color: #bdb5a8;

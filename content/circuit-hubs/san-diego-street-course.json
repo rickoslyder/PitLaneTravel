@@ -1,0 +1,140 @@
+{
+  "slug": "san-diego-street-course",
+  "sources": [
+    "https://www.nascarsandiego.com/",
+    "https://www.nascarsandiego.com/2026/06/15/nascar-san-diego-weekend-presented-by-anduril-issues-essential-know-before-you-go-reminders-for-historic-event/",
+    "https://www.nascarsandiego.com/dockside-guide/",
+    "https://www.nascarsandiego.com/2026/05/04/qualcomm-becomes-official-circuit-partner-of-nascar-san-diego-weekend-presented-by-anduril/",
+    "https://www.nascar.com/news-media/2026/08/19/2027-nascar-schedule-announcements-latest-dates-tracks-and-changes/",
+    "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "San Diego International Airport",
+        "code": "SAN",
+        "distance": "about 4.5 km (2.8 miles)",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking",
+      "Transit"
+    ],
+    "stayAreas": [
+      {
+        "name": "San Diego / Coronado, California",
+        "summary": "Official lodging options cover Coronado and the wider San Diego area, with Santee Lakes listed as the campground partner."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "San Diego Street Course is in Coronado, California. The temporary 3.4-mile (5.5 km), 16-turn street circuit, the Qualcomm Circuit, runs through Naval Base Coronado along San Diego Bay. It hosts the Anduril 250 Race the Base on August 1, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "San Diego International Airport (SAN)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "label": "Base parking only",
+              "text": "All official parking is inside Naval Base Coronado, with no event parking in the City of Coronado; follow official directions straight to the base."
+            },
+            {
+              "label": "Digital parking pass",
+              "text": "Every ticket includes a digital parking pass; download it before reaching the Stockdale Gate, where passes are checked before entry."
+            },
+            {
+              "label": "Photo ID required",
+              "text": "All guests entering Naval Base Coronado must show valid government-issued photo ID."
+            },
+            {
+              "label": "Public transit",
+              "text": "San Diego Metropolitan Transit System serves the NASNI Transit Center."
+            },
+            {
+              "label": "Traffic advice",
+              "text": "Follow digital signs in Coronado, use Waze for live routing to your gate and parking area, and carpool where possible."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "label": "Event parking",
+              "text": "All official parking is inside Naval Base Coronado (no event parking in the City of Coronado), and every ticket includes a digital parking pass checked at the Stockdale Gate. Lots opened at 7:00 AM for the 2026 race; 2027 opening times are not listed yet."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "San Diego / Coronado, California",
+          "body": "Official lodging options cover Coronado and the wider San Diego area, with Santee Lakes listed as the campground partner."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at san-diego-street-course",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "san-diego-street-course",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at san-diego-street-course",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near san-diego-street-course",
+      "src": null
+    }
+  ]
+}
