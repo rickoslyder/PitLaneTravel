@@ -7,7 +7,8 @@ import {
 } from "@/lib/companion/plug-guidance"
 import {
   provenanceShape,
-  reviewNotBeforeVerified
+  reviewNotBeforeVerified,
+  sourceSchema
 } from "@/lib/companion/provenance"
 
 /**
@@ -438,6 +439,24 @@ const PACKING_CATEGORIES = [
   "health"
 ] as const
 
+const packingItemSchema = z
+  .object({
+    category: z.enum(PACKING_CATEGORIES),
+    name: nonEmpty,
+    /** Why this is on the list, tied to a sourced fact. */
+    reason: nonEmpty,
+    /** Which layer of the composed list the item came from. */
+    origin: z
+      .enum(["universal", "climate", "circuit", "bag_policy", "country"])
+      .optional(),
+    /**
+     * `sourced`: the reason rests on a fact in this layer's sources.
+     * `general_advice`: sensible guidance with no source of its own.
+     */
+    basis: z.enum(["sourced", "general_advice"]).optional()
+  })
+  .strict()
+
 export const packingListSchema = z
   .object({
     id: slugSchema,
@@ -452,18 +471,7 @@ export const packingListSchema = z
       z.object({ type: z.literal("race"), race_slug: slugSchema }).strict()
     ]),
     review_status: z.enum(["draft", "reviewed"]),
-    items: z
-      .array(
-        z
-          .object({
-            category: z.enum(PACKING_CATEGORIES),
-            name: nonEmpty,
-            /** Why this is on the list, tied to a sourced fact. */
-            reason: nonEmpty
-          })
-          .strict()
-      )
-      .min(1),
+    items: z.array(packingItemSchema).min(1),
     ...provenanceShape
   })
   .strict()
@@ -486,6 +494,150 @@ export const raceCompanionSchema = z
 
 export type RaceCompanion = z.infer<typeof raceCompanionSchema>
 
+// ---------------------------------------------------------------------------
+// Packing support: circuit climate, circuit notes, race calendar, base list
+// ---------------------------------------------------------------------------
+
+/**
+ * Monthly historical climate normals for one circuit. Never a forecast.
+ * `station_normals` are computed from a named weather station's daily records;
+ * `modelled_reanalysis` are modelled values for a grid cell and carry a caveat.
+ */
+export const circuitClimateSchema = z
+  .object({
+    circuit_slug: slugSchema,
+    basis: z.enum(["station_normals", "modelled_reanalysis"]),
+    reference_period: z.string().regex(/^\d{4}-\d{4}$/),
+    station: z
+      .object({
+        id: nonEmpty,
+        name: nonEmpty,
+        lat: z.number().min(-90).max(90),
+        lng: z.number().min(-180).max(180),
+        elevation_m: z.number(),
+        /** Distance from the circuit to the station or grid-cell centre. */
+        distance_km: z.number().min(0)
+      })
+      .strict(),
+    /** Fewest complete years behind any month's normal. */
+    min_years_per_month: z.number().int().min(1).max(60),
+    months: z
+      .array(monthClimateSchema)
+      .length(12)
+      .refine(
+        months => months.every((m, i) => m.month === i + 1),
+        "climate months must run 1 to 12 in order"
+      ),
+    caveat: nonEmpty.optional(),
+    ...provenanceShape
+  })
+  .strict()
+  .superRefine(reviewNotBeforeVerified)
+  .superRefine((record, ctx) => {
+    if (record.basis === "modelled_reanalysis" && record.caveat === undefined) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["caveat"],
+        message: "modelled climate must carry a caveat"
+      })
+    }
+  })
+
+export type CircuitClimate = z.infer<typeof circuitClimateSchema>
+
+const circuitNoteTopics = [
+  "terrain",
+  "walking",
+  "shade_and_shelter",
+  "signal",
+  "other"
+] as const
+
+/**
+ * What an official circuit or promoter page says about getting in and around:
+ * an optional dated bag policy plus short sourced notes. A circuit with no
+ * verifiable official bag policy has no `bag_policy`; the gap is reported by
+ * the packing coverage list, never filled by guesswork.
+ */
+export const circuitNoteSchema = z
+  .object({
+    circuit_slug: slugSchema,
+    bag_policy: z
+      .object({
+        /** The event and edition the published rules apply to. */
+        event_scope: nonEmpty,
+        /** Year of the edition the page covers, when it says. */
+        edition_year: z.number().int().min(2015).max(2100).nullable(),
+        size_limit: bagSizeLimitSchema,
+        /** Bag rules that are not a three-way size limit, in short sentences. */
+        other_rules: z.array(nonEmpty),
+        prohibited_items: z.array(nonEmpty).min(1),
+        allowed_items: z.array(nonEmpty),
+        /** The official page the rules were read on. */
+        source: sourceSchema,
+        /** Day the page was read. */
+        verified_at: isoDateSchema,
+        /** Day the rules must be read again. */
+        review_by: isoDateSchema
+      })
+      .strict()
+      .superRefine(reviewNotBeforeVerified)
+      .optional(),
+    notes: z.array(
+      z
+        .object({
+          topic: z.enum(circuitNoteTopics),
+          text: nonEmpty,
+          source: sourceSchema
+        })
+        .strict()
+    ),
+    ...provenanceShape
+  })
+  .strict()
+  .superRefine(reviewNotBeforeVerified)
+
+export type CircuitNote = z.infer<typeof circuitNoteSchema>
+
+/** One race of the season with the circuit it runs at, for packing and trips. */
+export const raceCalendarEntrySchema = z
+  .object({
+    race_slug: slugSchema,
+    series: z.enum(["f1", "wec", "motogp", "formula-e", "indycar", "nascar"]),
+    event: nonEmpty,
+    circuit_slug: slugSchema,
+    country_code: countryCodeSchema,
+    /** First and last day of the race weekend, `YYYY-MM-DD`. */
+    start: isoDateSchema,
+    end: isoDateSchema,
+    ...provenanceShape
+  })
+  .strict()
+  .superRefine(reviewNotBeforeVerified)
+  .superRefine((entry, ctx) => {
+    if (entry.end < entry.start) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["end"],
+        message: "end must not be earlier than start"
+      })
+    }
+  })
+
+export type RaceCalendarEntry = z.infer<typeof raceCalendarEntrySchema>
+
+/** The universal base packing list: every race trip starts from it. */
+export const universalPackingListSchema = z
+  .object({
+    id: slugSchema,
+    items: z.array(packingItemSchema).min(1),
+    ...provenanceShape
+  })
+  .strict()
+  .superRefine(reviewNotBeforeVerified)
+
+export type UniversalPackingList = z.infer<typeof universalPackingListSchema>
+
 /** Everything one companion data file may export. */
 export const companionDatasetSchema = z
   .object({
@@ -495,7 +647,11 @@ export const companionDatasetSchema = z
     circuits: z.array(circuitSchema),
     practicality_notes: z.array(practicalityNoteSchema),
     packing_lists: z.array(packingListSchema),
-    race_companions: z.array(raceCompanionSchema)
+    race_companions: z.array(raceCompanionSchema),
+    circuit_climates: z.array(circuitClimateSchema),
+    circuit_notes: z.array(circuitNoteSchema),
+    race_calendar: z.array(raceCalendarEntrySchema),
+    universal_packing_lists: z.array(universalPackingListSchema)
   })
   .strict()
 

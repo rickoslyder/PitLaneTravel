@@ -91,6 +91,73 @@ export function parseCompanionDataset(input: unknown): CompanionDataset {
     "country plugs",
     dataset.country_plugs.map(c => c.code)
   )
+  unique(
+    "circuit climate",
+    dataset.circuit_climates.map(c => c.circuit_slug)
+  )
+  unique(
+    "circuit note",
+    dataset.circuit_notes.map(n => n.circuit_slug)
+  )
+  unique(
+    "race calendar entry",
+    dataset.race_calendar.map(r => r.race_slug)
+  )
+  unique(
+    "universal packing list",
+    dataset.universal_packing_lists.map(l => l.id)
+  )
+  const climateSlugs = new Set(
+    dataset.circuit_climates.map(c => c.circuit_slug)
+  )
+  const listedRaces = new Set(
+    dataset.packing_lists.flatMap(l =>
+      l.scope.type === "race" ? [l.scope.race_slug] : []
+    )
+  )
+  for (const note of dataset.circuit_notes) {
+    if (!climateSlugs.has(note.circuit_slug)) {
+      problems.push(`circuit note ${note.circuit_slug} has no climate profile`)
+    }
+  }
+  for (const race of dataset.race_calendar) {
+    if (!climateSlugs.has(race.circuit_slug)) {
+      problems.push(`race ${race.race_slug} has no climate profile`)
+    }
+    if (!countryCodes.has(race.country_code)) {
+      problems.push(
+        `race ${race.race_slug} points at country ${race.country_code} with no record`
+      )
+    }
+    if (!listedRaces.has(race.race_slug)) {
+      problems.push(`race ${race.race_slug} has no packing list`)
+    }
+  }
+  const calendarRaces = new Set(dataset.race_calendar.map(r => r.race_slug))
+  for (const list of dataset.packing_lists) {
+    if (
+      list.scope.type === "race" &&
+      !calendarRaces.has(list.scope.race_slug)
+    ) {
+      problems.push(
+        `packing list ${list.id} points at a race not on the calendar`
+      )
+    }
+  }
+  const spa = dataset.circuits.find(
+    c => c.slug === "circuit-de-spa-francorchamps"
+  )
+  const spaClimate = dataset.circuit_climates.find(
+    c => c.circuit_slug === "circuit-de-spa-francorchamps"
+  )
+  if (
+    spa &&
+    JSON.stringify(spa.climate.months) !== JSON.stringify(spaClimate?.months)
+  ) {
+    problems.push(
+      "circuit de-spa-francorchamps climate differs from its climate profile"
+    )
+  }
   const plugLetters = new Set(dataset.plug_types.map(p => p.letter))
   const plugsByCode = new Map(dataset.country_plugs.map(c => [c.code, c]))
   for (const record of dataset.country_plugs) {

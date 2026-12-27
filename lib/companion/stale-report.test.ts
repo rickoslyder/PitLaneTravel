@@ -117,7 +117,12 @@ describe("repo dataset", () => {
         dataset.circuits.length +
         dataset.practicality_notes.length +
         dataset.packing_lists.length +
-        dataset.race_companions.length
+        dataset.race_companions.length +
+        dataset.circuit_climates.length +
+        dataset.circuit_notes.length +
+        dataset.circuit_notes.filter(n => n.bag_policy).length +
+        dataset.race_calendar.length +
+        dataset.universal_packing_lists.length
     )
     const report = buildStaleReport(refs, "2026-12-24")
     expect(report.summary.overdue).toBe(0)

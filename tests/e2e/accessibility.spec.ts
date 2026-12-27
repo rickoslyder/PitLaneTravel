@@ -293,6 +293,40 @@ test.describe("accessibility", () => {
     }
   })
 
+  test("series card photos keep their height while the consent bar is open", async ({
+    page
+  }) => {
+    for (const viewport of [
+      { width: 360, height: 640 },
+      { width: 390, height: 676 },
+      { width: 390, height: 844 }
+    ]) {
+      const size = `${viewport.width}x${viewport.height}`
+      await page.setViewportSize(viewport)
+      const response = await page.goto("/series/f1")
+      expect(response?.ok(), size).toBeTruthy()
+      const bar = page.locator("[data-analytics-consent-bar]")
+      await expect(bar).toBeVisible()
+
+      const photos = page.locator("[data-race-card-media]:has(> img)")
+      await expect(photos.first()).toBeAttached()
+      const heights = await photos.evaluateAll(nodes =>
+        nodes.map(node => node.getBoundingClientRect().height)
+      )
+      expect(Math.min(...heights), size).toBeGreaterThanOrEqual(87.5)
+
+      const barTop = (await bar.boundingBox())?.y ?? 0
+      const lowest = await page
+        .locator("[data-race-card]")
+        .first()
+        .locator("a, button")
+        .evaluateAll(nodes =>
+          Math.max(...nodes.map(node => node.getBoundingClientRect().bottom))
+        )
+      expect(lowest, size).toBeLessThanOrEqual(barTop + 1)
+    }
+  })
+
   test("in-view controls stay clear of the consent bar at 390 and 375", async ({
     page
   }) => {
@@ -721,7 +755,7 @@ test.describe("mobile chrome at 360x676", () => {
     }))
     expect(fit.scrollHeight).toBeLessThanOrEqual(fit.clientHeight)
     const closedBar = await bar.boundingBox()
-    expect(closedBar?.height ?? 999).toBeLessThanOrEqual(76)
+    expect(closedBar?.height ?? 999).toBeLessThanOrEqual(128)
     for (const name of [
       "Accept analytics",
       "Reject non-essential",

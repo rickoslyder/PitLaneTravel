@@ -118,8 +118,26 @@ function getFeatureIcon(category: string) {
   }
 }
 
+/**
+ * Attributes read by the delegated outbound link tracker
+ * (components/utilities/analytics/outbound-link-tracker.tsx). They carry only
+ * a partner token and the ticket category, never a seller URL or a price.
+ */
+function ticketAnalyticsAttributes(
+  affiliatePartner: string | null,
+  ticketType: string | null | undefined
+) {
+  return {
+    "data-analytics-event": "ticket",
+    "data-analytics-placement": "race_tickets_tab",
+    "data-analytics-partner": affiliatePartner ? "p1_travel" : "official",
+    "data-analytics-ticket-type": ticketType || undefined
+  } as const
+}
+
 function TicketSellerLink({
   ticketId,
+  ticketType,
   label,
   affiliatePartner,
   linkCaption,
@@ -127,6 +145,7 @@ function TicketSellerLink({
   featured = false
 }: {
   ticketId: number
+  ticketType?: string | null
   label: string
   affiliatePartner: string | null
   linkCaption: string
@@ -147,6 +166,7 @@ function TicketSellerLink({
         >
           <a
             href={ticketGoHref(ticketId)}
+            {...ticketAnalyticsAttributes(affiliatePartner, ticketType)}
             data-race-buy={featured ? "tickets" : undefined}
             target="_blank"
             rel={ticketOutboundRel(affiliatePartner)}
@@ -450,6 +470,10 @@ export function TicketCard({
                 >
                   <a
                     href={checkedListing.sellerUrl}
+                    {...ticketAnalyticsAttributes(
+                      checkedListingAffiliate,
+                      ticket.ticketType
+                    )}
                     data-race-buy={
                       featured && !checkedSoldOut ? "tickets" : undefined
                     }
@@ -483,6 +507,7 @@ export function TicketCard({
             <div className="mt-4">
               <TicketSellerLink
                 ticketId={ticket.id}
+                ticketType={ticket.ticketType}
                 label={buyLabel}
                 affiliatePartner={affiliatePartner}
                 linkCaption={linkCaption}
@@ -506,6 +531,7 @@ export function TicketCard({
               {showOfficialLink ? (
                 <TicketSellerLink
                   ticketId={ticket.id}
+                  ticketType={ticket.ticketType}
                   label={notOnSaleOfficialLinkLabel(ticket.resellerUrl)}
                   affiliatePartner={affiliatePartner}
                   linkCaption={linkCaption}

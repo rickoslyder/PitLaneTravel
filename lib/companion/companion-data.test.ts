@@ -2,6 +2,7 @@ import { existsSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { rawCompanionDataset } from "@/data/companion"
+import * as companionSources from "@/data/companion/sources"
 import {
   getCompanionCircuit,
   getCompanionCountry,
@@ -43,7 +44,11 @@ describe("companion data files (the CI gate)", () => {
       ...dataset.circuits,
       ...dataset.practicality_notes,
       ...dataset.packing_lists,
-      ...dataset.race_companions
+      ...dataset.race_companions,
+      ...dataset.circuit_climates,
+      ...dataset.circuit_notes,
+      ...dataset.race_calendar,
+      ...dataset.universal_packing_lists
     ]
     expect(factual.length).toBeGreaterThan(0)
     for (const record of factual) {
@@ -57,7 +62,10 @@ describe("companion data files (the CI gate)", () => {
       expect(isRealIsoDate(record.review_by)).toBe(true)
       expect(record.review_by >= record.verified_at).toBe(true)
     }
-    expect(listCompanionRecords(dataset)).toHaveLength(factual.length)
+    const bagPolicies = dataset.circuit_notes.filter(n => n.bag_policy).length
+    expect(listCompanionRecords(dataset)).toHaveLength(
+      factual.length + bagPolicies
+    )
   })
 
   it("keeps public copy free of internal references", () => {
@@ -126,6 +134,16 @@ describe("reference country and circuit", () => {
       ok: false,
       error: { _tag: "CompanionNotFoundError" }
     })
+  })
+})
+
+describe("reader-facing source copy", () => {
+  it("names no internal table or column", () => {
+    for (const source of Object.values(companionSources)) {
+      expect(`${source.publisher} ${source.licence}`).not.toMatch(
+        /world_plugs|\btable\b/i
+      )
+    }
   })
 })
 

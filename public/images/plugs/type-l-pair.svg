@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 99.5 54" width="320" height="173.67" class="plug-diagram" data-plug-type="L" data-plug-view="pair" role="img" aria-labelledby="l-pair-title l-pair-desc"><title id="l-pair-title">Type L socket and CEI 23-50 10 A plug side by side at the same scale</title>
+<desc id="l-pair-desc">Left: Type L socket with three round holes in a row, the middle one ringed in copper. Right: the pin face of a Type L plug, a flat hexagonal body 35.5 by 17 mm with three round pins 4 mm across in a line 19 mm apart, the middle one copper for earth, lining up with the holes. A dashed copper guide marks the shared pin row.</desc>
+<style>/* Theming (see SPEC.md): light by default; dark on OS preference or under .dark / [data-theme=dark]; .light beats the OS. */
+.plug-diagram{--plug-plate:#FCFBF8;--plug-recess:#EAE3D7;--plug-stroke:#1C1916;--plug-muted:#6B6258;--plug-hole:#1C1916;--plug-accent:#8B5A2E;--plug-ring:var(--plug-muted)}
+@media (prefers-color-scheme:dark){.plug-diagram:not(.light *,[data-theme=light] *,.light,[data-theme=light]){--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}}
+.dark .plug-diagram,[data-theme=dark] .plug-diagram,.plug-diagram.dark,.plug-diagram[data-theme=dark]{--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}</style>
+<g id="l-pair-guides"><path d="M0.6 27H98.9" fill="none" stroke="var(--plug-accent)" stroke-opacity="0.55" stroke-width="0.38" stroke-dasharray="2.2 1.5"/></g>
+<g id="l-pair-socket" transform="translate(27 27)"><g id="l-pair-socket-plate"><rect x="-25" y="-25" width="50" height="50" rx="5" fill="var(--plug-plate)" stroke="var(--plug-stroke)" stroke-width="0.76"/>
+<rect x="-22.84" y="-22.84" width="45.68" height="45.68" rx="2.84" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.38"/></g>
+<g id="l-pair-socket-apertures"><g id="l-pair-socket-ap-n" data-contact="N" data-role="neutral"><circle cx="-9.5" cy="0" r="2.63" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="-9.5" cy="0" r="2.25" fill="var(--plug-hole)"/>
+<path d="M-7.71 0.65A1.91 1.91 0 0 1 -8.85 1.79" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="l-pair-socket-ap-e" data-contact="E" data-role="earth"><circle cx="0" cy="0" r="2.63" fill="var(--plug-accent)" fill-opacity="0.6"/>
+<circle cx="0" cy="0" r="2.25" fill="var(--plug-hole)"/>
+<path d="M1.79 0.65A1.91 1.91 0 0 1 0.65 1.79" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="l-pair-socket-ap-l" data-contact="L" data-role="line"><circle cx="9.5" cy="0" r="2.63" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="9.5" cy="0" r="2.25" fill="var(--plug-hole)"/>
+<path d="M11.29 0.65A1.91 1.91 0 0 1 10.15 1.79" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g id="l-pair-plug" transform="translate(79.75 27)"><g id="l-pair-plug-body"><path d="M-17.75 0L-9.25 -8.5L9.25 -8.5L17.75 0L9.25 8.5L-9.25 8.5Z" fill="var(--plug-recess)" stroke="var(--plug-stroke)" stroke-width="0.76"/>
+<path d="M-14.7 0L-8.36 -6.34L8.36 -6.34L14.7 0L8.36 6.34L-8.36 6.34Z" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.38"/></g>
+<g id="l-pair-plug-pins"><circle cx="-9.5" cy="0" r="2" fill="var(--plug-stroke)" data-contact="L" data-role="line"/>
+<circle cx="0" cy="0" r="2" fill="var(--plug-accent)" data-contact="E" data-role="earth"/>
+<circle cx="9.5" cy="0" r="2" fill="var(--plug-stroke)" data-contact="N" data-role="neutral"/></g></g></svg>

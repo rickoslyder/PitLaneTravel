@@ -11,7 +11,8 @@ export const COMPANION_ERROR_TAGS = [
   "CompanionNotFoundError",
   "CompanionUnresolvedCountryError",
   "CompanionStaleRecordError",
-  "CompanionBridgeError"
+  "CompanionBridgeError",
+  "CompanionFeedUnavailableError"
 ] as const
 
 export type CompanionErrorTag = (typeof COMPANION_ERROR_TAGS)[number]
@@ -66,6 +67,26 @@ export const companionErrors = {
       "This travel information is waiting for a fresh check.",
       "Confirm the details with the official source before you travel.",
       `${subject} passed review_by ${reviewBy}`
+    ),
+  /** A currency code the exchange-rate feed does not cover. */
+  unsupportedCurrency: (code: string): CompanionError =>
+    make(
+      "CompanionNotFoundError",
+      "We do not cover that currency yet.",
+      "Choose a currency from the list, or check the rate with your bank or card provider.",
+      `currency not supported: ${JSON.stringify(code)}`
+    ),
+  /**
+   * A live feed (weather or exchange rates) could not be read, or its data is
+   * too old to show. Pages hide the panel or show this message; they never
+   * show an unlabelled guess.
+   */
+  feedUnavailable: (feed: string, detail: string): CompanionError =>
+    make(
+      "CompanionFeedUnavailableError",
+      "We could not load this live information right now.",
+      "Check the official source or your provider before you travel, then try again later.",
+      `${feed}: ${detail}`
     ),
   bridge: (subject: string, detail: string): CompanionError =>
     make(

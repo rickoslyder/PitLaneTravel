@@ -800,7 +800,25 @@ test("/races in dark mode computes every dark brand token, before and after the 
     brandText: "#d9a273",
     brandTint: "#2a2622"
   })
-  await page.waitForLoadState("networkidle")
+  // Wait for the deferred /races stylesheets, not networkidle.
+  await expect
+    .poll(async () =>
+      page.evaluate(() => {
+        const sheets = [
+          ...document.querySelectorAll('link[rel="stylesheet"]')
+        ].filter((link): link is HTMLLinkElement => {
+          if (!(link instanceof HTMLLinkElement)) return false
+          return (link.getAttribute("href") || "").includes("/_next/static/css/")
+        })
+        if (sheets.length === 0) return false
+        const loaded = sheets.every(link => Boolean(link.sheet))
+        const applied = sheets.some(
+          link => link.media === "all" || link.media === ""
+        )
+        return loaded && applied
+      })
+    )
+    .toBe(true)
   expect(await brandTokens()).toEqual({
     dark: true,
     brand: "#d9a273",

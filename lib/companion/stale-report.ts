@@ -11,6 +11,11 @@ export type CompanionRecordKind =
   | "practicality_note"
   | "packing_list"
   | "race_companion"
+  | "circuit_climate"
+  | "circuit_note"
+  | "bag_policy"
+  | "race_calendar"
+  | "universal_packing_list"
 
 export type CompanionRecordRef = {
   kind: CompanionRecordKind
@@ -73,6 +78,37 @@ export function listCompanionRecords(
     refs.push({
       kind: "race_companion",
       id: record.race_slug,
+      ...dates(record)
+    })
+  }
+  for (const record of dataset.circuit_climates) {
+    refs.push({
+      kind: "circuit_climate",
+      id: record.circuit_slug,
+      ...dates(record)
+    })
+  }
+  for (const record of dataset.circuit_notes) {
+    refs.push({
+      kind: "circuit_note",
+      id: record.circuit_slug,
+      ...dates(record)
+    })
+    if (record.bag_policy) {
+      refs.push({
+        kind: "bag_policy",
+        id: record.circuit_slug,
+        ...dates(record.bag_policy)
+      })
+    }
+  }
+  for (const record of dataset.race_calendar) {
+    refs.push({ kind: "race_calendar", id: record.race_slug, ...dates(record) })
+  }
+  for (const record of dataset.universal_packing_lists) {
+    refs.push({
+      kind: "universal_packing_list",
+      id: record.id,
       ...dates(record)
     })
   }

@@ -13,7 +13,8 @@ describe("companion errors", () => {
     companionErrors.notFound("circuit", "nowhere"),
     companionErrors.unresolvedCountry("Narnia"),
     companionErrors.staleRecord("country BE", "2027-01-01"),
-    companionErrors.bridge("world_plugs BE", "unparseable voltage")
+    companionErrors.bridge("world_plugs BE", "unparseable voltage"),
+    companionErrors.feedUnavailable("weather", "connection refused")
   ]
 
   it("covers every tag exactly once", () => {

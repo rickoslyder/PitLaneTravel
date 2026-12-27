@@ -48,8 +48,7 @@
 
 .hp-hero-scrim {
   pointer-events: none;
-  background:
-    linear-gradient(
+  background: linear-gradient(
       90deg,
       rgb(20 17 14 / 0.84) 0,
       rgb(20 17 14 / 0.8) 34%,
@@ -64,8 +63,7 @@
    dark left scrim further right to keep the lead at 4.5:1 or better. */
 @media (min-width: 640px) and (max-width: 1023px) {
   .hp-hero-scrim {
-    background:
-      linear-gradient(
+    background: linear-gradient(
         90deg,
         rgb(20 17 14 / 0.84) 0,
         rgb(20 17 14 / 0.8) 40%,
@@ -129,6 +127,8 @@
   color: #fff;
 }
 
+/* Next race: a compact metadata card, smaller and quieter than the lead line
+   above it. The empty loading placeholder shares the box but draws nothing. */
 .hp-next {
   display: flex;
   flex-wrap: wrap;
@@ -137,14 +137,32 @@
   width: fit-content;
   max-width: 100%;
   min-height: 44px;
-  margin-top: 0.875rem;
-  font-size: 0.9375rem;
+  margin-top: 1rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 0.8125rem;
   font-weight: 500;
+  line-height: 1.25rem;
   color: #fff;
 }
 
+a.hp-next {
+  border-color: rgb(255 255 255 / 0.24);
+  background: rgb(20 17 14 / 0.62);
+}
+
 .hp-next-label {
+  margin-right: 0.25rem;
+  font-size: 0.6875rem;
   font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d9a273;
+}
+
+.hp-next-name {
+  font-weight: 600;
 }
 
 /* The date, the separator before the status and the status stay on one line. */
@@ -156,6 +174,10 @@
 }
 
 a.hp-next:hover {
+  border-color: rgb(255 255 255 / 0.6);
+}
+
+a.hp-next:hover .hp-next-name {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -195,16 +217,14 @@ a.hp-next:focus-visible,
   margin-top: 1.375rem;
 }
 
-.hp-hero-body .hp-hero-credit {
-  position: absolute;
-  right: max(24px, calc((100% - 1232px) / 2));
-  bottom: 16px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgb(20 17 14 / 0.78);
-  color: #fff;
-  font-size: 11px;
-  line-height: 1.4;
+/* The one primary action: brand copper. Compare stays outlined. */
+.hp-hero-actions .hp-hero-primary {
+  background: var(--brand);
+  color: var(--brand-foreground);
+}
+
+.hp-hero-actions .hp-hero-primary:hover {
+  background: var(--brand-hover);
 }
 
 @media (max-width: 639px) {
@@ -262,12 +282,27 @@ a.hp-next:focus-visible,
   }
 
   .hp-next {
-    margin-top: 0.25rem;
-    color: var(--rg-ink);
+    width: 100%;
+    min-height: 58px;
+    margin-top: 0.875rem;
+    color: var(--rg-muted);
+  }
+
+  a.hp-next {
+    border-color: var(--rg-rule);
+    background: var(--rg-panel);
+  }
+
+  a.hp-next:hover {
+    border-color: var(--rg-copper);
   }
 
   .hp-next-label {
     color: var(--rg-copper);
+  }
+
+  .hp-next-name {
+    color: var(--rg-ink);
   }
 
   /* The detail group takes its own line, so the separator that joined it to
@@ -289,16 +324,11 @@ a.hp-next:focus-visible,
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin-top: 0.5rem;
+    margin-top: 0.75rem;
   }
 
   .hp-hero-actions .rg-btn {
     padding-inline: 0.5rem;
-  }
-
-  .hp-hero-actions .hp-hero-primary {
-    background: var(--rg-ink);
-    color: var(--rg-paper);
   }
 
   .hp-hero-actions .hp-hero-secondary {
@@ -306,13 +336,18 @@ a.hp-next:focus-visible,
     background: transparent;
     color: var(--rg-ink);
   }
+}
 
-  .hp-hero-body .hp-hero-credit {
-    position: static;
-    margin-top: 0.5rem;
-    padding: 0;
-    background: none;
-    color: var(--rg-muted);
+/* Under 360px the date and status cannot share a line inside the card, so
+   they wrap, without the separators and arrow that could be left dangling. */
+@media (max-width: 359px) {
+  .hp-next-detail {
+    flex-wrap: wrap;
+    column-gap: 0.75rem;
+  }
+
+  .hp-next-detail > [aria-hidden="true"] {
+    display: none;
   }
 }
 
