@@ -30,7 +30,7 @@ const SOURCE =
 const text = (html: string) => html.replace(/<[^>]+>/g, "")
 
 function creditText(html: string): string {
-  const match = /data-night-hero-credit="">(.*?)<\/p>/.exec(html)
+  const match = /data-night-hero-credit="".*?<p>(.*?)<\/p>/.exec(html)
   return text(match?.[1] ?? "")
 }
 

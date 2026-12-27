@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { SectionHead } from "@/components/home/section-head"
@@ -55,26 +56,27 @@ export function CircuitsFeature({
                     <span className="hp-plate-name">{circuit.name}</span>
                   </div>
                 )}
+                {circuit.photo ? (
+                  <PhotoAttribution>
+                    <p>
+                      Photo:{" "}
+                      <a href={circuit.photo.sourceUrl}>
+                        {circuit.photo.author}
+                      </a>
+                      ,{" "}
+                      <a href={circuit.photo.licenceUrl} rel="license">
+                        {circuit.photo.licence}
+                      </a>{" "}
+                      (cropped), via{" "}
+                      <a href={circuit.photo.sourceUrl}>Wikimedia Commons</a>
+                    </p>
+                  </PhotoAttribution>
+                ) : null}
               </div>
               <div className="hp-circuit-text">
                 <p className="rg-eyebrow">{circuit.location}</p>
                 <h3 className="rg-h3">{circuit.name}</h3>
                 <p className="hp-circuit-desc">{circuit.description}</p>
-                {circuit.photo ? (
-                  <p className="rg-credit">
-                    Photo:{" "}
-                    <a href={circuit.photo.sourceUrl}>{circuit.photo.author}</a>
-                    ,{" "}
-                    <a href={circuit.photo.licenceUrl} rel="license">
-                      {circuit.photo.licence}
-                    </a>{" "}
-                    (cropped)
-                    <span className="hp-credit-source">
-                      , via{" "}
-                      <a href={circuit.photo.sourceUrl}>Wikimedia Commons</a>
-                    </span>
-                  </p>
-                ) : null}
               </div>
               <dl className="hp-facts">
                 {circuit.facts.map(fact => (

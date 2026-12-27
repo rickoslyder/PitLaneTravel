@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import { Fragment, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
@@ -122,10 +123,6 @@ function Subsection({
   )
 }
 
-function CreditLine({ photo }: { photo: CircuitHubPhoto }) {
-  return <span dangerouslySetInnerHTML={{ __html: photo.creditHtml }} />
-}
-
 /** A licensed photograph with its credit. Only the hero loads eagerly. */
 function HubPhoto({
   photo,
@@ -142,25 +139,25 @@ function HubPhoto({
 }) {
   return (
     <figure className={cn("min-w-0", className)}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files with their own srcset */}
-      <img
-        src={photo.src}
-        srcSet={photo.srcSet}
-        sizes={sizes}
-        width={photo.width}
-        height={photo.height}
-        alt={photo.alt}
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : undefined}
-        decoding="async"
-        className={cn("h-auto w-full rounded-lg", imageClassName)}
-      />
-      <figcaption className="attribution pt-1">
-        {photo.caption ? (
-          <span className="block pb-0.5">{photo.caption}</span>
-        ) : null}
-        <CreditLine photo={photo} />
-      </figcaption>
+      <div className="relative">
+        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files with their own srcset */}
+        <img
+          src={photo.src}
+          srcSet={photo.srcSet}
+          sizes={sizes}
+          width={photo.width}
+          height={photo.height}
+          alt={photo.alt}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
+          decoding="async"
+          className={cn("h-auto w-full rounded-lg", imageClassName)}
+        />
+        <PhotoAttribution html={photo.creditHtml} />
+      </div>
+      {photo.caption ? (
+        <figcaption className="attribution pt-1">{photo.caption}</figcaption>
+      ) : null}
     </figure>
   )
 }
@@ -178,23 +175,25 @@ function ArtDirectedHero({
 }) {
   return (
     <figure className="min-w-0">
-      <picture>
-        <source media="(max-width: 767px)" srcSet={mobilePhoto.src} />
-        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP crops */}
-        <img
-          src={photo.src}
-          srcSet={photo.srcSet}
-          sizes="(min-width: 1024px) 720px, 100vw"
-          alt={photo.alt}
-          fetchPriority="high"
-          decoding="async"
-          className="w-full object-cover"
-        />
-      </picture>
-      <figcaption className="attribution pt-1">
-        {photo.caption ? <span className="block">{photo.caption}</span> : null}
-        <CreditLine photo={photo} />
-      </figcaption>
+      <div className="relative">
+        <picture>
+          <source media="(max-width: 767px)" srcSet={mobilePhoto.src} />
+          {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP crops */}
+          <img
+            src={photo.src}
+            srcSet={photo.srcSet}
+            sizes="(min-width: 1024px) 720px, 100vw"
+            alt={photo.alt}
+            fetchPriority="high"
+            decoding="async"
+            className="w-full object-cover"
+          />
+        </picture>
+        <PhotoAttribution html={photo.creditHtml} />
+      </div>
+      {photo.caption ? (
+        <figcaption className="attribution pt-1">{photo.caption}</figcaption>
+      ) : null}
     </figure>
   )
 }
@@ -560,7 +559,7 @@ function HeroMedia({
   if (image) {
     return (
       <div className="ch-hero-media">
-        <figure>
+        <figure className="relative">
           <Image
             src={image.src}
             alt={image.alt}
@@ -570,9 +569,7 @@ function HeroMedia({
             priority
             className="w-full object-cover"
           />
-          <figcaption>
-            <RacePhotoCredit credit={image.credit} />
-          </figcaption>
+          <RacePhotoCredit credit={image.credit} />
         </figure>
       </div>
     )
@@ -661,9 +658,7 @@ function Hero({
         <div className="ch-hero-night" data-night-hero="">
           <NightHeroImage photo={night} />
           <HeroHeading hub={hub} onPhoto />
-          <div className="relative mt-2 px-3 md:px-7">
-            <NightHeroCredit photo={night} />
-          </div>
+          <NightHeroCredit photo={night} />
         </div>
         <div className="ch-hero-card">{next}</div>
       </section>
@@ -1177,7 +1172,7 @@ function Sources({ hub }: { hub: CircuitHub }) {
           <ul className="attribution space-y-2">
             {hub.photoCredits.map(photo => (
               <li key={photo.src} className="break-words">
-                <CreditLine photo={photo} />
+                <span dangerouslySetInnerHTML={{ __html: photo.creditHtml }} />
               </li>
             ))}
           </ul>

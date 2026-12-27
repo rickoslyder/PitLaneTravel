@@ -7,7 +7,7 @@ import {
   OpenStreetMapDataCredit,
   TrackMapCredit
 } from "@/components/maps/track-map-figure"
-import { RacePhotoCredit } from "@/components/races/race-photo-credit"
+import { ImageCreditPill } from "@/components/image-credits/image-credit-pill"
 import { seatViewsForCircuit } from "@/data/seat-views"
 import { TRACK_MAPS } from "@/data/track-maps"
 import { IMAGE_CREDIT_PHOTOS, imageCreditMaps } from "@/lib/image-credits"
@@ -76,7 +76,7 @@ export default function ImageCreditsPage() {
                   className="object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 z-10">
-                  <RacePhotoCredit credit={raceCardPhotoCredit(photo)} />
+                  <ImageCreditPill credit={raceCardPhotoCredit(photo)} />
                 </div>
               </div>
               <figcaption className="px-3 py-2">

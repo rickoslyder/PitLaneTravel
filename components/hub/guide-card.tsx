@@ -22,8 +22,9 @@ export function GuideCard({
   return (
     <article className="bg-card flex w-full flex-col overflow-hidden rounded-xl border">
       {photo ? (
-        <div className="bg-muted aspect-[16/9] overflow-hidden">
+        <div className="bg-muted relative aspect-[16/9] overflow-hidden">
           <HubPhotoImage photo={photo} sizes={sizes} />
+          <HubPhotoCredit photo={photo} />
         </div>
       ) : (
         <div aria-hidden className="bg-foreground h-1.5 w-full" />
@@ -48,7 +49,6 @@ export function GuideCard({
           <span aria-hidden="true"> · </span>
           {guide.readingMinutes} min read
         </p>
-        {photo ? <HubPhotoCredit photo={photo} /> : null}
       </div>
     </article>
   )

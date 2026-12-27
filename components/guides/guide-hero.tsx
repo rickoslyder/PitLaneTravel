@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import Image from "next/image"
 import Link from "next/link"
 import { guideFigureCopy } from "@/components/guides/guide-figures"
@@ -110,7 +111,7 @@ function creditLink(href: string, text: string) {
   return `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${text}</a>`
 }
 
-/** One line crediting every photograph in the grid, in card order. */
+/** One line crediting the photographs of these cards, in card order. */
 export function venueGridCreditHtml(venues: readonly GuideHeroVenueCard[]) {
   const items: string[] = []
   const seen = new Set<string>()
@@ -132,7 +133,8 @@ export function venueGridCreditHtml(venues: readonly GuideHeroVenueCard[]) {
     viaCommons ? "via Wikimedia Commons" : "file pages linked",
     cropped ? "cropped and resized" : "resized"
   ].join(", ")
-  return `Photos: ${items.join(" · ")}, ${tail}.`
+  const lead = items.length === 1 ? "Photo" : "Photos"
+  return `${lead}: ${items.join(" · ")}, ${tail}.`
 }
 
 function VenuePhoto({
@@ -153,14 +155,11 @@ function VenuePhoto({
           sizes="(min-width: 1024px) 46rem, 100vw"
           style={{ objectFit: "cover" }}
         />
+        <PhotoAttribution html={photo.creditHtml} />
       </div>
-      {caption || photo.creditHtml ? (
+      {caption ? (
         <figcaption className="guide-hero-photo-caption">
-          {caption ? <span>{caption}</span> : null}
-          <span
-            className="attribution"
-            dangerouslySetInnerHTML={{ __html: photo.creditHtml }}
-          />
+          <span>{caption}</span>
         </figcaption>
       ) : null}
     </figure>
@@ -185,6 +184,7 @@ function VenueCard({ venue }: { venue: GuideHeroVenueCard }) {
           sizes="(min-width: 1280px) 24rem, (min-width: 768px) 18rem, 68vw"
           style={{ objectFit: "cover" }}
         />
+        <PhotoAttribution html={venueGridCreditHtml([venue])} />
       </div>
       <div className="guide-venue-body">
         {venue.eyebrow ? (
@@ -225,13 +225,11 @@ function VenueGrid({
           <VenueCard key={venue.title} venue={venue} />
         ))}
       </ul>
-      <figcaption className="guide-hero-venues-caption">
-        {caption ? <p className="guide-caption">{caption}</p> : null}
-        <p
-          className="attribution"
-          dangerouslySetInnerHTML={{ __html: venueGridCreditHtml(venues) }}
-        />
-      </figcaption>
+      {caption ? (
+        <figcaption className="guide-hero-venues-caption">
+          <p className="guide-caption">{caption}</p>
+        </figcaption>
+      ) : null}
     </figure>
   )
 }

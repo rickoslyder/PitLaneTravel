@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import Image from "next/image"
 import { Check, Info, X } from "lucide-react"
 import { GuideCallout } from "@/components/guides/guide-callout"
@@ -40,11 +41,8 @@ function CardPhoto({ card }: { card: GuideCard }) {
           fill
           sizes="(min-width: 1024px) 320px, (min-width: 768px) 33vw, 100vw"
         />
+        <PhotoAttribution html={photo.creditHtml} />
       </div>
-      <figcaption
-        className="attribution guide-card-credit"
-        dangerouslySetInnerHTML={{ __html: photo.creditHtml }}
-      />
     </figure>
   )
 }

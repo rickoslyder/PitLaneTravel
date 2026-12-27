@@ -122,9 +122,7 @@ function CircuitCard({
             </ul>
           ) : null}
           {photo ? (
-            <div className="ci-credit">
-              <RacePhotoCredit credit={photo.credit} />
-            </div>
+            <RacePhotoCredit credit={photo.credit} />
           ) : trackMap ? (
             <div className="ci-credit" data-kind="track">
               <TrackMapCredit map={trackMap} />

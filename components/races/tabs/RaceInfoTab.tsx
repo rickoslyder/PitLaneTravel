@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import {
   CappedItems,
   MoreDisclosure
@@ -199,35 +200,38 @@ function InfoImage({ image }: { image: RaceInfoFillImage }) {
       data-info-image=""
       className="border-border bg-card min-w-0 overflow-hidden rounded-lg border"
     >
-      {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP with its own srcset */}
-      <img
-        src={image.src}
-        srcSet={image.srcSet}
-        sizes="(min-width: 1024px) 520px, 100vw"
-        width={image.width}
-        height={image.height}
-        alt={image.alt}
-        loading="lazy"
-        decoding="async"
-        className="h-auto w-full"
-      />
-      {image.caption || image.credit ? (
+      <div className="relative">
+        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP with its own srcset */}
+        <img
+          src={image.src}
+          srcSet={image.srcSet}
+          sizes="(min-width: 1024px) 520px, 100vw"
+          width={image.width}
+          height={image.height}
+          alt={image.alt}
+          loading="lazy"
+          decoding="async"
+          className="h-auto w-full"
+        />
+        {image.credit ? (
+          <PhotoAttribution>
+            {image.sourcePageUrl ? (
+              <a
+                href={image.sourcePageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {image.credit}
+              </a>
+            ) : (
+              image.credit
+            )}
+          </PhotoAttribution>
+        ) : null}
+      </div>
+      {image.caption ? (
         <figcaption className="attribution border-border border-t px-3 py-2">
-          {image.caption ? (
-            <span className="block pb-0.5">{image.caption}</span>
-          ) : null}
-          {image.credit && image.sourcePageUrl ? (
-            <a
-              href={image.sourcePageUrl}
-              className="underline underline-offset-2"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {image.credit}
-            </a>
-          ) : (
-            image.credit
-          )}
+          {image.caption}
         </figcaption>
       ) : null}
     </figure>

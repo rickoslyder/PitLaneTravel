@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import type { LicensedHubPhoto } from "@/lib/travel-hub-photos"
 import { cn } from "@/lib/utils"
 
@@ -6,14 +7,12 @@ export function CreditedPhoto({
   photo,
   className,
   imageClassName,
-  priority = false,
-  hideCaption = false
+  priority = false
 }: {
   photo: LicensedHubPhoto
   className?: string
   imageClassName?: string
   priority?: boolean
-  hideCaption?: boolean
 }) {
   return (
     <figure className={cn("min-w-0", className)}>
@@ -27,13 +26,8 @@ export function CreditedPhoto({
           priority={priority}
           className={cn("size-full object-cover", imageClassName)}
         />
+        <PhotoAttribution html={photo.creditHtml} />
       </div>
-      {hideCaption ? null : (
-        <figcaption
-          className="text-muted-foreground text-small mt-1.5 leading-5"
-          dangerouslySetInnerHTML={{ __html: photo.creditHtml }}
-        />
-      )}
     </figure>
   )
 }

@@ -274,6 +274,30 @@ describe("circuit index cards", () => {
     expect(card("tt-circuit-assen")).not.toContain("motogp-leaders")
   })
 
+  it("writes the map data credit on a card that draws the track", () => {
+    onTestFinished(() => {
+      unpicturedCircuits.clear()
+    })
+    unpicturedCircuits.add("tt-circuit-assen")
+    const drawn = renderToStaticMarkup(
+      createElement(CircuitIndexList, {
+        entries,
+        seriesEntries: entries,
+        cards: circuitIndexCards(hubs, [], NOW)
+      })
+    )
+    const assenCard =
+      drawn
+        .split("<article")
+        .find(part => part.includes('data-circuit-card="tt-circuit-assen"')) ??
+      ""
+    expect(assenCard).toContain("TT Circuit Assen track map")
+    expect(assenCard).toContain('class="ci-credit" data-kind="track"')
+    expect(assenCard).toContain("data-track-map-credit")
+    expect(assenCard).toContain("OpenStreetMap")
+    expect(assenCard).not.toContain("data-photo-attribution")
+  })
+
   it("has an official calendar for every series on the site", () => {
     expect(SERIES.length).toBeGreaterThan(0)
     for (const series of SERIES) {

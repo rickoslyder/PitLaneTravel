@@ -1,5 +1,6 @@
 /** Pieces shared by the two IndyCar guide templates. */
 
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
 import {
   GuideHeroVisual,
@@ -92,28 +93,30 @@ export function PhotoSlot({
   return (
     <figure className={`icg-photo ${className}`}>
       {photo ? (
-        // Plain img: a small, already sized WebP served from this site.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={photo.src}
-          alt={photo.alt}
-          width={photo.width}
-          height={photo.height}
-          loading="lazy"
-          decoding="async"
-          style={{ aspectRatio: ratio }}
-        />
+        <div className="relative">
+          {/* Plain img: a small, already sized WebP served from this site. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            width={photo.width}
+            height={photo.height}
+            loading="lazy"
+            decoding="async"
+            style={{ aspectRatio: ratio }}
+          />
+          <PhotoAttribution>
+            <p>
+              <PhotoCreditLine photo={photo} />
+            </p>
+          </PhotoAttribution>
+        </div>
       ) : (
         <IndyCarVenueArt venue={GUIDE_VENUE} shape="photo" />
       )}
-      {photo || caption ? (
+      {caption ? (
         <figcaption>
-          {caption ? <p className="text-sm">{caption}</p> : null}
-          {photo ? (
-            <p className="attribution">
-              <PhotoCreditLine photo={photo} />
-            </p>
-          ) : null}
+          <p className="text-sm">{caption}</p>
         </figcaption>
       ) : null}
     </figure>
@@ -150,11 +153,8 @@ export function RaceCardPhoto({ circuitSlug }: { circuitSlug: string }) {
           sizes="(min-width: 1024px) 36rem, 100vw"
           style={{ objectFit: "cover" }}
         />
+        <PhotoAttribution html={photo.creditHtml} />
       </div>
-      <figcaption
-        className="attribution"
-        dangerouslySetInnerHTML={{ __html: photo.creditHtml }}
-      />
     </figure>
   )
 }

@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import Image from "next/image"
 import type { HubPhoto } from "@/lib/hub-photos"
 import { cn } from "@/lib/utils"
@@ -5,48 +6,43 @@ import { cn } from "@/lib/utils"
 const linkClass = "underline underline-offset-2"
 
 /**
- * The site's credit line, kept small: "Photo: author, licence, via source".
- * Every link goes to the file page or the licence text.
+ * The site's credit, behind the "i" button: "Photo: author, licence, via
+ * source". Every link goes to the file page or the licence text. Place it
+ * inside a `relative` box around the photograph.
  */
-export function HubPhotoCredit({
-  photo,
-  className
-}: {
-  photo: HubPhoto
-  className?: string
-}) {
+export function HubPhotoCredit({ photo }: { photo: HubPhoto }) {
   return (
-    <p
-      className={cn("text-muted-foreground text-small leading-snug", className)}
-    >
-      Photo:{" "}
-      <a
-        href={photo.sourceUrl}
-        className={linkClass}
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        {photo.author}
-      </a>
-      ,{" "}
-      <a
-        href={photo.licenceUrl}
-        className={linkClass}
-        rel="license noopener noreferrer"
-        target="_blank"
-      >
-        {photo.licence}
-      </a>
-      , via{" "}
-      <a
-        href={photo.sourceUrl}
-        className={linkClass}
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        {photo.sourceName}
-      </a>
-    </p>
+    <PhotoAttribution>
+      <p>
+        Photo:{" "}
+        <a
+          href={photo.sourceUrl}
+          className={linkClass}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {photo.author}
+        </a>
+        ,{" "}
+        <a
+          href={photo.licenceUrl}
+          className={linkClass}
+          rel="license noopener noreferrer"
+          target="_blank"
+        >
+          {photo.licence}
+        </a>
+        , via{" "}
+        <a
+          href={photo.sourceUrl}
+          className={linkClass}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {photo.sourceName}
+        </a>
+      </p>
+    </PhotoAttribution>
   )
 }
 
@@ -75,7 +71,7 @@ export function HubPhotoImage({
   )
 }
 
-/** A photograph with its credit directly under it. */
+/** A photograph with its credit button, and its caption under it. */
 export function HubPhotoFigure({
   photo,
   sizes,
@@ -95,18 +91,18 @@ export function HubPhotoFigure({
     <figure className={cn("space-y-1.5", className)}>
       <div
         className={cn(
-          "bg-muted aspect-[16/10] overflow-hidden rounded-lg",
+          "bg-muted relative aspect-[16/10] overflow-hidden rounded-lg",
           imageClassName
         )}
       >
         <HubPhotoImage photo={photo} sizes={sizes} priority={priority} />
-      </div>
-      <figcaption className="space-y-0.5">
-        {caption ? (
-          <p className="text-muted-foreground text-small">{caption}</p>
-        ) : null}
         <HubPhotoCredit photo={photo} />
-      </figcaption>
+      </div>
+      {caption ? (
+        <figcaption className="text-muted-foreground text-small">
+          {caption}
+        </figcaption>
+      ) : null}
     </figure>
   )
 }

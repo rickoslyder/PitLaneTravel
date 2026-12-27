@@ -35,8 +35,9 @@ describe("getting-there photograph captions", () => {
       createElement(CircuitTravelSections, { hub })
     )
     expect(html).toContain(
-      `<figcaption class="attribution pt-1"><span class="block pb-0.5">${text}</span><span>Photo: `
+      `<figcaption class="attribution pt-1">${text}</figcaption>`
     )
+    expect(html).toContain('aria-label="Photo credit"')
   })
 })
 
@@ -57,9 +58,10 @@ describe("race Information tab getting-there photograph", () => {
     const html = renderToStaticMarkup(createElement(RaceInfoTab, { race }))
     const figure = html.slice(html.indexOf('data-info-image=""'))
     expect(figure).toContain(
-      `<figcaption class="attribution border-border border-t px-3 py-2"><span class="block pb-0.5">${text}</span><a href="${photo.sourcePageUrl}"`
+      `<figcaption class="attribution border-border border-t px-3 py-2">${text}</figcaption>`
     )
-    expect(figure).toContain(`>${photo.credit}</a></figcaption>`)
+    expect(figure).toContain(`<a href="${photo.sourcePageUrl}"`)
+    expect(figure).toContain(`>${photo.credit}</a>`)
   })
 })
 

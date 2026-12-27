@@ -104,14 +104,13 @@ describe("public coverage wiring source contract", () => {
 
     const racesPage = read("components/races/RacesPage.tsx")
     expect(racesPage).toMatch(/coverageByRaceId/)
-
   })
 
   it("does not add Playwright product branches, retries, or auth bypasses", () => {
     const playwright = read("playwright.config.ts")
     const middleware = read("middleware.ts")
     expect(playwright).toMatch(
-      /testMatch:\s*\[\s*["']smoke\.spec\.ts["']\s*,\s*["']catalogue-matrix\.spec\.ts["']\s*,\s*["']admin-coverage\.spec\.ts["']\s*,\s*["']public-coverage\.spec\.ts["']\s*,\s*["']analytics-consent\.spec\.ts["']\s*,\s*["']typed-analytics\.spec\.ts["']\s*,\s*["']fan-tips\.spec\.ts["']\s*,\s*["']race-hero-cta\.spec\.ts["']\s*,\s*["']accessibility\.spec\.ts["']\s*,\s*["']race-hub-subpages\.spec\.ts["']\s*,\s*["']content-hygiene\.spec\.ts["']\s*,\s*["']guide-maps\.spec\.ts["']\s*,\s*["']newsletter-acceptance\.spec\.ts["']\s*\]/
+      /testMatch:\s*\[\s*["']smoke\.spec\.ts["']\s*,\s*["']catalogue-matrix\.spec\.ts["']\s*,\s*["']admin-coverage\.spec\.ts["']\s*,\s*["']public-coverage\.spec\.ts["']\s*,\s*["']analytics-consent\.spec\.ts["']\s*,\s*["']typed-analytics\.spec\.ts["']\s*,\s*["']fan-tips\.spec\.ts["']\s*,\s*["']race-hero-cta\.spec\.ts["']\s*,\s*["']accessibility\.spec\.ts["']\s*,\s*["']race-hub-subpages\.spec\.ts["']\s*,\s*["']content-hygiene\.spec\.ts["']\s*,\s*["']guide-maps\.spec\.ts["']\s*,\s*["']newsletter-acceptance\.spec\.ts["']\s*,\s*["']photo-attribution\.spec\.ts["']\s*\]/
     )
     expect(playwright).toMatch(/retries:\s*0/)
     expect(middleware).toMatch(/clerkMiddleware\s*\(/)

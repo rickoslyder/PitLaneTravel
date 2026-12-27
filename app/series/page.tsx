@@ -56,11 +56,12 @@ export default function SeriesIndexPage() {
               data-series-card={entry.slug}
             >
               {photo ? (
-                <div className="bg-muted aspect-[16/9] overflow-hidden">
+                <div className="bg-muted relative aspect-[16/9] overflow-hidden">
                   <HubPhotoImage
                     photo={photo}
                     sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw"
                   />
+                  <HubPhotoCredit photo={photo} />
                 </div>
               ) : null}
               <div className="flex flex-1 flex-col gap-3 p-5">
@@ -109,9 +110,6 @@ export default function SeriesIndexPage() {
                 >
                   {entry.name} guides →
                 </Link>
-                {photo ? (
-                  <HubPhotoCredit photo={photo} className="pt-1" />
-                ) : null}
               </div>
             </Card>
           )
