@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import {
   CappedItems,
@@ -259,11 +260,13 @@ function AirportFactRow({ card }: { card: RaceInfoFillCard }) {
           {card.value ? (
             <div>
               <dt className="sr-only">Distance</dt>
-              <dd>{formatTravelDistance(card.value)}</dd>
+              <dd>{measured(formatTravelDistance(card.value))}</dd>
             </div>
           ) : null}
         </dl>
-        {card.detail ? <p className="text-small mt-1">{card.detail}</p> : null}
+        {card.detail ? (
+          <p className="text-small mt-1">{measured(card.detail)}</p>
+        ) : null}
       </div>
     </li>
   )
@@ -291,12 +294,12 @@ function InfoFactCard({ card }: { card: RaceInfoFillCard }) {
               : "mt-1 font-semibold"
           )}
         >
-          {formatTravelDistance(card.value)}
+          {measured(formatTravelDistance(card.value))}
         </p>
       ) : null}
       {card.detail ? (
         <p className="text-muted-foreground text-small mt-1">
-          {formatTravelDistance(card.detail)}
+          {measured(formatTravelDistance(card.detail))}
         </p>
       ) : null}
       {card.table ? (
@@ -306,7 +309,7 @@ function InfoFactCard({ card }: { card: RaceInfoFillCard }) {
       ) : null}
       {card.afterTable ? (
         <p className="text-muted-foreground text-small mt-1">
-          {formatTravelDistance(card.afterTable)}
+          {measured(formatTravelDistance(card.afterTable))}
         </p>
       ) : null}
       {card.href && card.href.startsWith("https://") ? (
@@ -689,7 +692,9 @@ function GlanceGrid({
             : nearest.label
         }
         detail={
-          nearest.value ? formatTravelDistance(nearest.value) : nearest.value
+          nearest.value
+            ? measured(formatTravelDistance(nearest.value))
+            : nearest.value
         }
         icon={Plane}
       />

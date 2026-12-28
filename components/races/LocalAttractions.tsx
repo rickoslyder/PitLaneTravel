@@ -1,5 +1,6 @@
 "use client"
 
+import { measured } from "@/components/units/measure"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { calculateDistance } from "@/lib/utils"
@@ -272,10 +273,17 @@ export default function LocalAttractions({ circuit }: LocalAttractionsProps) {
               <div className="flex items-center gap-2">
                 <MapPin className="size-4" />
                 <span>
-                  {formatDistance(attraction.distance_from_circuit)} from
-                  circuit
-                  {attraction.distance_from_city &&
-                    ` • ${formatDistance(attraction.distance_from_city)} from city`}
+                  {measured(formatDistance(attraction.distance_from_circuit))}{" "}
+                  from circuit
+                  {attraction.distance_from_city && (
+                    <>
+                      {" • "}
+                      {measured(
+                        formatDistance(attraction.distance_from_city)
+                      )}{" "}
+                      from city
+                    </>
+                  )}
                 </span>
               </div>
               <div className="flex items-center gap-2">

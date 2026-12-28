@@ -57,9 +57,14 @@ function html(data: RaceCompanionData): string {
   return renderToStaticMarkup(createElement(RaceCompanion, { data }))
 }
 
-/** What a reader sees: tags and attributes gone, entities decoded. */
+/**
+ * The copy as written: temperatures and rainfall metric first, distances miles
+ * first. The other readings, tags and attributes are gone, entities decoded.
+ */
 function visibleText(markup: string): string {
   return markup
+    .replace(/<span class="u-(?:f|km)">[^<]*<\/span>/g, "")
+    .replace(/<span class="u-(?:c|mi)">([^<]*)<\/span>/g, "$1")
     .replace(/<[^>]+>/g, " ")
     .replace(/&#x27;/g, "'")
     .replace(/&quot;/g, '"')

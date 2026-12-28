@@ -70,18 +70,34 @@ describe("active section", () => {
 })
 
 describe("chip row", () => {
-  it("scrolls the row only when the active chip is fully hidden", () => {
+  it("scrolls the row until the whole active chip clears the edge fades", () => {
     const row = { scrollLeft: 100, rowWidth: 343, isFirst: false }
-    // Partly visible: leave it alone.
+    // Wholly readable: leave it alone.
     expect(
-      chipRowScrollTarget({ ...row, chipLeft: 80, chipWidth: 80 })
+      chipRowScrollTarget({ ...row, chipLeft: 150, chipWidth: 80 })
     ).toBeNull()
-    // Fully to the left.
-    expect(chipRowScrollTarget({ ...row, chipLeft: 10, chipWidth: 60 })).toBe(0)
-    // Fully to the right.
-    expect(chipRowScrollTarget({ ...row, chipLeft: 460, chipWidth: 80 })).toBe(
-      460 + 80 - 343 + 12
+    // Cut off, or under a fade, on either side.
+    expect(chipRowScrollTarget({ ...row, chipLeft: 80, chipWidth: 80 })).toBe(
+      40
     )
+    expect(chipRowScrollTarget({ ...row, chipLeft: 380, chipWidth: 80 })).toBe(
+      380 + 80 - 343 + 40
+    )
+    // Fully hidden.
+    expect(chipRowScrollTarget({ ...row, chipLeft: 10, chipWidth: 60 })).toBe(0)
+  })
+
+  it("shows the last chip whole, as on a 390px phone", () => {
+    // The Essentials chip starts inside the row and runs past its edge.
+    expect(
+      chipRowScrollTarget({
+        scrollLeft: 0,
+        rowWidth: 390,
+        chipLeft: 359,
+        chipWidth: 94,
+        isFirst: false
+      })
+    ).toBe(359 + 94 - 390 + 40)
   })
 
   it("resets the row to 0 for the first chip, so the row never stays scrolled", () => {

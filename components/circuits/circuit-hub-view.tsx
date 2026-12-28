@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import { Fragment, type ReactNode } from "react"
 import Image from "next/image"
@@ -718,7 +719,7 @@ function KeyFacts({ hub }: { hub: CircuitHub }) {
                   )
                 ) : null}
                 {fact.link && fact.text ? ", " : null}
-                {fact.text}
+                {measured(fact.text)}
               </dd>
             </div>
           )
@@ -730,9 +731,9 @@ function KeyFacts({ hub }: { hub: CircuitHub }) {
               {fact.label}
             </dt>
             <dd data-figure={isFigure(fact.value) ? "" : undefined}>
-              {fact.value}
+              {measured(fact.value)}
             </dd>
-            {fact.note ? <dd data-note="">{fact.note}</dd> : null}
+            {fact.note ? <dd data-note="">{measured(fact.note)}</dd> : null}
           </div>
         ))}
       </dl>
@@ -1009,7 +1010,7 @@ function GettingThere({ hub }: { hub: CircuitHub }) {
                     <span className="min-w-0">
                       <span className="font-medium">{airport.name}</span>
                       {airport.distance
-                        ? `, ${airport.distance} from the circuit`
+                        ? measured(`, ${airport.distance} from the circuit`)
                         : null}
                     </span>
                   </li>

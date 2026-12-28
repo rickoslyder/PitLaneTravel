@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import { Car, MapPin, Plane } from "lucide-react"
 import { formatDistanceKm } from "@/lib/format-distance"
 import { notAnnouncedYet } from "@/lib/dated-check"
@@ -79,10 +80,12 @@ export function AirportDriveCards({
               </dt>
               <dd className="font-medium">
                 {airport.distanceKm !== null
-                  ? formatDistanceKm(airport.distanceKm, {
-                      approximate: true,
-                      style: "long"
-                    })
+                  ? measured(
+                      formatDistanceKm(airport.distanceKm, {
+                        approximate: true,
+                        style: "long"
+                      })
+                    )
                   : notAnnouncedYet(checkedOn)}
               </dd>
             </div>

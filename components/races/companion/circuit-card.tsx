@@ -1,6 +1,7 @@
 import type { CircuitNote } from "@/lib/companion/schemas"
 import { formatBagSize } from "@/lib/companion/format"
 import { MoreDisclosure } from "@/components/races/guide/more-disclosure"
+import { measured } from "@/components/units/measure"
 import { CompanionCard, Freshness, SourceLinks } from "./companion-parts"
 
 type NoteTopic = CircuitNote["notes"][number]["topic"]
@@ -86,7 +87,7 @@ export function CircuitCard({ circuitNotes }: { circuitNotes: CircuitNote }) {
           {notes.map(note => (
             <li key={`${note.topic}-${note.text}`} data-topic={note.topic}>
               <span className="rc-item-name">{TOPIC_LABEL[note.topic]}</span>
-              <span className="rc-item-reason">{note.text}</span>
+              <span className="rc-item-reason">{measured(note.text)}</span>
               <span className="rc-fresh">
                 <span>Source:</span>
                 <SourceLinks sources={[note.source]} />
