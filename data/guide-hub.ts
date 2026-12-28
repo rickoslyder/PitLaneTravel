@@ -71,6 +71,10 @@ export const GUIDE_HUB: Readonly<Record<string, GuideHubEntry>> = {
     series: "motogp",
     circuitSlug: "sachsenring"
   },
+  "british-motogp-silverstone-2027-tickets-travel-guide": {
+    series: "motogp",
+    circuitSlug: "silverstone-circuit"
+  },
   "24-hours-of-le-mans-2027-first-timer-guide": {
     series: "wec",
     circuitSlug: "circuit-de-la-sarthe"
