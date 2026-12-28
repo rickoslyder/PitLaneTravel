@@ -91,7 +91,8 @@ describe("guide presentation data", () => {
         "barber-indycar-2027-tickets-travel-planner",
         "detroit-grand-prix-2027-tickets-travel-guide",
         "motogp-sachsenring-2027-tickets-travel-guide",
-        "british-motogp-silverstone-2027-tickets-travel-guide"
+        "british-motogp-silverstone-2027-tickets-travel-guide",
+        "monaco-grand-prix-2027-tickets-travel-guide"
       ])
     )
   })

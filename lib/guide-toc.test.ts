@@ -66,7 +66,7 @@ describe("contents links land on a heading", () => {
   ]
 
   it("covers every guide and sub-page", () => {
-    expect(pages.length).toBe(29)
+    expect(pages.length).toBe(30)
   })
 
   for (const page of pages) {

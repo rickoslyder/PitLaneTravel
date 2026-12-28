@@ -30,6 +30,7 @@ import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on
 import { indycarPhoenix2027Faq } from "@/data/guides/indycar-phoenix-2027-planner-faq"
 import { kansasSpeedway2027WeekendFaq } from "@/data/guides/kansas-speedway-2027-indycar-nascar-weekend-guide-faq"
 import { longBeachGp2027Faq } from "@/data/guides/long-beach-grand-prix-2027-tickets-travel-guide-faq"
+import { monacoGp2027Faq } from "@/data/guides/monaco-grand-prix-2027-tickets-travel-guide-faq"
 import { motogp2027FirstTimerFaq } from "@/data/guides/motogp-2027-first-timer-guide-faq"
 import { motogpSachsenring2027Faq } from "@/data/guides/motogp-sachsenring-2027-tickets-travel-guide-faq"
 import { sixHoursOfSpa2027Faq } from "@/data/guides/6-hours-of-spa-2027-tickets-planner-faq"
@@ -101,7 +102,8 @@ const NEW_GUIDE_SLUGS = new Set([
   "long-beach-grand-prix-2027-tickets-travel-guide",
   "barber-indycar-2027-tickets-travel-planner",
   "detroit-grand-prix-2027-tickets-travel-guide",
-  "british-motogp-silverstone-2027-tickets-travel-guide"
+  "british-motogp-silverstone-2027-tickets-travel-guide",
+  "monaco-grand-prix-2027-tickets-travel-guide"
 ])
 
 function faqJsonLdForNewGuide(slug: string) {
@@ -171,6 +173,9 @@ function faqJsonLdForNewGuide(slug: string) {
   }
   if (slug === "british-motogp-silverstone-2027-tickets-travel-guide") {
     return britishMotogpSilverstone2027Faq
+  }
+  if (slug === "monaco-grand-prix-2027-tickets-travel-guide") {
+    return monacoGp2027Faq
   }
   return null
 }
