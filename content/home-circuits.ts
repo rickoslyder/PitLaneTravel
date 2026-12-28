@@ -6,7 +6,7 @@
 export const HOME_CIRCUITS_CHECKED_ON = "2026-12-17"
 
 export const HOME_CIRCUITS_PROVISIONAL_NOTE =
-  "Formula 1 dates are provisional: they come from the 2027 calendar published on September 16, 2026 and can still change."
+  "Formula 1 dates are from the confirmed 2027 calendar published by the FIA on September 16, 2026 and can still change."
 
 export type HomeCircuitContent = {
   profileId: "monaco" | "silverstone" | "monza"

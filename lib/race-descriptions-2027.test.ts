@@ -14,53 +14,53 @@ const STALE_MOTOGP =
 
 const F1_DESCRIPTIONS: Record<string, string> = {
   "bahrain-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 15:00, qualifying at 19:00 and the race at 18:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 15:00, qualifying at 19:00 and the race at 18:00, local time.",
   "saudi-arabian-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 20:00 and the race at 21:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 20:00 and the race at 21:00, local time.",
   "australian-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 12:00, qualifying at 16:00 and the race at 15:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 12:00, qualifying at 16:00 and the race at 15:00, local time.",
   "japanese-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 11:00, qualifying at 15:00 and the race at 15:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 11:00, qualifying at 15:00 and the race at 15:00, local time.",
   "chinese-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
   "miami-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 16:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 16:00, local time.",
   "canadian-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 12:00, qualifying at 16:00 and the race at 15:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 12:00, qualifying at 16:00 and the race at 15:00, local time.",
   "monaco-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 12:00, qualifying at 16:00 and the race at 15:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 12:00, qualifying at 16:00 and the race at 15:00, local time.",
   "portuguese-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
   "british-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 12:00, qualifying at 16:00 and the race at 15:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 12:00, qualifying at 16:00 and the race at 15:00, local time.",
   "austrian-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
   "belgian-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
   "hungarian-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
   "italian-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 12:00, qualifying at 16:00 and the race at 15:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 12:00, qualifying at 16:00 and the race at 15:00, local time.",
   "spanish-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
   "azerbaijan-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
   "turkish-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time. The race is subject to FIA circuit approval.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time. The race is subject to FIA circuit approval.",
   "singapore-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 21:00 and the race at 20:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 21:00 and the race at 20:00, local time.",
   "united-states-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
   "mexico-city-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 15:00 and the race at 14:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 15:00 and the race at 14:00, local time.",
   "brazilian-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 11:00, qualifying at 15:00 and the race at 14:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 11:00, qualifying at 15:00 and the race at 14:00, local time.",
   "las-vegas-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 20:00 and the race at 20:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 20:00 and the race at 20:00, local time.",
   "qatar-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 17:00, qualifying at 21:00 and the race at 19:00, local time.",
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 17:00, qualifying at 21:00 and the race at 19:00, local time.",
   "abu-dhabi-grand-prix-2027-f1-2027":
-    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 14:00, qualifying at 18:00 and the race at 17:00, local time."
+    "Dates are from the confirmed 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 14:00, qualifying at 18:00 and the race at 17:00, local time."
 }
 
 const MOTOGP_DESCRIPTIONS: Record<string, string> = {
@@ -170,9 +170,14 @@ describe("2027 F1 and MotoGP checked race descriptions", () => {
     }
   })
 
-  it("keeps Provisional. on every F1 description and the FIA note on Türkiye", () => {
+  it("opens every F1 description with the confirmed calendar and keeps the FIA note on Türkiye", () => {
     for (const [slug, description] of Object.entries(F1_DESCRIPTIONS)) {
-      expect(description.startsWith("Provisional."), slug).toBe(true)
+      expect(
+        description.startsWith(
+          "Dates are from the confirmed 2027 Formula 1 calendar"
+        ),
+        slug
+      ).toBe(true)
     }
     expect(F1_DESCRIPTIONS["turkish-grand-prix-2027-f1-2027"]).toContain(
       "The race is subject to FIA circuit approval."
