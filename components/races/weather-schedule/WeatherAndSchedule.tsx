@@ -4,6 +4,11 @@ import { RaceWithDetails } from "@/types/race"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { formatRaceCalendarDate } from "@/lib/race-datetime"
 import { raceWeekendSessions } from "@/lib/race-weekend-sessions"
+import {
+  PREFERENCE_EVENT,
+  UNITS_COOKIE,
+  readCookie
+} from "@/lib/units/preference"
 import { formatWindSpeed, type WeatherUnitGroup } from "@/lib/units/wind"
 import { Cloud, CloudRain, CloudSun, Sun, Umbrella, Wind } from "lucide-react"
 import { motion } from "framer-motion"
@@ -57,11 +62,22 @@ export function WeatherAndSchedule({
   const [useFahrenheit, setUseFahrenheit] = useState(false)
   const [useMiles, setUseMiles] = useState(false)
 
-  // Start in the visitor's units; the toggles still change them here.
+  // Follow the visitor's units, including a later change in the site switcher;
+  // the toggles still change them here.
   useEffect(() => {
-    const units = document.documentElement.dataset.units
-    setUseFahrenheit(units === "us")
-    setUseMiles(units === "us" || units === "uk")
+    let applied: string | undefined
+    const follow = () => {
+      const units = document.documentElement.dataset.units
+      // The event also fires for currency, which must not undo the toggles.
+      const setting = `${units} ${readCookie(document.cookie, UNITS_COOKIE)}`
+      if (setting === applied) return
+      applied = setting
+      setUseFahrenheit(units === "us")
+      setUseMiles(units === "us" || units === "uk")
+    }
+    follow()
+    window.addEventListener(PREFERENCE_EVENT, follow)
+    return () => window.removeEventListener(PREFERENCE_EVENT, follow)
   }, [])
 
   useEffect(() => {
