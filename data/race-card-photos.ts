@@ -1344,7 +1344,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licence: "CC BY-SA 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl: "https://commons.wikimedia.org/wiki/File:Bugatti_Circuit1.jpg",
-    seriesScope: "agnostic",
+    seriesScope: ["motogp"],
     races: [
       {
         slug: "grand-prix-of-france-2027-motogp-2027",
@@ -1603,7 +1603,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Bahrain-International-Circuit-curve-19-vip-tower.JPG",
-    seriesScope: ["f1"],
+    seriesScope: ["motogp"],
     races: [
       {
         slug: "bapco-energies-8-hours-of-bahrain-2027-wec-2027",

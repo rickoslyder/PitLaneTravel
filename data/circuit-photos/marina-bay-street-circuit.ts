@@ -81,7 +81,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Choo Yut Shing",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Singapore_Grand_Prix_F1_Race_(53186252033).jpg",
-    seriesScope: "agnostic",
+    seriesScope: ["f1"],
     credit: "Photo: Choo Yut Shing, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Singapore_Grand_Prix_F1_Race_(53186252033).jpg" target="_blank" rel="noopener noreferrer">Choo Yut Shing</a>, via <a href="https://commons.wikimedia.org/wiki/File:Singapore_Grand_Prix_F1_Race_(53186252033).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',

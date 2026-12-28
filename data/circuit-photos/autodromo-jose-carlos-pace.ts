@@ -63,7 +63,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Rivers085",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Interlagos_-big.jpg",
-    seriesScope: "agnostic",
+    seriesScope: ["f1"],
     credit: "Photo: Rivers085, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Interlagos_-big.jpg" target="_blank" rel="noopener noreferrer">Rivers085</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Interlagos_-big.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
