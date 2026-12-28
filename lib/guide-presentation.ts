@@ -27,6 +27,7 @@ import { f1RaceTripCost2027Presentation } from "@/data/guides/f1-race-trip-cost-
 import { f1TicketsAfterYouBuyPresentation } from "@/data/guides/f1-tickets-after-you-buy-refunds-transfers-resale-presentation"
 import { f1WhichDayToGoPresentation } from "@/data/guides/f1-which-day-to-go-presentation"
 import { midOhio2027PlannerPresentation } from "@/data/guides/honda-indy-200-mid-ohio-2027-planner-presentation"
+import { monacoGp2027Presentation } from "@/data/guides/monaco-grand-prix-2027-tickets-travel-guide-presentation"
 import { motogp2027FirstTimerPresentation } from "@/data/guides/motogp-2027-first-timer-guide-presentation"
 import { sachsenring2027Presentation } from "@/data/guides/motogp-sachsenring-2027-tickets-travel-guide-presentation"
 import { spa2027TicketsPlannerPresentation } from "@/data/guides/6-hours-of-spa-2027-tickets-planner-presentation"
@@ -227,6 +228,7 @@ const PRESENTATIONS: Readonly<Record<string, GuidePresentation>> = {
     f1TicketsAfterYouBuyPresentation,
   "f1-which-day-to-go": f1WhichDayToGoPresentation,
   "honda-indy-200-mid-ohio-2027-planner": midOhio2027PlannerPresentation,
+  "monaco-grand-prix-2027-tickets-travel-guide": monacoGp2027Presentation,
   "motogp-2027-first-timer-guide": motogp2027FirstTimerPresentation,
   "motogp-sachsenring-2027-tickets-travel-guide": sachsenring2027Presentation,
   "where-to-stay-f1-race-weekend": whereToStayF1RaceWeekendPresentation,
