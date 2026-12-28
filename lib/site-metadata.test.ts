@@ -129,6 +129,32 @@ describe("site JSON-LD", () => {
     ).toBe("https://schema.org/EventCancelled")
   })
 
+  it("marks a round that was called off after it was stored as cancelled", () => {
+    // The 2026 World Endurance Championship rounds in Qatar and Bahrain were
+    // moved to other venues after the rows were stored, so the row's status is
+    // still "upcoming". The hero already says "Cancelled"; the structured
+    // data must agree with it.
+    const eventStatus = (slug: string) =>
+      buildSportsEventJsonLd({
+        name: "Qatar 1812km 2026",
+        startDate: "2026-10-24T12:00:00.000Z",
+        status: "upcoming",
+        slug,
+        url: `/races/${slug}`
+      })?.eventStatus
+
+    expect(eventStatus("qatar-1812km-2026-wec-2026")).toBe(
+      "https://schema.org/EventCancelled"
+    )
+    expect(eventStatus("bapco-energies-8-hours-of-bahrain-2026-wec-2026")).toBe(
+      "https://schema.org/EventCancelled"
+    )
+    expect(eventStatus("monaco-grand-prix-2027-f1-2027")).toBe(
+      "https://schema.org/EventScheduled"
+    )
+    expect(eventStatus("")).toBe("https://schema.org/EventScheduled")
+  })
+
   it("leaves out the end date of a one-day event", () => {
     const oneDay = buildSportsEventJsonLd({
       name: "Berlin E-Prix 2027",

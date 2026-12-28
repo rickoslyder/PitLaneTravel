@@ -261,6 +261,7 @@ export default async function RacePage({ params }: RacePageProps) {
     startDate: raceRow.date,
     endDate: raceRow.weekend_end,
     status: raceRow.status,
+    slug: raceRow.slug,
     url: racePath,
     sport: raceRow.series?.name ?? null,
     locationName: raceRow.circuit?.name ?? null,
