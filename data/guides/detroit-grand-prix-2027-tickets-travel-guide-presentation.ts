@@ -44,7 +44,9 @@ export const detroitGp2027Presentation: GuidePresentation = {
       label: "Public sale",
       value: "Mid-January 2027",
       note: "Applications open now; prices held through January 18, 2027",
-      sources: ["public online sales where you pick your own seat open in mid-January 2027"]
+      sources: [
+        "public online sales where you pick your own seat open in mid-January 2027"
+      ]
     },
     {
       label: "Without a car",
@@ -97,7 +99,7 @@ export const detroitGp2027Presentation: GuidePresentation = {
             heading: "Not allowed",
             tone: "no",
             items: [
-              "Weapons, drones, skateboards, scooters and bicycles",
+              "Weapons, drones, skateboards, scooters (mobility aid devices excepted) and bicycles",
               "Glass, alcohol, video cameras and tripods",
               "Large strollers, ladders, chairs, flags and banners",
               "Pets other than assistance dogs"
