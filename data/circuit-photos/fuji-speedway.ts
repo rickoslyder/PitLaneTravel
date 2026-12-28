@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "MATSUOKA Kohei",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Fuji_Speedway_with_Mount_Fuji.jpg",
+    seriesScope: ["wec"],
     credit: "Photo: MATSUOKA Kohei, CC BY 2.0 (cropped), via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Fuji_Speedway_with_Mount_Fuji.jpg" target="_blank" rel="noopener noreferrer">MATSUOKA Kohei</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Fuji_Speedway_with_Mount_Fuji.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',

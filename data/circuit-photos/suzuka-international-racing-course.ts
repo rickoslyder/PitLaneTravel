@@ -11,6 +11,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Pksois23",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Suzuka_circuit_ino_station_2026.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Pksois23, CC0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Suzuka_circuit_ino_station_2026.jpg" target="_blank" rel="noopener noreferrer">Pksois23</a>, via <a href="https://commons.wikimedia.org/wiki/File:Suzuka_circuit_ino_station_2026.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>',
@@ -28,6 +29,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Wata0929",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Suzukacircuit_main-straight.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Wata0929, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Suzukacircuit_main-straight.jpg" target="_blank" rel="noopener noreferrer">Wata0929</a>, via <a href="https://commons.wikimedia.org/wiki/File:Suzukacircuit_main-straight.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
@@ -44,6 +46,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Morio",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Suzuka_Circuit_11th_corner_Hairpin_2011.jpg",
+    seriesScope: ["f1"],
     credit: "Photo: Morio, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Suzuka_Circuit_11th_corner_Hairpin_2011.jpg" target="_blank" rel="noopener noreferrer">Morio</a>, via <a href="https://commons.wikimedia.org/wiki/File:Suzuka_Circuit_11th_corner_Hairpin_2011.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
@@ -60,6 +63,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "gundam2345",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:%E9%88%B4%E9%B9%BF%E3%82%B5%E3%83%BC%E3%82%AD%E3%83%83%E3%83%88_-_panoramio_-_gundam2345_(3).jpg",
+    seriesScope: "agnostic",
     credit: "Photo: gundam2345, CC BY 3.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:%E9%88%B4%E9%B9%BF%E3%82%B5%E3%83%BC%E3%82%AD%E3%83%83%E3%83%88_-_panoramio_-_gundam2345_(3).jpg" target="_blank" rel="noopener noreferrer">gundam2345</a>, via <a href="https://commons.wikimedia.org/wiki/File:%E9%88%B4%E9%B9%BF%E3%82%B5%E3%83%BC%E3%82%AD%E3%83%83%E3%83%88_-_panoramio_-_gundam2345_(3).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>',

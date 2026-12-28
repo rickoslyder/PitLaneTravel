@@ -11,6 +11,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Sneeuwvlakte",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Station_Zandvoort_aan_Zee_(2022).jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Sneeuwvlakte, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Station_Zandvoort_aan_Zee_(2022).jpg" target="_blank" rel="noopener noreferrer">Sneeuwvlakte</a>, via <a href="https://commons.wikimedia.org/wiki/File:Station_Zandvoort_aan_Zee_(2022).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
@@ -28,6 +29,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "dronepicr",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Circuit_Zandvoort_motorsport_race_track_in_the_Netherlands_(46940292845).jpg",
+    seriesScope: "agnostic",
     credit: "Photo: dronepicr, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Circuit_Zandvoort_motorsport_race_track_in_the_Netherlands_(46940292845).jpg" target="_blank" rel="noopener noreferrer">dronepicr</a>, via <a href="https://commons.wikimedia.org/wiki/File:Circuit_Zandvoort_motorsport_race_track_in_the_Netherlands_(46940292845).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
@@ -44,6 +46,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Steve Knight",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Zandvoort_motor_racing_circuit.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Steve Knight, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Zandvoort_motor_racing_circuit.jpg" target="_blank" rel="noopener noreferrer">Steve Knight</a>, via <a href="https://commons.wikimedia.org/wiki/File:Zandvoort_motor_racing_circuit.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',

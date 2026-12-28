@@ -11,6 +11,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Philip Mallis",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:A-class_tram_-232_on_Canterbury_Road,_Albert_Park_(49540010121).jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Philip Mallis, CC BY-SA 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:A-class_tram_-232_on_Canterbury_Road,_Albert_Park_(49540010121).jpg" target="_blank" rel="noopener noreferrer">Philip Mallis</a>, via <a href="https://commons.wikimedia.org/wiki/File:A-class_tram_-232_on_Canterbury_Road,_Albert_Park_(49540010121).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
@@ -28,6 +29,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Chris Phutully",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:2014_Melbourne_Grand_Prix_(From_Eureka_Skydeck).jpg",
+    seriesScope: ["f1"],
     credit: "Photo: Chris Phutully, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:2014_Melbourne_Grand_Prix_(From_Eureka_Skydeck).jpg" target="_blank" rel="noopener noreferrer">Chris Phutully</a>, via <a href="https://commons.wikimedia.org/wiki/File:2014_Melbourne_Grand_Prix_(From_Eureka_Skydeck).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
@@ -44,6 +46,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Bob T",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Aerial_perspective_of_Albert_Park_Lake.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Bob T, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Aerial_perspective_of_Albert_Park_Lake.jpg" target="_blank" rel="noopener noreferrer">Bob T</a>, via <a href="https://commons.wikimedia.org/wiki/File:Aerial_perspective_of_Albert_Park_Lake.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',

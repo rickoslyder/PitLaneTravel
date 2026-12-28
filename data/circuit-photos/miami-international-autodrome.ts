@@ -11,6 +11,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Quintin Soloviev",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Miami_International_Airport_in_2026.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Quintin Soloviev, CC BY 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Miami_International_Airport_in_2026.jpg" target="_blank" rel="noopener noreferrer">Quintin Soloviev</a>, via <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Miami_International_Airport_in_2026.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
@@ -28,6 +29,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Bobak Ha'Eri",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:2026-0119_CFP_NCG_pregame_view_-_exterior.jpeg",
+    seriesScope: "agnostic",
     credit:
       "Photo: Bobak Ha'Eri, CC BY 3.0, via Wikimedia Commons. Cropped from the original.",
     creditHtml:
@@ -48,6 +50,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "CBP Photography",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:200127-H-PX819-0092.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: CBP Photography, public domain, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:200127-H-PX819-0092.jpg" target="_blank" rel="noopener noreferrer">CBP Photography</a>, via <a href="https://commons.wikimedia.org/wiki/File:200127-H-PX819-0092.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:200127-H-PX819-0092.jpg" target="_blank" rel="noopener noreferrer">Public domain</a>',

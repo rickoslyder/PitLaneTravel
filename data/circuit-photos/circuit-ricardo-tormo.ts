@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Elmundodelmotor",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Afici%C3%B3n_en_la_segunda_curva_en_ricardo_tormo.jpg",
+    seriesScope: ["motogp"],
     credit:
       "Photo: Elmundodelmotor, CC BY 4.0, via Wikimedia Commons. Cropped from the original.",
     creditHtml:

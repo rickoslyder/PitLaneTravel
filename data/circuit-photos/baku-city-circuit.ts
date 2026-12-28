@@ -11,6 +11,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Aleksandr Zykov",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Heydar_Aliyev_International_Airport,_Baku_(38828861384).jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Aleksandr Zykov, CC BY-SA 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Heydar_Aliyev_International_Airport,_Baku_(38828861384).jpg" target="_blank" rel="noopener noreferrer">Aleksandr Zykov</a>, via <a href="https://commons.wikimedia.org/wiki/File:Heydar_Aliyev_International_Airport,_Baku_(38828861384).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
@@ -27,6 +28,7 @@ const photos: readonly CircuitPhoto[] = [
     ],
     author: "OpenStreetMap contributors",
     sourcePageUrl: "https://www.openstreetmap.org/relation/11266687",
+    seriesScope: "agnostic",
     credit:
       "Track layout: drawn from OpenStreetMap data, © OpenStreetMap contributors, ODbL",
     creditHtml:
@@ -47,6 +49,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "President.az",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_4.jpg",
+    seriesScope: ["f1"],
     credit: "Photo: President.az, CC BY 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_4.jpg" target="_blank" rel="noopener noreferrer">President.az</a>, via <a href="https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_4.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',

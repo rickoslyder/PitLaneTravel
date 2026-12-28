@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Abasaa",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Super_Speedway_(Twin_Ring_Motegi)_01.JPG",
+    seriesScope: ["motogp"],
     credit: "Photo: Abasaa, public domain, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Super_Speedway_(Twin_Ring_Motegi)_01.JPG" target="_blank" rel="noopener noreferrer">Abasaa</a>, via <a href="https://commons.wikimedia.org/wiki/File:Super_Speedway_(Twin_Ring_Motegi)_01.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:Super_Speedway_(Twin_Ring_Motegi)_01.JPG" target="_blank" rel="noopener noreferrer">Public domain</a>',

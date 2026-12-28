@@ -11,6 +11,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Anna Zvereva",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Gulf_Air_(Bahrain_Grand_Prix_2015_Livery),_A9C-AD,_Airbus_A320-214_(33760094128).jpg",
+    seriesScope: ["f1"],
     credit: "Photo: Anna Zvereva, CC BY-SA 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Gulf_Air_(Bahrain_Grand_Prix_2015_Livery),_A9C-AD,_Airbus_A320-214_(33760094128).jpg" target="_blank" rel="noopener noreferrer">Anna Zvereva</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Gulf_Air_(Bahrain_Grand_Prix_2015_Livery),_A9C-AD,_Airbus_A320-214_(33760094128).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
@@ -30,6 +31,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Derek Morrison",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit_back_straight.jpg",
+    seriesScope: ["f1"],
     credit: "Photo: Derek Morrison, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit_back_straight.jpg" target="_blank" rel="noopener noreferrer">Derek Morrison</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit_back_straight.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
@@ -46,6 +48,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Sjrake",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Bahrain-International-Circuit-curve-19-vip-tower.JPG",
+    seriesScope: ["motogp"],
     credit: "Photo: Sjrake, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bahrain-International-Circuit-curve-19-vip-tower.JPG" target="_blank" rel="noopener noreferrer">Sjrake</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Bahrain-International-Circuit-curve-19-vip-tower.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
@@ -62,6 +65,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Andrew Griffith",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Bahrain_Grandstands_2010.jpg",
+    seriesScope: ["f1"],
     credit: "Photo: Andrew Griffith, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bahrain_Grandstands_2010.jpg" target="_blank" rel="noopener noreferrer">Andrew Griffith</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Bahrain_Grandstands_2010.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',

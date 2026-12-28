@@ -69,11 +69,14 @@ import autodromoInternacionalAyrtonSenna from "./circuit-photos/autodromo-intern
 import circuitoDelJarama from "./circuit-photos/circuito-del-jarama"
 import excelLondonCircuit from "./circuit-photos/excel-london-circuit"
 import saoPauloStreetCircuit from "./circuit-photos/sao-paulo-street-circuit"
+import { circuitPhotoSrc, circuitPhotoSrcSet } from "./circuit-photo-src"
 import type {
   CircuitPhoto,
   CircuitPhotoSlot,
   NightHeroPhoto
 } from "./circuit-photos/types"
+
+export { circuitPhotoSrc, circuitPhotoSrcSet }
 
 export type {
   CircuitPhoto,
@@ -141,23 +144,6 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
   ...excelLondonCircuit,
   ...saoPauloStreetCircuit
 ]
-
-export function circuitPhotoSrc(
-  photo: Pick<CircuitPhoto, "circuitSlug" | "slot"> &
-    Partial<Pick<CircuitPhoto, "sizes">>,
-  width: number
-): string {
-  const file =
-    photo.sizes?.find(size => size.width === width)?.file ??
-    `${photo.slot}-${width}.webp`
-  return `/images/circuits/${photo.circuitSlug}/${file}`
-}
-
-export function circuitPhotoSrcSet(photo: CircuitPhoto): string {
-  return photo.sizes
-    .map(size => `${circuitPhotoSrc(photo, size.width)} ${size.width}w`)
-    .join(", ")
-}
 
 export function findCircuitPhoto(
   circuitSlug: string,

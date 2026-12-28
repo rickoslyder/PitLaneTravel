@@ -24,6 +24,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "TeamEG00",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Spectators_at_the_Geert_Timmer_Tribune_during_the_2025_Dutch_TT.jpg",
+    seriesScope: ["motogp"],
     credit: "Photo: TeamEG00, Public domain (cropped), via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Spectators_at_the_Geert_Timmer_Tribune_during_the_2025_Dutch_TT.jpg" target="_blank" rel="noopener noreferrer">TeamEG00</a>, <a href="https://commons.wikimedia.org/wiki/File:Spectators_at_the_Geert_Timmer_Tribune_during_the_2025_Dutch_TT.jpg" target="_blank" rel="noopener noreferrer">Public domain</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Spectators_at_the_Geert_Timmer_Tribune_during_the_2025_Dutch_TT.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
@@ -48,6 +49,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Algont",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg",
+    seriesScope: ["motogp"],
     credit: "Photo: Algont, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg" target="_blank" rel="noopener noreferrer">Algont</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="license noopener noreferrer">CC BY-SA 3.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
@@ -71,6 +73,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Algont",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg",
+    seriesScope: ["motogp"],
     credit: "Photo: Algont, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg" target="_blank" rel="noopener noreferrer">Algont</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="license noopener noreferrer">CC BY-SA 3.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',

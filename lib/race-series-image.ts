@@ -1,9 +1,11 @@
 /**
  * Which photo a race card may show.
  *
- * `circuits.image_url` is Formula 1 photography of that venue. Every series
- * that shares the circuit used to inherit it, so a MotoGP or Formula E card
- * could show an F1 car. Those photos stay on F1 only.
+ * `circuits.image_url` is mostly Formula 1 photography of that venue. Every
+ * series that shares the circuit used to inherit it, so a MotoGP or Formula E
+ * card could show an F1 car. Each photograph now carries a `seriesScope`: a
+ * card falls back to the stored one only when the scope takes in its series,
+ * and a URL with no registry entry counts as Formula 1 only.
  *
  * Licensed photos for other series are added in `RACE_SERIES_IMAGE_OVERRIDES`
  * (one event by race slug, or every season of a series at a circuit). A
@@ -20,9 +22,17 @@ import {
   circuitTypeForName,
   type CircuitType
 } from "@/data/indycar-circuit-types"
+import { nascarVenuePhotos } from "@/data/nascar/venue-photos"
+import { creditNotesCrop } from "@/lib/credit-crop"
 import { formatRaceCalendarDate } from "@/lib/race-datetime"
+import {
+  photoAllowsSeries,
+  type PhotoSeriesScope
+} from "@/lib/photo-series-scope"
 import { isMissingRaceImage } from "@/lib/race-image"
 import { slugify } from "@/lib/series"
+
+export { creditNotesCrop }
 
 /** Series whose venue photo lives on `circuits.image_url`. */
 export const CIRCUIT_PHOTO_SERIES_SLUG = "f1"
@@ -45,14 +55,6 @@ export type RaceImageCredit = {
    * copyright page, and the credit reads "Map data ©", never "Photo:".
    */
   kind?: "map"
-}
-
-/**
- * Creative Commons BY and BY-SA ask for any changes to be indicated. Every
- * site copy is cropped to 16:9, so those credits say so.
- */
-export function creditNotesCrop(credit: Pick<RaceImageCredit, "licence">) {
-  return /^CC BY(?:-SA)? \d/.test(credit.licence.trim())
 }
 
 /** The public credit for a photograph hosted on this site. */
@@ -115,8 +117,31 @@ export const RACE_SERIES_IMAGE_OVERRIDES: readonly RaceSeriesImageOverride[] = [
       alt: map.alt,
       credit
     }))
-  })
+  }),
+  // NASCAR shows the venue photograph its hub and race pages already use.
+  ...nascarVenuePhotos().map(({ venueSlug, photo }) => ({
+    seriesSlug: "nascar",
+    circuitName: venueSlug,
+    imageUrl: photo.src,
+    alt: photo.alt,
+    credit: raceCardPhotoCredit(photo)
+  }))
 ]
+
+/**
+ * Which series each stored venue photograph may appear on, by the URL held in
+ * `circuits.image_url`. A URL with no entry counts as Formula 1 photography.
+ */
+export const STORED_IMAGE_SCOPES: ReadonlyMap<string, PhotoSeriesScope> =
+  new Map(
+    RACE_CARD_PHOTOS.flatMap(photo =>
+      [photo.src, photo.circuitImageUrl].flatMap(url =>
+        url ? [[url, photo.seriesScope] as const] : []
+      )
+    )
+  )
+
+const UNREGISTERED_STORED_IMAGE_SCOPE: PhotoSeriesScope = ["f1"]
 
 /**
  * Credits for Formula 1 venue photos stored in `circuits.image_url`, keyed by
@@ -252,8 +277,24 @@ export function resolveRaceImage(
   if (racePhoto) return racePhoto
   const override = matchingOverride(source, overrides)
   if (override) return usableImage(override.imageUrl)
-  if (!seriesUsesCircuitPhoto(source.series)) return null
-  return usableImage(source.circuit?.image_url)
+  return storedCircuitImage(source)
+}
+
+/**
+ * The venue's stored photograph, when its series scope takes in this race. A
+ * series other than Formula 1 also needs the photograph's credit on record.
+ */
+function storedCircuitImage(source: RaceCardImageSource): string | null {
+  const stored = usableImage(source.circuit?.image_url)
+  if (!stored) return null
+  const scope =
+    STORED_IMAGE_SCOPES.get(stored) ?? UNREGISTERED_STORED_IMAGE_SCOPE
+  if (seriesUsesCircuitPhoto(source.series)) {
+    return photoAllowsSeries(scope, CIRCUIT_PHOTO_SERIES_SLUG) ? stored : null
+  }
+  const series = clean(source.series?.slug) ?? clean(source.series?.short_name)
+  if (!series || !CIRCUIT_IMAGE_CREDITS.has(stored)) return null
+  return photoAllowsSeries(scope, series) ? stored : null
 }
 
 export function raceImageAlt(source: {

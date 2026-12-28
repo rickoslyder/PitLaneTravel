@@ -11,6 +11,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Robert Kropf",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:2022-04-21_Knittelfeld_Bahnhof4.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Robert Kropf, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:2022-04-21_Knittelfeld_Bahnhof4.jpg" target="_blank" rel="noopener noreferrer">Robert Kropf</a>, via <a href="https://commons.wikimedia.org/wiki/File:2022-04-21_Knittelfeld_Bahnhof4.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
@@ -28,6 +29,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Vanessa Machelett",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Luftaufnahme_(c)Red_Bull_Ring.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Vanessa Machelett, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Luftaufnahme_(c)Red_Bull_Ring.jpg" target="_blank" rel="noopener noreferrer">Vanessa Machelett</a>, via <a href="https://commons.wikimedia.org/wiki/File:Luftaufnahme_(c)Red_Bull_Ring.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
@@ -44,6 +46,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "United Autosports",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Ua-elms-rbr-2018-119.jpg",
+    seriesScope: ["wec"],
     credit: "Photo: United Autosports, CC BY-SA 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Ua-elms-rbr-2018-119.jpg" target="_blank" rel="noopener noreferrer">United Autosports</a>, via <a href="https://commons.wikimedia.org/wiki/File:Ua-elms-rbr-2018-119.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',

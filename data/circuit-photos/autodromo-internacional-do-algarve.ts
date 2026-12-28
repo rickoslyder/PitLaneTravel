@@ -10,6 +10,7 @@ const photos: readonly CircuitPhoto[] = [
     ],
     author: "Lesbardd",
     sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Faro01LB.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Lesbardd, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Faro01LB.jpg" target="_blank" rel="noopener noreferrer">Lesbardd</a>, via <a href="https://commons.wikimedia.org/wiki/File:Faro01LB.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
@@ -27,6 +28,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Klugschnacker",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Internacional_do_Algarve_(2012-09-23),_by_Klugschnacker_in_Wikipedia_(16).JPG",
+    seriesScope: ["motogp"],
     credit: "Photo: Klugschnacker, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Internacional_do_Algarve_(2012-09-23),_by_Klugschnacker_in_Wikipedia_(16).JPG" target="_blank" rel="noopener noreferrer">Klugschnacker</a>, via <a href="https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Internacional_do_Algarve_(2012-09-23),_by_Klugschnacker_in_Wikipedia_(16).JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
@@ -43,6 +45,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Klugschnacker",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:F%C3%B3ia,_Blick_vom_Berg_(2012-09-26),_by_Klugschnacker_in_Wikipedia_(18).JPG",
+    seriesScope: "agnostic",
     credit: "Photo: Klugschnacker, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:F%C3%B3ia,_Blick_vom_Berg_(2012-09-26),_by_Klugschnacker_in_Wikipedia_(18).JPG" target="_blank" rel="noopener noreferrer">Klugschnacker</a>, via <a href="https://commons.wikimedia.org/wiki/File:F%C3%B3ia,_Blick_vom_Berg_(2012-09-26),_by_Klugschnacker_in_Wikipedia_(18).JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
