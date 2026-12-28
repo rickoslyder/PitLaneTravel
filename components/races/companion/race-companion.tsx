@@ -1,4 +1,5 @@
 import type { RaceCompanionData } from "@/lib/companion/race-companion"
+import { UnitSwitcher } from "@/components/units/unit-switcher"
 import { CircuitCard } from "./circuit-card"
 import { MoneyCard } from "./money-card"
 import { PackingCard } from "./packing-card"
@@ -29,6 +30,7 @@ export function RaceCompanion({ data }: { data: RaceCompanionData }) {
       data-race-companion=""
       data-analytics-placement="race_companion"
     >
+      <UnitSwitcher className="mb-4" />
       <KeyFacts data={data} />
       <div className="rc-grid">
         <WeatherCard weather={weather} caveat={climateCaveat} />

@@ -1,3 +1,4 @@
+import { usReaderMarkup } from "@/lib/units/reader-markup"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
@@ -46,7 +47,11 @@ const STREET = [
 ]
 
 const page = (venue: IndyCarVenue, raceSlug?: string) =>
-  renderToStaticMarkup(createElement(IndyCarRaceTemplate, { venue, raceSlug }))
+  usReaderMarkup(
+    renderToStaticMarkup(
+      createElement(IndyCarRaceTemplate, { venue, raceSlug })
+    )
+  )
 const visible = (html: string) =>
   html
     .replace(/<svg[\s\S]*?<\/svg>/g, " ")

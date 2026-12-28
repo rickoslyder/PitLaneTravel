@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import { formatRaceCalendarDate } from "@/lib/race-datetime"
 import type { StayWindow } from "@/lib/stay-window"
 
@@ -48,7 +49,7 @@ export function RaceTravelPlan({
           <dt>{cell.term}</dt>
           <dd>
             {cell.value}
-            {cell.note ? <small>{cell.note}</small> : null}
+            {cell.note ? <small>{measured(cell.note)}</small> : null}
           </dd>
         </div>
       ))}

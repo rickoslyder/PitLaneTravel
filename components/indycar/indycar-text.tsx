@@ -1,4 +1,6 @@
+import { Fragment } from "react"
 import Link from "next/link"
+import { measured } from "@/components/units/measure"
 import type {
   IndyCarSegment,
   IndyCarText
@@ -13,7 +15,9 @@ export function IndyCarText({ text }: { text: IndyCarText }) {
   return (
     <>
       {segments.map((segment, index) => {
-        if (typeof segment === "string") return segment
+        if (typeof segment === "string") {
+          return <Fragment key={index}>{measured(segment)}</Fragment>
+        }
         if (segment.url.startsWith("/")) {
           return (
             <Link key={index} href={segment.url} className={LINK}>

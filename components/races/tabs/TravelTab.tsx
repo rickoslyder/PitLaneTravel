@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import { RaceWithDetails } from "@/types/race"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { normalizeTransportList } from "@/lib/transport-info"
@@ -189,7 +190,9 @@ export function TravelTab({
                                 : ""}
                             </h4>
                             <div className="text-muted-foreground space-y-1">
-                              {distance && <p>Distance: {distance}</p>}
+                              {distance && (
+                                <p>Distance: {measured(distance)}</p>
+                              )}
                               {transferTime && (
                                 <p>Transfer time: {transferTime}</p>
                               )}
@@ -303,7 +306,7 @@ export function TravelTab({
                             : ""}
                         </h4>
                         <div className="text-muted-foreground space-y-1">
-                          {distance && <p>Distance: {distance}</p>}
+                          {distance && <p>Distance: {measured(distance)}</p>}
                           {transferTime && <p>Transfer time: {transferTime}</p>}
                           {meta?.transferMode && (
                             <p>How: {meta.transferMode}</p>

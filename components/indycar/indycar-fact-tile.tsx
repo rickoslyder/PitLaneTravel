@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import { Hourglass } from "lucide-react"
 import type { IndyCarTile } from "@/content/indycar-venues/types"
 import { cn } from "@/lib/utils"
@@ -30,11 +31,11 @@ export function IndyCarFactTile({ tile }: { tile: IndyCarTile }) {
         <span className="min-w-0 break-words">{tile.label}</span>
       </dt>
       <dd className="break-words font-semibold">
-        {tile.value ?? INDYCAR_MISSING_VALUE}
+        {measured(tile.value) ?? INDYCAR_MISSING_VALUE}
       </dd>
       {tile.meta ? (
         <dd className="text-muted-foreground break-words text-sm">
-          {tile.meta}
+          {measured(tile.meta)}
         </dd>
       ) : null}
       {tile.link ? (

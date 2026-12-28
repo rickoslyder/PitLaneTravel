@@ -50,10 +50,14 @@ export function isAtDocumentBottom(input: {
   return input.scrollY + input.innerHeight >= input.scrollHeight - 2
 }
 
+/** The width of the fade over each overflowing end of the chip row. */
+export const CHIP_ROW_FADE = 40
+
 /**
- * Where to scroll the chip row so the active chip shows. A chip already in
- * view, even partly, leaves the row alone so it never twitches while read;
- * only a chip that is fully hidden moves it. The first chip resets to 0.
+ * Where to scroll the chip row so the whole active chip is readable, clear of
+ * the edge fades. A chip that already is leaves the row alone, so it never
+ * twitches while read. The first chip resets to 0. The browser clamps a target
+ * past either end of the row.
  */
 export function chipRowScrollTarget(input: {
   scrollLeft: number
@@ -64,13 +68,16 @@ export function chipRowScrollTarget(input: {
   padding?: number
 }): number | null {
   const { scrollLeft, rowWidth, chipLeft, chipWidth, isFirst } = input
-  const padding = input.padding ?? 12
+  const padding = input.padding ?? CHIP_ROW_FADE
   if (isFirst) return scrollLeft === 0 ? null : 0
   const chipRight = chipLeft + chipWidth
-  const hiddenLeft = chipRight <= scrollLeft
-  const hiddenRight = chipLeft >= scrollLeft + rowWidth
-  if (hiddenLeft) return Math.max(0, chipLeft - padding)
-  if (hiddenRight) return Math.max(0, chipRight - rowWidth + padding)
+  // At the very start of the row there is no left fade to clear.
+  const clearLeft = scrollLeft > 0 ? scrollLeft + padding : 0
+  if (chipLeft < clearLeft) return Math.max(0, chipLeft - padding)
+  if (chipRight > scrollLeft + rowWidth - padding) {
+    const target = Math.max(0, chipRight - rowWidth + padding)
+    return target === scrollLeft ? null : target
+  }
   return null
 }
 

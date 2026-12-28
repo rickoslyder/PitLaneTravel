@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import Image from "next/image"
 import Link from "next/link"
@@ -126,7 +127,7 @@ function AirportFacts({ travel }: { travel: CircuitTravelContent }) {
           return (
             <li key={airport.code ?? `${airport.name}-${index}`}>
               <span className="font-medium">{label}</span>
-              {remainder}
+              {measured(remainder)}
             </li>
           )
         })}

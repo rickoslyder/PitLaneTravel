@@ -27,6 +27,7 @@ import {
 } from "@/lib/grandstand-flags"
 import { Check, X } from "lucide-react"
 import { withMiles } from "@/lib/format-distance"
+import { measured } from "@/components/units/measure"
 import type { GrandstandPhoto } from "@/lib/grandstand-media"
 
 function Fact({
@@ -196,13 +197,13 @@ export function GrandstandCard({
         ) : null}
 
         {description ? (
-          <p className="text-foreground text-base">{description}</p>
+          <p className="text-foreground text-base">{measured(description)}</p>
         ) : null}
 
         {views.length > 0 ? (
           <p className="text-muted-foreground text-base">
             <span className="text-foreground font-medium">Looks onto </span>
-            {views.join(", ")}
+            {measured(views.join(", "))}
           </p>
         ) : null}
 
@@ -223,7 +224,7 @@ export function GrandstandCard({
                           className="text-success mt-0.5 size-3.5 shrink-0"
                           aria-hidden="true"
                         />
-                        <span>{pro}</span>
+                        <span>{measured(pro)}</span>
                       </li>
                     ))}
                   </ul>
@@ -243,7 +244,7 @@ export function GrandstandCard({
                           className="text-destructive mt-0.5 size-3.5 shrink-0"
                           aria-hidden="true"
                         />
-                        <span>{con}</span>
+                        <span>{measured(con)}</span>
                       </li>
                     ))}
                   </ul>

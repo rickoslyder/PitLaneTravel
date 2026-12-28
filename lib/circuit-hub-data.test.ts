@@ -1,3 +1,4 @@
+import { usReaderMarkup } from "@/lib/units/reader-markup"
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 import { createElement } from "react"
@@ -184,7 +185,9 @@ function bare(): CircuitHubInput {
 
 function render(value: CircuitHubInput) {
   const hub = buildCircuitHub(value)
-  const html = renderToStaticMarkup(createElement(CircuitHubView, { hub }))
+  const html = usReaderMarkup(
+    renderToStaticMarkup(createElement(CircuitHubView, { hub }))
+  )
   return { hub, html }
 }
 

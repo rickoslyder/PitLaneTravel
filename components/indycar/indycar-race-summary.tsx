@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import type { ReactNode } from "react"
 import { Check } from "lucide-react"
 import { RaceSessionTable } from "@/components/races/tabs/RaceSessionTable"
@@ -331,7 +332,9 @@ export function IndyCarRaceTemplate({
             </div>
             <figcaption className="space-y-1 border-t p-3">
               {template?.trackCaption ? (
-                <p className="text-sm font-semibold">{template.trackCaption}</p>
+                <p className="text-sm font-semibold">
+                  {measured(template.trackCaption)}
+                </p>
               ) : null}
               {maps ? <IndyCarMapCredit note="Our drawing." /> : null}
             </figcaption>

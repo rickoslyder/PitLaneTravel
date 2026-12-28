@@ -1,3 +1,4 @@
+import { usReaderMarkup } from "@/lib/units/reader-markup"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
@@ -22,12 +23,14 @@ const render = (
   venue: IndyCarVenue,
   coordinates: IndyCarCoordinates | null = null
 ) =>
-  renderToStaticMarkup(
-    createElement(IndyCarGettingThere, {
-      venue,
-      circuitType: null,
-      coordinates
-    })
+  usReaderMarkup(
+    renderToStaticMarkup(
+      createElement(IndyCarGettingThere, {
+        venue,
+        circuitType: null,
+        coordinates
+      })
+    )
   )
 
 const visible = (html: string) =>

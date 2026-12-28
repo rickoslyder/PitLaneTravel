@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
@@ -90,7 +91,7 @@ export function NascarNextRace({
           {distance ? (
             <div>
               <dt className="text-muted-foreground">Distance</dt>
-              <dd className="font-medium">{distance}</dd>
+              <dd className="font-medium">{measured(distance)}</dd>
             </div>
           ) : null}
           <div>

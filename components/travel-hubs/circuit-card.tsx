@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import Link from "next/link"
 import { ArrowRight, MapPin } from "lucide-react"
 import { formatTravelDistance } from "@/lib/brand-format"
@@ -67,7 +68,7 @@ function GlanceFacts({
           pending={!journeyLine(circuit)}
           pendingLabel={TRAVEL_HUB_UI.journeyTimesPending}
         >
-          {journeyLine(circuit)}
+          {measured(journeyLine(circuit))}
         </FactTile>
       </dl>
     )
