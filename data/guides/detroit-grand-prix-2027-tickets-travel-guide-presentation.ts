@@ -97,7 +97,7 @@ export const detroitGp2027Presentation: GuidePresentation = {
             heading: "Not allowed",
             tone: "no",
             items: [
-              "Weapons, drones, skateboards, scooters and bicycles",
+              "Weapons, drones, skateboards, scooters (mobility aid devices excepted) and bicycles",
               "Glass, alcohol, video cameras and tripods",
               "Large strollers, ladders, chairs, flags and banners",
               "Pets other than assistance dogs"
