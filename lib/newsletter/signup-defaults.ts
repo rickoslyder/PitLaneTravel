@@ -241,6 +241,13 @@ const GUIDE_DEFAULTS_BY_SLUG: ReadonlyMap<
     }
   ],
   [
+    "barber-indycar-2027-tickets-travel-planner",
+    {
+      heading: "Get Barber Motorsports Park updates",
+      preselected: ["circuit:barber-motorsports-park"]
+    }
+  ],
+  [
     "motogp-sachsenring-2027-tickets-travel-guide",
     {
       heading: "Get Sachsenring updates",
