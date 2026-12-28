@@ -11,6 +11,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Larry D. Moore",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Barbara_Jordan_Terminal_Expansion_2021.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Larry D. Moore, CC BY 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Barbara_Jordan_Terminal_Expansion_2021.jpg" target="_blank" rel="noopener noreferrer">Larry D. Moore</a>, via <a href="https://commons.wikimedia.org/wiki/File:Barbara_Jordan_Terminal_Expansion_2021.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
@@ -28,6 +29,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Zach Catanzareti Photo",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Circuit_of_the_americas_cota_(52781066233).jpg",
+    seriesScope: ["nascar"],
     credit: "Photo: Zach Catanzareti Photo, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Circuit_of_the_americas_cota_(52781066233).jpg" target="_blank" rel="noopener noreferrer">Zach Catanzareti Photo</a>, via <a href="https://commons.wikimedia.org/wiki/File:Circuit_of_the_americas_cota_(52781066233).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
@@ -44,6 +46,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "United Autosports",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:2019%E2%80%9320_FIA_World_Endurance_Championship_-_2020_Lone_Star_Le_Mans_-_Circuit_of_the_Americas.jpg",
+    seriesScope: ["wec"],
     credit: "Photo: United Autosports, CC BY-SA 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:2019%E2%80%9320_FIA_World_Endurance_Championship_-_2020_Lone_Star_Le_Mans_-_Circuit_of_the_Americas.jpg" target="_blank" rel="noopener noreferrer">United Autosports</a>, via <a href="https://commons.wikimedia.org/wiki/File:2019%E2%80%9320_FIA_World_Endurance_Championship_-_2020_Lone_Star_Le_Mans_-_Circuit_of_the_Americas.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
@@ -59,6 +62,7 @@ const photos: readonly CircuitPhoto[] = [
     ],
     author: "Steve (mrlaugh)",
     sourcePageUrl: "https://www.flickr.com/photos/mrlaugh/11243782573",
+    seriesScope: ["f1"],
     credit: "Photo: Steve (mrlaugh), CC BY-SA 2.0 (cropped), via Flickr",
     creditHtml:
       'Photo: <a href="https://www.flickr.com/photos/mrlaugh/11243782573" target="_blank" rel="noopener noreferrer">Steve (mrlaugh)</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a> (cropped), via <a href="https://www.flickr.com/photos/mrlaugh/11243782573" target="_blank" rel="noopener noreferrer">Flickr</a>',

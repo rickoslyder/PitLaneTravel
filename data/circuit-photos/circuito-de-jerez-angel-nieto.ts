@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "El Pantera",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Circuito_Jerez_-_20170528_140446.jpg",
+    seriesScope: ["motogp"],
     credit:
       "Photo: El Pantera, CC BY-SA 4.0, via Wikimedia Commons. Cropped from the original.",
     creditHtml:

@@ -1,3 +1,5 @@
+import type { PhotoSeriesScope } from "@/lib/photo-series-scope"
+
 export type CircuitPhotoSlot =
   | "photo-hero"
   | "photo-overview"
@@ -24,6 +26,8 @@ export type CircuitPhoto = {
   creditHtml: string
   licence: string
   licenceUrl: string
+  /** The championships this photograph may be shown for. */
+  seriesScope: PhotoSeriesScope
   /** The day the licence was read on the file page, as yyyy-mm-dd. */
   licenceCheckedOn?: string
   /** Describes this photograph. Without it, the page writes a generic one. */

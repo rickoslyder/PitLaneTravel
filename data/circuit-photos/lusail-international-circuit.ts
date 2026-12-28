@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Randwick",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Doha_Metro_Red_Line.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Randwick, CC0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Doha_Metro_Red_Line.jpg" target="_blank" rel="noopener noreferrer">Randwick</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Doha_Metro_Red_Line.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
@@ -32,6 +33,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Trinidade",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG",
+    seriesScope: ["motogp"],
     credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG" target="_blank" rel="noopener noreferrer">Trinidade</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
@@ -52,6 +54,7 @@ const photos: readonly CircuitPhoto[] = [
     ],
     author: "Trinidade",
     sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
+    seriesScope: ["motogp"],
     credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Trinidade</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
@@ -68,6 +71,7 @@ const photos: readonly CircuitPhoto[] = [
     sizes: [{ width: 960, height: 1200 }],
     author: "Trinidade",
     sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
+    seriesScope: ["motogp"],
     credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Trinidade</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
@@ -86,6 +90,7 @@ const photos: readonly CircuitPhoto[] = [
     ],
     author: "Trinidade",
     sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
+    seriesScope: ["motogp"],
     credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Trinidade</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',

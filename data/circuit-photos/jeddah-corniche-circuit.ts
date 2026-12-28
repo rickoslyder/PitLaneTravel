@@ -11,6 +11,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "CAPTAIN RAJU",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:King_Abdulaziz_International_Airport_in_2022.01.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: CAPTAIN RAJU, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:King_Abdulaziz_International_Airport_in_2022.01.jpg" target="_blank" rel="noopener noreferrer">CAPTAIN RAJU</a>, via <a href="https://commons.wikimedia.org/wiki/File:King_Abdulaziz_International_Airport_in_2022.01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
@@ -27,6 +28,7 @@ const photos: readonly CircuitPhoto[] = [
     ],
     author: "OpenStreetMap contributors",
     sourcePageUrl: "https://www.openstreetmap.org/#map=16/21.6319/39.1044",
+    seriesScope: "agnostic",
     credit:
       "Track layout: drawn from OpenStreetMap data, © OpenStreetMap contributors, ODbL",
     creditHtml:
@@ -48,6 +50,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Ilmarry",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:MOSQUE-ON-WATER.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Ilmarry, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:MOSQUE-ON-WATER.jpg" target="_blank" rel="noopener noreferrer">Ilmarry</a>, via <a href="https://commons.wikimedia.org/wiki/File:MOSQUE-ON-WATER.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',

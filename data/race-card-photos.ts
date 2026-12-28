@@ -3,6 +3,7 @@
  * Each credit is the photographer, the licence, and the file page.
  */
 
+import type { PhotoSeriesScope } from "@/lib/photo-series-scope"
 import { RACE_HERO_MAPS, type RaceHeroMap } from "@/data/race-hero-maps"
 
 export type RaceCardPhotoUse = {
@@ -29,6 +30,8 @@ export type RaceCardPhoto = {
   licenceUrl: string
   /** The file page: Wikimedia Commons, or the site named in `sourceName`. */
   commonsUrl: string
+  /** The championships this photograph may be shown for. */
+  seriesScope: PhotoSeriesScope
   /** The photo site, when the file page is not on Wikimedia Commons. */
   sourceName?: string
   /** Shows a series' car at no particular venue, so circuit pages skip it. */
@@ -56,6 +59,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2014_Sepang.jpeg",
+    seriesScope: ["motogp"],
     hero: {
       width: 1600,
       height: 900,
@@ -88,6 +92,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Pol_Espargar%C3%B3,_Fabio_Di_Giannantonio,_Takaaki_Nakagami_and_Darryn_Binder_2022_Valencia.jpg",
+    seriesScope: ["motogp"],
     races: [
       {
         slug: "grand-prix-of-valencia-2026-motogp-2026",
@@ -103,6 +108,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Circuit_of_the_Americas,_Austin,_TX_(30066328424).jpg",
+    seriesScope: ["f1"],
     races: [
       { slug: "austin-e-prix-2027-formula-e-2027", name: "Austin E-Prix 2027" }
     ]
@@ -115,6 +121,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/3.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:2026-0119_CFP_NCG_pregame_view_-_exterior.jpeg",
+    seriesScope: "agnostic",
     races: [
       { slug: "miami-e-prix-2027-formula-e-2027", name: "Miami E-Prix 2027" }
     ]
@@ -127,6 +134,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez_2019_Buriram_11.jpeg",
+    seriesScope: ["motogp"],
     races: [
       {
         slug: "grand-prix-of-thailand-2027-motogp-2027",
@@ -142,6 +150,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Pista_f%C3%B3rmula_E_2023.jpg",
+    seriesScope: ["formula-e"],
     races: [
       {
         slug: "sao-paulo-e-prix-2027-formula-e-2027",
@@ -157,6 +166,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg",
+    seriesScope: ["motogp"],
     circuitImageUrl: "/images/race-cards/lusail-motogp.webp",
     races: [
       { slug: "qatar-grand-prix-2025", name: "Qatar Grand Prix 2025" },
@@ -171,6 +181,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_May_2026_8.jpg",
+    seriesScope: ["indycar"],
     races: [
       {
         slug: "111th-running-of-the-indianapolis-500-2027-indycar-2027",
@@ -186,6 +197,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Moto_GP_2026-_Goi%C3%A2nia.jpg",
+    seriesScope: ["motogp"],
     races: [
       {
         slug: "grand-prix-of-brazil-2027-motogp-2027",
@@ -201,6 +213,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Formula_one_Circuit_Park_in_the_dunes_of_Zandvoort_in_the_Netherlands_(47856564401).jpg",
+    seriesScope: "agnostic",
     circuitImageUrl: "/images/race-cards/zandvoort-circuit.webp",
     races: [
       { slug: "dutch-grand-prix-2025", name: "Dutch Grand Prix 2025" },
@@ -223,6 +236,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Internacional_do_Algarve_-_Portim%C3%A3o_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_(53656876708).jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "portuguese-grand-prix-2027-f1-2027",
@@ -238,6 +252,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Circuito_de_Madrid_Jarama_-_RACE,_o_%22Circuito_del_Jarama%22._Comunidad_de_Madrid._Espa%C3%B1a,_Spain.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "madrid-e-prix-2027-race-1-formula-e-2027",
@@ -257,6 +272,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Turn_10_Mandalika_International_Circuit.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "grand-prix-of-indonesia-2027-motogp-2027",
@@ -272,6 +288,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Adelaide_Street_Circuit.jpg",
+    seriesScope: ["motogp"],
     races: [
       {
         slug: "grand-prix-of-australia-2027-motogp-2027",
@@ -287,6 +304,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Yas_Marina_circuit_by_night.jpg",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/yas-marina-formula-1-night.webp",
     races: [
       { slug: "abu-dhabi-grand-prix-2025", name: "Abu Dhabi Grand Prix 2025" },
@@ -303,6 +321,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl: "https://commons.wikimedia.org/wiki/File:Monaco_F1_2023.jpg",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/monaco-harbour-grand-prix.webp",
     races: [
       { slug: "monaco-grand-prix-2025", name: "Monaco Grand Prix 2025" },
@@ -321,6 +340,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Albert_Park_circuit_main_straight,_pictured_from_above_teams%27_garages_in_2022.jpg",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/albert-park-formula-1.webp",
     races: [
       {
@@ -345,6 +365,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:2025_Emilia_Romagna_Grand_Prix_01.jpg",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/imola-formula-1.webp",
     races: [
       { slug: "imola-grand-prix-2025", name: "Emilia Romagna Grand Prix 2025" }
@@ -358,6 +379,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Main_straight_-_Mexican_Grand_Prix_16.JPG",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/mexico-city-formula-1.webp",
     races: [
       { slug: "mexico-grand-prix-2025", name: "Mexico City Grand Prix 2025" },
@@ -379,6 +401,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:F%C3%B3rmula_1_Heineken_Grande_Pr%C3%AAmio_de_S%C3%A3o_Paulo_2022_(52497099897).jpg",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/interlagos-formula-1.webp",
     races: [
       { slug: "brazil-grand-prix-2025", name: "São Paulo Grand Prix 2025" },
@@ -396,6 +419,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Franco_Colapinto_2025_Italian_Grand_Prix_FP3.jpg",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/monza-formula-1.webp",
     races: [
       { slug: "monza-grand-prix-2025", name: "Italian Grand Prix 2025" },
@@ -413,6 +437,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:First_lap_2014_Bahrain_Grand_Prix_(1).jpg",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/bahrain-formula-1.webp",
     races: [
       { slug: "bahrain-grand-prix-2025", name: "Bahrain Grand Prix 2025" },
@@ -430,6 +455,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_3.jpg",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/baku-formula-1.webp",
     races: [
       {
@@ -450,6 +476,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:2024_Spanish_Grand_Prix_(53810013882).jpg",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/barcelona-formula-1.webp",
     races: [
       { slug: "spanish-grand-prix-2025", name: "Spanish Grand Prix 2025" },
@@ -467,6 +494,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Circuit_de_Spa-Francorchamps_03.jpg",
+    seriesScope: "agnostic",
     circuitImageUrl: "/images/race-cards/spa-formula-1.webp",
     races: [
       { slug: "belgian-grand-prix-2025", name: "Belgian Grand Prix 2025" },
@@ -488,6 +516,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Opening_lap_of_the_2025_Canadian_Grand_Prix_(cropped).jpg",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/montreal-formula-1.webp",
     races: [
       { slug: "canada-grand-prix-2025", name: "Canadian Grand Prix 2025" },
@@ -505,6 +534,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Circuit_of_the_Americas_-_Main_Straight.jpg",
+    seriesScope: "agnostic",
     circuitImageUrl: "/images/race-cards/cota-formula-1.webp",
     races: [
       { slug: "austin-grand-prix-2025", name: "United States Grand Prix 2025" },
@@ -526,6 +556,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Hungarian_Formula_1_GP_-_main_straight.jpg",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/hungaroring-formula-1.webp",
     races: [
       { slug: "hungarian-grand-prix-2025", name: "Hungarian Grand Prix 2025" },
@@ -547,6 +578,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Las_Vegas_Grand_Prix_(54941205212).jpg",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/las-vegas-formula-1.webp",
     races: [
       { slug: "las-vegas-grand-prix-2025", name: "Las Vegas Grand Prix 2025" },
@@ -564,6 +596,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Singapore_Grand_Prix_F1_Race_(53185165012).jpg",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/marina-bay-formula-1.webp",
     races: [
       { slug: "singapore-grand-prix-2025", name: "Singapore Grand Prix 2025" },
@@ -585,6 +618,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Start-Finish_Straight_at_the_2024_Miami_Grand_Prix.jpg",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/miami-formula-1.webp",
     races: [
       { slug: "miami-grand-prix-2025", name: "Miami Grand Prix 2025" },
@@ -600,6 +634,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2025_Nr._1_Verstappen.jpg",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/red-bull-ring-formula-1.webp",
     races: [
       { slug: "austrian-grand-prix-2025", name: "Austrian Grand Prix 2025" },
@@ -617,6 +652,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Bottas_%26_Zhou_on_the_grid_-_Sprint_race,_Chinese_GP_2024.jpg",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/shanghai-formula-1.webp",
     races: [
       { slug: "chinese-grand-prix-2025", name: "Chinese Grand Prix 2025" },
@@ -634,6 +670,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:2024_British_Grand_Prix,_drivers_parade_(1).jpg",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/silverstone-formula-1.webp",
     races: [
       { slug: "british-grand-prix-2025", name: "British Grand Prix 2025" },
@@ -651,6 +688,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:2012_Japanese_GP_opening_lap.jpg",
+    seriesScope: ["f1"],
     circuitImageUrl: "/images/race-cards/suzuka-formula-1.webp",
     races: [
       { slug: "japan-grand-prix-2025", name: "Japanese Grand Prix 2025" },
@@ -667,6 +705,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licence: "Pexels License",
     licenceUrl: "https://www.pexels.com/license/",
     commonsUrl: "https://www.pexels.com/photo/12692700/",
+    seriesScope: ["f1"],
     sourceName: "Pexels",
     circuitImageUrl: "/images/race-cards/jeddah-formula-1.webp",
     races: [
@@ -691,6 +730,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licence: "CC BY 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl: "https://www.flickr.com/photos/box_repsol/38505982610/",
+    seriesScope: ["motogp"],
     sourceName: "Flickr",
     races: [
       {
@@ -706,6 +746,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licence: "CC BY 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl: "https://www.flickr.com/photos/box_repsol/51008967553/",
+    seriesScope: ["motogp"],
     sourceName: "Flickr",
     races: [
       {
@@ -722,6 +763,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:2022_8_Hours_of_Bahrain_-_The_start_of_the_race.jpg",
+    seriesScope: ["wec"],
     races: [
       {
         slug: "bapco-energies-8-hours-of-bahrain-2026-wec-2026",
@@ -737,6 +779,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:2012_Honda_Grand_Prix_of_St._Petersburg_Progress_Energy_Corners.jpg",
+    seriesScope: ["indycar"],
     races: [
       {
         slug: "grand-prix-of-st-petersburg-2027-indycar-2027",
@@ -751,6 +794,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl: "https://commons.wikimedia.org/wiki/File:PIR_A.jpg",
+    seriesScope: ["indycar", "nascar"],
     races: [
       {
         slug: "indycar-at-phoenix-2027-indycar-2027",
@@ -766,6 +810,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Barber_Motorsports_Park,_Birmingham,_Alabama.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "indy-grand-prix-at-barber-2027-indycar-2027",
@@ -780,6 +825,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl: "https://commons.wikimedia.org/wiki/File:Imola_6h_2026.jpg",
+    seriesScope: ["wec"],
     races: [
       { slug: "6-hours-of-imola-2027-wec-2027", name: "6 Hours of Imola 2027" }
     ]
@@ -792,6 +838,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:LongBeachCircuit-NearEndOfSeaside_(33976607063).jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "grand-prix-of-long-beach-2027-indycar-2027",
@@ -807,6 +854,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:The_Silverstone_%27Wing%27_as_seen_from_the_Porsche_Experience_Centre_-_Flickr_-_Supermac1961.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "6-hours-of-silverstone-2027-wec-2027",
@@ -822,6 +870,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Kansas_Speedway_Aerial.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "indycar-at-kansas-speedway-2027-indycar-2027",
@@ -837,6 +886,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Indianapolis-motor-speedway-1848561.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "sonsio-grand-prix-2027-indycar-2027",
@@ -852,6 +902,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Circuit_de_la_Sarthe_Ford_Chicanes.jpg",
+    seriesScope: ["wec"],
     races: [
       {
         slug: "24-hours-of-le-mans-2027-wec-2027",
@@ -867,6 +918,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Gateway_MSP_Circle_Track_Tower.jpg",
+    seriesScope: ["nascar"],
     races: [
       {
         slug: "indy-at-world-wide-technology-raceway-2027-indycar-2027",
@@ -882,6 +934,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:10.27.07_Road_America_-_frontstretch,_pit_lane.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "grand-prix-at-road-america-2027-indycar-2027",
@@ -897,6 +950,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Mid-Ohio_Sports_Car_Course_(16168219601).jpg",
+    seriesScope: ["indycar"],
     races: [
       {
         slug: "indy-at-mid-ohio-2027-indycar-2027",
@@ -912,6 +966,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Jos%C3%A9_Carlos_Pace_02.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "rolex-6-hours-of-sao-paulo-2027-wec-2027",
@@ -931,6 +986,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Curvas_1-6_de_Circuit_de_Barcelona-Catalunya_Montmel%C3%B3_(2023).jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "grand-prix-of-barcelona-2027-indycar-2027",
@@ -946,6 +1002,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:2024_Hy-Vee_Milwaukee_Mile_250s_079_(Milwaukee_Mile).jpg",
+    seriesScope: ["indycar"],
     races: [
       {
         slug: "milwaukee-mile-race-1-2027-indycar-2027",
@@ -965,6 +1022,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Laguna_Seca%27s_Corkscrew_-_2014_(2).jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "grand-prix-of-monterey-2027-indycar-2027",
@@ -980,6 +1038,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:2019%E2%80%9320_FIA_World_Endurance_Championship_-_2020_Lone_Star_Le_Mans_-_Circuit_of_the_Americas.jpg",
+    seriesScope: ["wec"],
     races: [
       {
         slug: "lone-star-le-mans-2027-wec-2027",
@@ -995,6 +1054,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Fuji_Speedway_with_Mount_Fuji.jpg",
+    seriesScope: ["wec"],
     races: [
       { slug: "6-hours-of-fuji-2027-wec-2027", name: "6 Hours of Fuji 2027" }
     ]
@@ -1008,6 +1068,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       "https://commons.wikimedia.org/wiki/File:Super_Speedway_(Twin_Ring_Motegi)_01.JPG",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Super_Speedway_(Twin_Ring_Motegi)_01.JPG",
+    seriesScope: ["motogp"],
     races: [
       {
         slug: "grand-prix-of-japan-2027-motogp-2027",
@@ -1022,6 +1083,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licence: "Public domain",
     licenceUrl: "https://commons.wikimedia.org/wiki/File:Sepang_tribune.jpg",
     commonsUrl: "https://commons.wikimedia.org/wiki/File:Sepang_tribune.jpg",
+    seriesScope: ["motogp"],
     races: [
       {
         slug: "grand-prix-of-malaysia-2027-motogp-2027",
@@ -1037,6 +1099,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Fairmont_Hairpin_Monaco_IMG_1012.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "monaco-e-prix-2027-race-1-formula-e-2027",
@@ -1056,6 +1119,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Brands_Hatch_Sheene_Curve_2018_(45518207712).jpg",
+    seriesScope: ["formula-e"],
     races: [
       {
         slug: "london-e-prix-2027-race-1-formula-e-2027",
@@ -1071,6 +1135,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Brands_Hatch_Indy_circuit_from_above_-_geograph.org.uk_-_7773314.jpg",
+    seriesScope: ["formula-e"],
     races: [
       {
         slug: "london-e-prix-2027-race-2-formula-e-2027",
@@ -1085,6 +1150,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl: "https://commons.wikimedia.org/wiki/File:RTT_2018.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "shanghai-e-prix-2027-race-1-formula-e-2027",
@@ -1104,6 +1170,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez_01.jpg",
+    seriesScope: ["f1"],
     races: [
       {
         slug: "mexico-city-e-prix-2027-formula-e-2027",
@@ -1119,6 +1186,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit_back_straight.jpg",
+    seriesScope: ["f1"],
     races: [
       {
         slug: "bahrain-grand-prix-2027-f1-2027",
@@ -1133,6 +1201,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licence: "CC BY 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl: "https://commons.wikimedia.org/wiki/File:Qatar_MotoGP_2010.jpg",
+    seriesScope: ["motogp"],
     races: [
       {
         slug: "grand-prix-of-qatar-2027-motogp-2027",
@@ -1148,6 +1217,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Suzukacircuit_main-straight.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "japanese-grand-prix-2027-f1-2027",
@@ -1163,6 +1233,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.5/ar",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_G%C3%A1lvez_vista_a%C3%A9rea.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "grand-prix-of-argentina-2027-motogp-2027",
@@ -1178,6 +1249,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Shanghai_International_Circuit,_April_7,_2018_SkySat.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "chinese-grand-prix-2027-f1-2027",
@@ -1193,6 +1265,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Circuit_of_the_Americas,_April_22,_2018_SkySat.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "grand-prix-of-the-united-states-2027-motogp-2027",
@@ -1208,6 +1281,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Formel_E_in_Berlin_1.JPG",
+    seriesScope: ["formula-e"],
     races: [
       {
         slug: "berlin-e-prix-2027-race-1-formula-e-2027",
@@ -1223,6 +1297,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Circuito_Jerez_-_20170528_140446.jpg",
+    seriesScope: ["motogp"],
     races: [
       {
         slug: "grand-prix-of-spain-2027-motogp-2027",
@@ -1238,6 +1313,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Formel_E_in_Berlin_2.JPG",
+    seriesScope: ["formula-e"],
     races: [
       {
         slug: "berlin-e-prix-2027-race-2-formula-e-2027",
@@ -1253,6 +1329,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:2022_4_Hours_of_Spa-Francorchamps_-_Circuit.jpg",
+    seriesScope: ["wec"],
     races: [
       {
         slug: "totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027",
@@ -1267,6 +1344,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licence: "CC BY-SA 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl: "https://commons.wikimedia.org/wiki/File:Bugatti_Circuit1.jpg",
+    seriesScope: ["motogp"],
     races: [
       {
         slug: "grand-prix-of-france-2027-motogp-2027",
@@ -1282,6 +1360,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_in_2026.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "canadian-grand-prix-2027-f1-2027",
@@ -1296,6 +1375,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licence: "CC BY 3.0",
     licenceUrl: "https://creativecommons.org/licenses/by/3.0",
     commonsUrl: "https://commons.wikimedia.org/wiki/File:Ducati_ambience.jpg",
+    seriesScope: ["motogp"],
     races: [
       {
         slug: "grand-prix-of-italy-2027-motogp-2027",
@@ -1311,6 +1391,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Barcelona,_Circuit_de_Catalunya_(Ank_kumar)_06.jpg",
+    seriesScope: ["motogp"],
     races: [
       {
         slug: "grand-prix-of-catalunya-2027-motogp-2027",
@@ -1326,6 +1407,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg",
+    seriesScope: ["motogp"],
     races: [
       {
         slug: "grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027",
@@ -1341,6 +1423,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Silverstone_Circuit,_July_2,_2018_SkySat.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "british-grand-prix-2027-f1-2027",
@@ -1356,6 +1439,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Sachsenring_(view_from_the_southwest).jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "grand-prix-of-germany-2027-motogp-2027",
@@ -1371,6 +1455,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Luftaufnahme_(c)Red_Bull_Ring.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "austrian-grand-prix-2027-f1-2027",
@@ -1386,6 +1471,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Okruh_20180422_072410.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "grand-prix-of-czechia-2027-motogp-2027",
@@ -1401,6 +1487,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Tokyo_Street_Circuit_turn_9_-_turn10_2024_Tokyo_e-Prix.jpg",
+    seriesScope: ["formula-e"],
     races: [
       {
         slug: "tokyo-e-prix-2027-race-1-formula-e-2027",
@@ -1420,6 +1507,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Silverstone,_England,_on_Grand_Prix_day_(38713135300).jpg",
+    seriesScope: ["f1"],
     races: [
       {
         slug: "grand-prix-of-great-britain-2027-motogp-2027",
@@ -1435,6 +1523,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Ua-elms-rbr-2018-119.jpg",
+    seriesScope: ["wec"],
     races: [
       {
         slug: "grand-prix-of-austria-2027-motogp-2027",
@@ -1450,6 +1539,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Autodromo_Nazionale_di_Monza,_first_chicane_-_Flickr_-_crash71100.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "italian-grand-prix-2027-f1-2027",
@@ -1465,6 +1555,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Misano_World_Circuit_Panoramica_(Misano_Adriatico).jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "grand-prix-of-san-marino-and-the-rimini-riviera-2027-motogp-2027",
@@ -1480,6 +1571,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Motorland_Arag%C3%B3n,_recta_principal.jpg",
+    seriesScope: ["motogp"],
     races: [
       {
         slug: "grand-prix-of-aragon-2027-motogp-2027",
@@ -1495,6 +1587,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Istanbul_Park_aerial.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "turkish-grand-prix-2027-f1-2027",
@@ -1510,6 +1603,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Bahrain-International-Circuit-curve-19-vip-tower.JPG",
+    seriesScope: ["motogp"],
     races: [
       {
         slug: "bapco-energies-8-hours-of-bahrain-2027-wec-2027",
@@ -1525,6 +1619,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:2024_Las_Vegas_Grand_Prix_at_the_Sphere_-_Saturday,_November_23,_Orbi.jpg",
+    seriesScope: ["f1"],
     races: [
       {
         slug: "las-vegas-grand-prix-2027-f1-2027",
@@ -1539,6 +1634,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licence: "CC BY-SA 3.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     commonsUrl: "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG",
+    seriesScope: ["motogp"],
     races: [
       { slug: "qatar-grand-prix-2027-f1-2027", name: "Qatar Grand Prix 2027" },
       { slug: "qatar-1812km-2027-wec-2027", name: "Qatar 1812km 2027" }
@@ -1552,6 +1648,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Sunset_at_Yas_Marina_circuit_-_Abu_Dhabi_2014.jpg",
+    seriesScope: "agnostic",
     races: [
       {
         slug: "abu-dhabi-grand-prix-2027-f1-2027",
@@ -1567,6 +1664,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/3.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Portland_International_Raceway_entrance.jpg",
+    seriesScope: ["indycar"],
     races: [
       {
         slug: "grand-prix-of-portland-2027-indycar-2027",
@@ -1581,6 +1679,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licence: "Pexels License",
     licenceUrl: "https://www.pexels.com/license/",
     commonsUrl: "https://www.pexels.com/photo/28403116/",
+    seriesScope: ["f1"],
     sourceName: "Pexels",
     races: [
       {
@@ -1597,6 +1696,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Internacional_do_Algarve_(2012-09-23),_by_Klugschnacker_in_Wikipedia_(16).JPG",
+    seriesScope: ["motogp"],
     races: [
       {
         slug: "grand-prix-of-portugal-2027-motogp-2027",
@@ -1612,6 +1712,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Afici%C3%B3n_en_la_segunda_curva_en_ricardo_tormo.jpg",
+    seriesScope: ["motogp"],
     races: [
       {
         slug: "grand-prix-of-valencia-2027-motogp-2027",
@@ -1633,6 +1734,7 @@ export type RaceCardMap = {
   src: string
   alt: string
   credit: RaceHeroMap["credit"]
+  seriesScope: PhotoSeriesScope
   races: readonly RaceCardPhotoUse[]
 }
 
@@ -1664,6 +1766,8 @@ export const RACE_CARD_MAPS: readonly RaceCardMap[] = RACE_CARD_MAP_SLUGS.map(
       src: map.wide.light.src,
       alt: map.alt,
       credit: map.credit,
+      // A drawing of the streets: no series' cars or branding.
+      seriesScope: "agnostic",
       races: slugs.map(slug => {
         const race = map.races.find(entry => entry.slug === slug)
         if (!race) throw new Error(`${slug} is not a page of ${mapId}`)

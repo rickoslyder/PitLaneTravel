@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Martin Kraft",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Tempelhof_Radarturm.jpg",
+    seriesScope: "agnostic",
     credit:
       "Photo: Martin Kraft, CC BY-SA 3.0, via Wikimedia Commons. Cropped from the original.",
     creditHtml:

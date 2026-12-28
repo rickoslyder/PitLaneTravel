@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Lutz H",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Automotodrom_Brno_Omega.JPG",
+    seriesScope: ["motogp"],
     credit:
       "Photo: Lutz H, CC BY 2.0 DE, via Wikimedia Commons. Cropped from the original.",
     creditHtml:

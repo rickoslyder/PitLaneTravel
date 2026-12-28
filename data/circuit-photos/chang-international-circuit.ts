@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "::::=UT=::::",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Isan,_Mueang_Buri_Ram_District,_Buri_Ram_31000,_Thailand_-_panoramio_(8).jpg",
+    seriesScope: ["motogp"],
     credit: "Photo: ::::=UT=::::, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Isan,_Mueang_Buri_Ram_District,_Buri_Ram_31000,_Thailand_-_panoramio_(8).jpg" target="_blank" rel="noopener noreferrer">::::=UT=::::</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Isan,_Mueang_Buri_Ram_District,_Buri_Ram_31000,_Thailand_-_panoramio_(8).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
@@ -33,6 +34,7 @@ const photos: readonly CircuitPhoto[] = [
     ],
     author: "Box Repsol",
     sourcePageUrl: "https://www.flickr.com/photos/box_repsol/38505981650/",
+    seriesScope: ["motogp"],
     credit: "Photo: Box Repsol, CC BY 2.0, via Flickr",
     creditHtml:
       'Photo: <a href="https://www.flickr.com/photos/box_repsol/38505981650/" target="_blank" rel="noopener noreferrer">Box Repsol</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, via <a href="https://www.flickr.com/photos/box_repsol/38505981650/" target="_blank" rel="noopener noreferrer">Flickr</a>',
@@ -53,6 +55,7 @@ const photos: readonly CircuitPhoto[] = [
     ],
     author: "Box Repsol",
     sourcePageUrl: "https://www.flickr.com/photos/box_repsol/38505981650/",
+    seriesScope: ["motogp"],
     credit: "Photo: Box Repsol, CC BY 2.0, via Flickr",
     creditHtml:
       'Photo: <a href="https://www.flickr.com/photos/box_repsol/38505981650/" target="_blank" rel="noopener noreferrer">Box Repsol</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, via <a href="https://www.flickr.com/photos/box_repsol/38505981650/" target="_blank" rel="noopener noreferrer">Flickr</a>',
@@ -69,6 +72,7 @@ const photos: readonly CircuitPhoto[] = [
     sizes: [{ width: 960, height: 1200 }],
     author: "Box Repsol",
     sourcePageUrl: "https://www.flickr.com/photos/box_repsol/38505981650/",
+    seriesScope: ["motogp"],
     credit: "Photo: Box Repsol, CC BY 2.0, via Flickr",
     creditHtml:
       'Photo: <a href="https://www.flickr.com/photos/box_repsol/38505981650/" target="_blank" rel="noopener noreferrer">Box Repsol</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, via <a href="https://www.flickr.com/photos/box_repsol/38505981650/" target="_blank" rel="noopener noreferrer">Flickr</a>',
@@ -89,6 +93,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Thanapas.som",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Buriram_Airport_2020.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Thanapas.som, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Buriram_Airport_2020.jpg" target="_blank" rel="noopener noreferrer">Thanapas.som</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Buriram_Airport_2020.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',

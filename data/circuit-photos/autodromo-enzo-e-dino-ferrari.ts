@@ -11,6 +11,7 @@ const photos: readonly CircuitPhoto[] = [
     ],
     author: "Marcin Pultyn",
     sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Imola_6h_2026.jpg",
+    seriesScope: ["wec"],
     credit:
       "Photo: Marcin Pultyn, CC BY-SA 4.0, via Wikimedia Commons. Cropped from the original.",
     creditHtml:

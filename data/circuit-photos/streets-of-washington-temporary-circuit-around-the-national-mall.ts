@@ -13,6 +13,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Sgt. 1st Class Curt Loter",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Freedom_250_Grand_Prix_9884082.jpg",
+    seriesScope: ["indycar"],
     credit:
       "Photo: Sgt. 1st Class Curt Loter, public domain, via Wikimedia Commons",
     creditHtml:
