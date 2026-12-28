@@ -262,6 +262,13 @@ const GUIDE_DEFAULTS_BY_SLUG: ReadonlyMap<
     }
   ],
   [
+    "british-motogp-silverstone-2027-tickets-travel-guide",
+    {
+      heading: "Get Silverstone Circuit updates",
+      preselected: ["circuit:silverstone-circuit"]
+    }
+  ],
+  [
     "two-races-one-trip-2027",
     {
       heading: DEFAULT_SIGNUP_HEADING,
