@@ -255,6 +255,13 @@ const GUIDE_DEFAULTS_BY_SLUG: ReadonlyMap<
     }
   ],
   [
+    "monaco-grand-prix-2027-tickets-travel-guide",
+    {
+      heading: "Get Circuit de Monaco updates",
+      preselected: ["circuit:circuit-de-monaco"]
+    }
+  ],
+  [
     "motogp-sachsenring-2027-tickets-travel-guide",
     {
       heading: "Get Sachsenring updates",
