@@ -2,6 +2,7 @@ import { raceHasFinished } from "@/lib/finished-race"
 import { ticketKeyFact } from "@/lib/race-key-facts"
 import { formatRaceWeekendLabel } from "@/lib/race-datetime"
 import { seriesDisplayName } from "@/lib/series"
+import { roundWasReplaced } from "@/lib/replaced-rounds"
 import type { RaceWithCircuitAndSeries } from "@/types/database"
 
 function placePhrase(race: RaceWithCircuitAndSeries): string | null {
@@ -45,6 +46,8 @@ export function buildRaceSummary(
 
   if (race.status === "cancelled") {
     status.push("The organiser has cancelled this race.")
+  } else if (roundWasReplaced(race.slug)) {
+    status.push("This race did not take place.")
   } else if (raceHasFinished(race, now)) {
     status.push("The race weekend has finished.")
   } else {
