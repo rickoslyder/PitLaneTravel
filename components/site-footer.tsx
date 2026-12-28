@@ -1,4 +1,5 @@
 import { OpenFromBreakpoint } from "@/components/open-from-breakpoint"
+import { UnitSwitcher } from "@/components/units/unit-switcher"
 import { brand, brandCopy } from "@/config/brand"
 import { SERIES } from "@/config/series"
 import { primaryNav } from "@/lib/site-nav"
@@ -134,6 +135,7 @@ export function SiteFooter({
             © {new Date().getFullYear()} {brand.name}. All rights reserved.
           </p>
         </div>
+        <UnitSwitcher className="mt-4 border-t pt-4" />
         <OpenFromBreakpoint />
       </div>
     </footer>

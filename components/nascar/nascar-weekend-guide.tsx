@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import Link from "next/link"
 import { ExternalLink } from "lucide-react"
 import { AirportDriveCards } from "@/components/race-trip/airport-drive-cards"
@@ -410,7 +411,7 @@ export function NascarWeekendGuide({
                 {fact.label}
               </dt>
               <dd className="mt-1 break-words font-semibold">
-                {fact.value ?? (
+                {measured(fact.value) ?? (
                   <span className="text-muted-foreground text-sm font-medium">
                     {notAnnouncedYet(NASCAR_SCHEDULE_CHECKED_ON)}
                   </span>

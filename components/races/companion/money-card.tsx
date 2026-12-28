@@ -3,6 +3,7 @@ import type { CompanionRate } from "@/lib/companion/race-companion"
 import { currencyUnit, formatCompanionTimestamp } from "@/lib/companion/format"
 import { FX_SOURCE } from "@/lib/companion/weather-fx"
 import { MoreDisclosure } from "@/components/races/guide/more-disclosure"
+import { measured } from "@/components/units/measure"
 import { CompanionCard, CompanionPill, Freshness } from "./companion-parts"
 
 /** `1.1700` as `1.17`, `0.4801` as `0.480`: enough digits to be useful. */
@@ -42,7 +43,7 @@ export function MoneyCard({
         <>
           <ul className="rc-rates" data-companion-rates="">
             {rates.map(rate => (
-              <li key={rate.base_currency}>
+              <li key={rate.base_currency} data-base={rate.base_currency}>
                 <span>{currencyUnit(rate.base_currency)}</span>
                 <span aria-hidden="true">≈</span>
                 <strong>
@@ -84,7 +85,7 @@ export function MoneyCard({
       {notes.map(note => (
         <div key={note.id} className="rc-aside" data-companion-note={note.kind}>
           <h4>{note.title}</h4>
-          <p>{note.body}</p>
+          <p>{measured(note.body)}</p>
           <Freshness day={note.verified_at} sources={note.sources} />
         </div>
       ))}

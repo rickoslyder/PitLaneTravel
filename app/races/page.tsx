@@ -6,7 +6,10 @@ import { RacesPage } from "@/components/races/RacesPage"
 import { racesIndexTrail } from "@/lib/race-trail"
 import { getRacesAction } from "@/actions/db/races-actions"
 import { requireLoaded } from "@/lib/data-loader-error"
-import { listRaceIdsWithTicketListingsAction } from "@/actions/db/ticket-listing-actions"
+import {
+  listRaceIdsWithTicketListingsAction,
+  listTicketRowStatesByRaceAction
+} from "@/actions/db/ticket-listing-actions"
 import { getPublicCoverageSummariesAction } from "@/actions/db/public-coverage-actions"
 import { coverageByRaceId } from "@/lib/public-coverage"
 import { startOfUtcDay } from "@/lib/race-calendar-window"
@@ -58,9 +61,10 @@ export default async function RacesServerPage() {
 }
 
 async function loadRacesListing() {
-  const [racesResult, ticketedRaceIds] = await Promise.all([
+  const [racesResult, ticketedRaceIds, ticketRows] = await Promise.all([
     getRacesAction(),
-    listRaceIdsWithTicketListingsAction()
+    listRaceIdsWithTicketListingsAction(),
+    listTicketRowStatesByRaceAction()
   ])
   const races = requireLoaded("getRacesAction", racesResult)
   const coverageMap = coverageByRaceId(
@@ -76,6 +80,7 @@ async function loadRacesListing() {
       coverageByRaceId={coverageMap}
       asOfIso={startOfUtcDay(new Date()).toISOString()}
       ticketedRaceIds={ticketedRaceIds ?? undefined}
+      ticketRowsByRaceId={ticketRows ?? undefined}
     />
   )
 }

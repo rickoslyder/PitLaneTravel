@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import { finishedRaceSentence } from "@/lib/replaced-rounds"
 import Link from "next/link"
 import { useContext, type ReactNode } from "react"
@@ -129,7 +130,7 @@ function GlanceStrip({
           <div>
             <dt>Track</dt>
             <dd>
-              {trackText(glance)}
+              {measured(trackText(glance))}
               <small>
                 <ExternalLink href={glance.sourceUrl}>
                   {glance.sourceName}
@@ -243,7 +244,7 @@ export function RaceKeyFacts({
                 {glance.raceStart}. {glance.sessionsNote}
               </Row>
               <Row term="Track">
-                {trackText(glance)} (
+                {measured(trackText(glance))} (
                 <ExternalLink href={glance.sourceUrl}>
                   {glance.sourceName}
                 </ExternalLink>

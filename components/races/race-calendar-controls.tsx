@@ -41,7 +41,11 @@ const FilterSheet = dynamic(
   { ssr: false }
 )
 
-type SlimRace = { date: RaceDateInput; country: string | null }
+type SlimRace = {
+  date: RaceDateInput
+  country: string | null
+  availability: string | null
+}
 
 function cardFromElement(element: HTMLElement): ListingCardData {
   const timing: RaceTiming =
@@ -53,7 +57,9 @@ function cardFromElement(element: HTMLElement): ListingCardData {
     circuitName: element.dataset.raceCircuit ?? "",
     country: element.dataset.raceCountry ?? "",
     location: element.dataset.raceLocation ?? "",
-    month: element.dataset.raceMonth ?? ""
+    month: element.dataset.raceMonth ?? "",
+    availability: element.dataset.raceAvailability ?? null,
+    searchAliases: element.dataset.raceAliases?.split("|") ?? []
   }
 }
 
@@ -64,7 +70,8 @@ function slimRaces(root: ParentNode, timing: RaceTiming): SlimRace[] {
     const country = card.dataset.raceCountry
     races.push({
       date: card.dataset.raceDate ?? "",
-      country: country ? country : null
+      country: country ? country : null,
+      availability: card.dataset.raceAvailability ?? null
     })
   })
   return races

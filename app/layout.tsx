@@ -22,6 +22,10 @@ import { racesCriticalUnblockScript } from "@/lib/races-critical-unblock"
 import { racesInlineFontCss } from "@/lib/races-critical-font"
 import { deferInterFontScript } from "@/lib/defer-inter-font"
 import { loadRacesStylesheetManifest } from "@/lib/races-stylesheet-manifest"
+import {
+  UNIT_PREFERENCE_CSS,
+  UNIT_PREFERENCE_SCRIPT
+} from "@/lib/units/preference"
 import { ClerkProvider } from "@clerk/nextjs"
 import type { Metadata } from "next"
 
@@ -77,6 +81,14 @@ export default async function RootLayout({
       <link rel="manifest" href="/site.webmanifest" />
       <html lang="en" suppressHydrationWarning>
         <head>
+          <style
+            data-unit-preference=""
+            dangerouslySetInnerHTML={{ __html: UNIT_PREFERENCE_CSS }}
+          />
+          <script
+            id="unit-preference"
+            dangerouslySetInnerHTML={{ __html: UNIT_PREFERENCE_SCRIPT }}
+          />
           {interFallbackCss ? (
             <style
               data-inter-fallback=""

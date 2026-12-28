@@ -1,3 +1,4 @@
+import { usReaderMarkup } from "@/lib/units/reader-markup"
 import { existsSync } from "node:fs"
 import path from "node:path"
 import { createElement } from "react"
@@ -121,8 +122,8 @@ describe("2027 ticket status", () => {
 
 describe("2027 6 Hours of Spa race page", () => {
   it("shows start time, track figures and prices in key facts", () => {
-    const html = renderToStaticMarkup(
-      createElement(RaceKeyFacts, { race: spaWecRace() })
+    const html = usReaderMarkup(
+      renderToStaticMarkup(createElement(RaceKeyFacts, { race: spaWecRace() }))
     )
     expect(html).toContain("Saturday, May 15, 2027, 2:00 PM local time")
     expect(html).toContain("4.4 miles (7.004 km), 20 turns")
@@ -294,7 +295,9 @@ function renderHub(
   })
   return {
     hub,
-    html: renderToStaticMarkup(createElement(CircuitHubView, { hub }))
+    html: usReaderMarkup(
+      renderToStaticMarkup(createElement(CircuitHubView, { hub }))
+    )
   }
 }
 

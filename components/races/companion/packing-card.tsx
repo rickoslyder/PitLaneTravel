@@ -1,6 +1,7 @@
 import type { RacePackingList } from "@/lib/companion/packing"
 import { formatCompanionDay } from "@/lib/companion/format"
 import { MoreDisclosure } from "@/components/races/guide/more-disclosure"
+import { measured } from "@/components/units/measure"
 import { CompanionCard, CompanionPill, SourceLinks } from "./companion-parts"
 
 /** Race-specific items in view before the rest fold away. */
@@ -23,7 +24,7 @@ function ItemRow({ item }: { item: Item }) {
     <li data-origin={item.origin ?? "universal"} data-basis={item.basis}>
       <span className="rc-item-name">{item.name}</span>
       <span className="rc-item-cat">{CATEGORY_LABEL[item.category]}</span>
-      <span className="rc-item-reason">{item.reason}</span>
+      <span className="rc-item-reason">{measured(item.reason)}</span>
     </li>
   )
 }
