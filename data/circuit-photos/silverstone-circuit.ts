@@ -11,6 +11,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "mattbuck",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Northampton_railway_station_MMB_10.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: mattbuck, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Northampton_railway_station_MMB_10.jpg" target="_blank" rel="noopener noreferrer">mattbuck</a>, via <a href="https://commons.wikimedia.org/wiki/File:Northampton_railway_station_MMB_10.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
@@ -28,6 +29,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Supermac1961",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:The_Silverstone_%27Wing%27_as_seen_from_the_Porsche_Experience_Centre_-_Flickr_-_Supermac1961.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Supermac1961, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Silverstone_%27Wing%27_as_seen_from_the_Porsche_Experience_Centre_-_Flickr_-_Supermac1961.jpg" target="_blank" rel="noopener noreferrer">Supermac1961</a>, via <a href="https://commons.wikimedia.org/wiki/File:The_Silverstone_%27Wing%27_as_seen_from_the_Porsche_Experience_Centre_-_Flickr_-_Supermac1961.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
@@ -48,6 +50,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Jen Ross",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Silverstone,_British_GP_2021_(51349999834).jpg",
+    seriesScope: ["f1"],
     credit: "Photo: Jen Ross, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Silverstone,_British_GP_2021_(51349999834).jpg" target="_blank" rel="noopener noreferrer">Jen Ross</a>, via <a href="https://commons.wikimedia.org/wiki/File:Silverstone,_British_GP_2021_(51349999834).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
@@ -64,6 +67,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Ian S",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Stand_at_Abbey,_Silverstone_-_geograph.org.uk_-_4591009.jpg",
+    seriesScope: ["f1"],
     credit: "Photo: Ian S, CC BY-SA 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Stand_at_Abbey,_Silverstone_-_geograph.org.uk_-_4591009.jpg" target="_blank" rel="noopener noreferrer">Ian S</a>, via <a href="https://commons.wikimedia.org/wiki/File:Stand_at_Abbey,_Silverstone_-_geograph.org.uk_-_4591009.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
@@ -81,6 +85,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Ian S",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Becketts_Stand_at_Becketts_Corner,_Silverstone_-_geograph.org.uk_-_4588294.jpg",
+    seriesScope: ["f1"],
     credit: "Photo: Ian S, CC BY-SA 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Becketts_Stand_at_Becketts_Corner,_Silverstone_-_geograph.org.uk_-_4588294.jpg" target="_blank" rel="noopener noreferrer">Ian S</a>, via <a href="https://commons.wikimedia.org/wiki/File:Becketts_Stand_at_Becketts_Corner,_Silverstone_-_geograph.org.uk_-_4588294.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
@@ -98,6 +103,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Ian S",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Club_Corner_Stand_at_Silverstone_-_geograph.org.uk_-_4589977.jpg",
+    seriesScope: ["f1"],
     credit: "Photo: Ian S, CC BY-SA 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Club_Corner_Stand_at_Silverstone_-_geograph.org.uk_-_4589977.jpg" target="_blank" rel="noopener noreferrer">Ian S</a>, via <a href="https://commons.wikimedia.org/wiki/File:Club_Corner_Stand_at_Silverstone_-_geograph.org.uk_-_4589977.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
@@ -115,6 +121,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Ian S",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Copse_A_Stand,_Silverstone_-_geograph.org.uk_-_4586496.jpg",
+    seriesScope: ["f1"],
     credit: "Photo: Ian S, CC BY-SA 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Copse_A_Stand,_Silverstone_-_geograph.org.uk_-_4586496.jpg" target="_blank" rel="noopener noreferrer">Ian S</a>, via <a href="https://commons.wikimedia.org/wiki/File:Copse_A_Stand,_Silverstone_-_geograph.org.uk_-_4586496.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',

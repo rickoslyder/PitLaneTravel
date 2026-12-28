@@ -11,6 +11,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Zarateman",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Madrid_-_Estaci%C3%B3n_de_Feria_de_Madrid_06.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Zarateman, CC0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Madrid_-_Estaci%C3%B3n_de_Feria_de_Madrid_06.jpg" target="_blank" rel="noopener noreferrer">Zarateman</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Madrid_-_Estaci%C3%B3n_de_Feria_de_Madrid_06.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
@@ -28,6 +29,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Luis García",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:IFEMA_(Campo_de_las_Naciones)_01.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Luis García, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:IFEMA_(Campo_de_las_Naciones)_01.jpg" target="_blank" rel="noopener noreferrer">Luis García</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:IFEMA_(Campo_de_las_Naciones)_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
@@ -45,6 +47,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Txemari. (Navarra)",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:IFEMA_(Madrid)_Espa%C3%B1a._(55009249127).jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Txemari. (Navarra), CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:IFEMA_(Madrid)_Espa%C3%B1a._(55009249127).jpg" target="_blank" rel="noopener noreferrer">Txemari. (Navarra)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:IFEMA_(Madrid)_Espa%C3%B1a._(55009249127).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
@@ -62,6 +65,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Txemari. (Navarra)",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:IFEMA_(Madrid)_Espa%C3%B1a._(55009249127).jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Txemari. (Navarra), CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:IFEMA_(Madrid)_Espa%C3%B1a._(55009249127).jpg" target="_blank" rel="noopener noreferrer">Txemari. (Navarra)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:IFEMA_(Madrid)_Espa%C3%B1a._(55009249127).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',

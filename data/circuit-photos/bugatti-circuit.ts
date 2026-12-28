@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "duky.duke",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Bugatti_Circuit1.jpg",
+    seriesScope: "agnostic",
     credit:
       "Photo: duky.duke, CC BY-SA 2.0, via Wikimedia Commons. Cropped from the original.",
     creditHtml:

@@ -28,6 +28,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Nic Redhead",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Le_Mans_Esses_at_night.jpg",
+    seriesScope: ["wec"],
     credit: "Photo: Nic Redhead, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Le_Mans_Esses_at_night.jpg" target="_blank" rel="noopener noreferrer">Nic Redhead</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="license noopener noreferrer">CC BY-SA 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Le_Mans_Esses_at_night.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',

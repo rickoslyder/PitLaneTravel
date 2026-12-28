@@ -11,6 +11,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "aveaoz",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Sabiha_Gokcen_Airport,_Metro_Entry.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: aveaoz, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Sabiha_Gokcen_Airport,_Metro_Entry.jpg" target="_blank" rel="noopener noreferrer">aveaoz</a>, via <a href="https://commons.wikimedia.org/wiki/File:Sabiha_Gokcen_Airport,_Metro_Entry.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
@@ -28,6 +29,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Adbar",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Istanbul_Park_aerial.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Adbar, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Istanbul_Park_aerial.jpg" target="_blank" rel="noopener noreferrer">Adbar</a>, via <a href="https://commons.wikimedia.org/wiki/File:Istanbul_Park_aerial.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
@@ -44,6 +46,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Homonihilis",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Istanbul_park_turn_1_and_pit_lane_exit.JPG",
+    seriesScope: "agnostic",
     credit: "Photo: Homonihilis, CC BY 3.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Istanbul_park_turn_1_and_pit_lane_exit.JPG" target="_blank" rel="noopener noreferrer">Homonihilis</a>, via <a href="https://commons.wikimedia.org/wiki/File:Istanbul_park_turn_1_and_pit_lane_exit.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>',

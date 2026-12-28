@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Anna.Massini",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Mugello_Circuit_-_ingresso.jpg",
+    seriesScope: "agnostic",
     credit:
       "Photo: Anna.Massini, CC BY-SA 4.0, via Wikimedia Commons. Cropped from the original.",
     creditHtml:

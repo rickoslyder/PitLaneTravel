@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "TimBalTero",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Arco_del_autrodomo_de_buenos_aires_%22Oscar_y_Juan_G%C3%A1lvez%22.jpg",
+    seriesScope: "agnostic",
     credit:
       "Photo: TimBalTero, CC BY-SA 4.0, via Wikimedia Commons. Cropped from the original.",
     creditHtml:

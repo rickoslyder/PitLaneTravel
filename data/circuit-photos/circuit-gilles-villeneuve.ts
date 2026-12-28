@@ -11,6 +11,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Jean Gagnon",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Station_Jean-Drapeau_05.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Jean Gagnon, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Station_Jean-Drapeau_05.jpg" target="_blank" rel="noopener noreferrer">Jean Gagnon</a>, via <a href="https://commons.wikimedia.org/wiki/File:Station_Jean-Drapeau_05.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
@@ -28,6 +29,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Hayden Soloviev",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_in_2026.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Hayden Soloviev, CC BY 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_in_2026.jpg" target="_blank" rel="noopener noreferrer">Hayden Soloviev</a>, via <a href="https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_in_2026.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
@@ -44,6 +46,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Tsunami330",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_NAPA_200.JPG",
+    seriesScope: ["nascar"],
     credit: "Photo: Tsunami330, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_NAPA_200.JPG" target="_blank" rel="noopener noreferrer">Tsunami330</a>, via <a href="https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_NAPA_200.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',

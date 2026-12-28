@@ -11,6 +11,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "ProtoplasmaKid",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_estaci%C3%B3n_Ciudad_Deportiva_01.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: ProtoplasmaKid, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_estaci%C3%B3n_Ciudad_Deportiva_01.jpg" target="_blank" rel="noopener noreferrer">ProtoplasmaKid</a>, via <a href="https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_estaci%C3%B3n_Ciudad_Deportiva_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
@@ -28,6 +29,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "ProtoplasmaKid",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez_01.jpg",
+    seriesScope: ["f1"],
     credit: "Photo: ProtoplasmaKid, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez_01.jpg" target="_blank" rel="noopener noreferrer">ProtoplasmaKid</a>, via <a href="https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
@@ -44,6 +46,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "ProtoplasmaKid",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_Ciudad_Deportiva_Magdalena_Mixhuca.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: ProtoplasmaKid, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_Ciudad_Deportiva_Magdalena_Mixhuca.jpg" target="_blank" rel="noopener noreferrer">ProtoplasmaKid</a>, via <a href="https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_Ciudad_Deportiva_Magdalena_Mixhuca.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
@@ -60,6 +63,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "ProtoplasmaKid",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez_01.jpg",
+    seriesScope: ["f1"],
     credit:
       "Photo: ProtoplasmaKid, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
     creditHtml:

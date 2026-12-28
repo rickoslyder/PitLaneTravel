@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Boaventuravinicius",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Internacional_Ayrton_Senna_(Goi%C3%A2nia)-MOTO_GP_2026.jpg",
+    seriesScope: ["motogp"],
     credit:
       "Photo: Boaventuravinicius, CC BY 4.0 (cropped), via Wikimedia Commons",
     creditHtml:

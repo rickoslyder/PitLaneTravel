@@ -43,12 +43,13 @@ const VENUE_WORDS =
 describe("series-aware race photos", () => {
   it("ships licensed photographs from this site", () => {
     expect(RACE_CARD_PHOTOS).toHaveLength(98)
-    // 139 photographed races, and seven that wear one of six locator maps.
-    expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(146)
+    // 139 photographed races, seven that wear one of six locator maps, and
+    // one entry for each of the 27 NASCAR venues.
+    expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(173)
     const srcs = new Set(
       RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.imageUrl)
     )
-    expect(srcs.size).toBe(104)
+    expect(srcs.size).toBe(130)
     for (const photo of RACE_CARD_PHOTOS) {
       expect(photo.src).toMatch(/^\/images\/(?:race-cards|circuits)\//)
       expect(photo.src.endsWith(".webp")).toBe(true)
@@ -90,7 +91,9 @@ describe("series-aware race photos", () => {
         true
       )
     }
-    const slugs = RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.raceSlug)
+    const slugs = RACE_SERIES_IMAGE_OVERRIDES.flatMap(
+      entry => entry.raceSlug ?? []
+    )
     // 142 photographed races, and four more that wear a locator map.
     expect(new Set(slugs).size).toBe(146)
     // The finished 2026 Spanish Grand Prix still has neither.
@@ -542,6 +545,9 @@ describe("races at venues with a swapped photo", () => {
 
   it("credits a future Formula 1 season that is not listed yet", () => {
     for (const [circuit, stored] of Object.entries(VENUE_STORED_PHOTOS)) {
+      // The stored Lusail photograph shows MotoGP bikes, so only the races
+      // that name it in the registry show it.
+      if (stored === "/images/race-cards/lusail-motogp.webp") continue
       const card = raceCardImage({
         name: `${circuit} 2030`,
         slug: `future-grand-prix-2030-f1-2030-${circuit.length}`,

@@ -13,11 +13,11 @@ import {
   INDYCAR_VENUE_PHOTOS,
   type IndyCarPhotoImage
 } from "@/data/indycar-venue-photos"
-import {
-  circuitPhotoSrc,
-  circuitPhotoSrcSet,
-  findCircuitPhoto
-} from "@/data/circuit-photos"
+// Only the two circuits reused below: the race cards load this file in the
+// browser, and data/circuit-photos.ts holds every circuit's records.
+import circuitOfTheAmericas from "@/data/circuit-photos/circuit-of-the-americas"
+import nashvilleSuperspeedway from "@/data/circuit-photos/nashville-superspeedway"
+import { circuitPhotoSrc, circuitPhotoSrcSet } from "@/data/circuit-photo-src"
 
 export type NascarVenuePhoto = IndyCarPhotoImage & {
   /** The day the licence was read on the Commons file page, `yyyy-MM-dd`. */
@@ -35,6 +35,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Daytona_Speedway_Grandstand_and_Suites.jpg",
+    seriesScope: "agnostic",
     src: "/images/nascar/daytona-international-speedway/photo-1920.webp",
     srcSet:
       "/images/nascar/daytona-international-speedway/photo-640.webp 640w, /images/nascar/daytona-international-speedway/photo-1280.webp 1280w, /images/nascar/daytona-international-speedway/photo-1920.webp 1920w",
@@ -51,6 +52,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:2008_Atlanta_Motor_Speedway_Oct_26_Pep_Boys_500_(70)_(2977344225).jpg",
+    seriesScope: "agnostic",
     src: "/images/nascar/echopark-speedway/photo-1920.webp",
     srcSet:
       "/images/nascar/echopark-speedway/photo-640.webp 640w, /images/nascar/echopark-speedway/photo-1280.webp 1280w, /images/nascar/echopark-speedway/photo-1920.webp 1920w",
@@ -67,6 +69,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
       "https://commons.wikimedia.org/wiki/File:South_Carolina_National_Guard_teams_up_with_second_Darlington_Raceway_COVID_vaccination_event_(16).jpg",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:South_Carolina_National_Guard_teams_up_with_second_Darlington_Raceway_COVID_vaccination_event_(16).jpg",
+    seriesScope: ["nascar"],
     src: "/images/nascar/darlington-raceway/photo-1920.webp",
     srcSet:
       "/images/nascar/darlington-raceway/photo-640.webp 640w, /images/nascar/darlington-raceway/photo-1280.webp 1280w, /images/nascar/darlington-raceway/photo-1920.webp 1920w",
@@ -82,6 +85,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Bristol_Motor_Speedway.jpeg",
+    seriesScope: ["nascar"],
     src: "/images/nascar/bristol-motor-speedway/photo-1920.webp",
     srcSet:
       "/images/nascar/bristol-motor-speedway/photo-640.webp 640w, /images/nascar/bristol-motor-speedway/photo-1280.webp 1280w, /images/nascar/bristol-motor-speedway/photo-1920.webp 1920w",
@@ -98,6 +102,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Martinsville_Speedway,_September_2011.JPG",
+    seriesScope: "agnostic",
     src: "/images/nascar/martinsville-speedway/photo-1778.webp",
     srcSet:
       "/images/nascar/martinsville-speedway/photo-640.webp 640w, /images/nascar/martinsville-speedway/photo-1280.webp 1280w, /images/nascar/martinsville-speedway/photo-1778.webp 1778w",
@@ -114,6 +119,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
       "https://commons.wikimedia.org/wiki/File:TalladegaSuperspeedway2.jpg",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:TalladegaSuperspeedway2.jpg",
+    seriesScope: "agnostic",
     src: "/images/nascar/talladega-superspeedway/photo-1920.webp",
     srcSet:
       "/images/nascar/talladega-superspeedway/photo-640.webp 640w, /images/nascar/talladega-superspeedway/photo-1280.webp 1280w, /images/nascar/talladega-superspeedway/photo-1920.webp 1920w",
@@ -129,6 +135,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:TexasMotorSpeedway23.jpg",
+    seriesScope: "agnostic",
     src: "/images/nascar/texas-motor-speedway/photo-1920.webp",
     srcSet:
       "/images/nascar/texas-motor-speedway/photo-640.webp 640w, /images/nascar/texas-motor-speedway/photo-1280.webp 1280w, /images/nascar/texas-motor-speedway/photo-1920.webp 1920w",
@@ -145,6 +152,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
       "https://commons.wikimedia.org/wiki/File:LVMS_Main_Grandstand.JPG",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:LVMS_Main_Grandstand.JPG",
+    seriesScope: "agnostic",
     src: "/images/nascar/las-vegas-motor-speedway/photo-1920.webp",
     srcSet:
       "/images/nascar/las-vegas-motor-speedway/photo-640.webp 640w, /images/nascar/las-vegas-motor-speedway/photo-1280.webp 1280w, /images/nascar/las-vegas-motor-speedway/photo-1920.webp 1920w",
@@ -161,6 +169,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Charlotte_Motor_Speedway_(52617218217).jpg",
+    seriesScope: "agnostic",
     src: "/images/nascar/charlotte-motor-speedway/photo-1920.webp",
     srcSet:
       "/images/nascar/charlotte-motor-speedway/photo-640.webp 640w, /images/nascar/charlotte-motor-speedway/photo-1280.webp 1280w, /images/nascar/charlotte-motor-speedway/photo-1920.webp 1920w",
@@ -177,6 +186,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:North_Wilkesboro_Speedway_2025-17.jpg",
+    seriesScope: ["nascar"],
     src: "/images/nascar/north-wilkesboro-speedway/photo-1920.webp",
     srcSet:
       "/images/nascar/north-wilkesboro-speedway/photo-640.webp 640w, /images/nascar/north-wilkesboro-speedway/photo-1280.webp 1280w, /images/nascar/north-wilkesboro-speedway/photo-1920.webp 1920w",
@@ -192,6 +202,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Pocono_(36180075901).jpg",
+    seriesScope: ["nascar"],
     src: "/images/nascar/pocono-raceway/photo-1920.webp",
     srcSet:
       "/images/nascar/pocono-raceway/photo-640.webp 640w, /images/nascar/pocono-raceway/photo-1280.webp 1280w, /images/nascar/pocono-raceway/photo-1920.webp 1920w",
@@ -208,6 +219,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:MIS_front_stretch_from_infield.JPG",
+    seriesScope: ["nascar"],
     src: "/images/nascar/michigan-international-speedway/photo-1920.webp",
     srcSet:
       "/images/nascar/michigan-international-speedway/photo-640.webp 640w, /images/nascar/michigan-international-speedway/photo-1280.webp 1280w, /images/nascar/michigan-international-speedway/photo-1920.webp 1920w",
@@ -224,6 +236,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Chicagoland_Speedway_(29658887840).jpg",
+    seriesScope: "agnostic",
     src: "/images/nascar/chicagoland-speedway/photo-1920.webp",
     srcSet:
       "/images/nascar/chicagoland-speedway/photo-640.webp 640w, /images/nascar/chicagoland-speedway/photo-1280.webp 1280w, /images/nascar/chicagoland-speedway/photo-1920.webp 1920w",
@@ -239,6 +252,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Sonoma_Raceway_March_2024.jpg",
+    seriesScope: "agnostic",
     src: "/images/nascar/sonoma-raceway/photo-1920.webp",
     srcSet:
       "/images/nascar/sonoma-raceway/photo-640.webp 640w, /images/nascar/sonoma-raceway/photo-1280.webp 1280w, /images/nascar/sonoma-raceway/photo-1920.webp 1920w",
@@ -255,6 +269,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Homestead_Miami_Speedway_Panaramic_(22692235444).jpg",
+    seriesScope: ["nascar"],
     src: "/images/nascar/homestead-miami-speedway/photo-1754.webp",
     srcSet:
       "/images/nascar/homestead-miami-speedway/photo-640.webp 640w, /images/nascar/homestead-miami-speedway/photo-1280.webp 1280w, /images/nascar/homestead-miami-speedway/photo-1754.webp 1754w",
@@ -270,6 +285,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:NASCAR_Dover_Motor_Speedway.jpg",
+    seriesScope: "agnostic",
     src: "/images/nascar/dover-motor-speedway/photo-1920.webp",
     srcSet:
       "/images/nascar/dover-motor-speedway/photo-640.webp 640w, /images/nascar/dover-motor-speedway/photo-1280.webp 1280w, /images/nascar/dover-motor-speedway/photo-1920.webp 1920w",
@@ -286,6 +302,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Richmond_International_Raceway_from_stands.jpg",
+    seriesScope: ["nascar"],
     src: "/images/nascar/richmond-raceway/photo-1920.webp",
     srcSet:
       "/images/nascar/richmond-raceway/photo-640.webp 640w, /images/nascar/richmond-raceway/photo-1280.webp 1280w, /images/nascar/richmond-raceway/photo-1920.webp 1920w",
@@ -303,6 +320,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
       "https://commons.wikimedia.org/wiki/File:New_Hampshire_International_Speedway_(2007).jpg",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:New_Hampshire_International_Speedway_(2007).jpg",
+    seriesScope: ["nascar"],
     src: "/images/nascar/new-hampshire-motor-speedway/photo-1920.webp",
     srcSet:
       "/images/nascar/new-hampshire-motor-speedway/photo-640.webp 640w, /images/nascar/new-hampshire-motor-speedway/photo-1280.webp 1280w, /images/nascar/new-hampshire-motor-speedway/photo-1920.webp 1920w",
@@ -319,6 +337,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Watkins_Glen_-_2021_6_Hours_of_Watkins_Glen.jpg",
+    seriesScope: "agnostic",
     src: "/images/nascar/watkins-glen-international/photo-1920.webp",
     srcSet:
       "/images/nascar/watkins-glen-international/photo-640.webp 640w, /images/nascar/watkins-glen-international/photo-1280.webp 1280w, /images/nascar/watkins-glen-international/photo-1920.webp 1920w",
@@ -334,6 +353,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Pit_Area_(530140459).jpg",
+    seriesScope: ["nascar"],
     src: "/images/nascar/iowa-speedway/photo-1920.webp",
     srcSet:
       "/images/nascar/iowa-speedway/photo-640.webp 640w, /images/nascar/iowa-speedway/photo-1280.webp 1280w, /images/nascar/iowa-speedway/photo-1920.webp 1920w",
@@ -351,6 +371,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
       "https://commons.wikimedia.org/wiki/File:Naval_Base_Coronado_Hosts_NASCAR_San_Diego_Weekend_(11)_9763654.jpg",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Naval_Base_Coronado_Hosts_NASCAR_San_Diego_Weekend_(11)_9763654.jpg",
+    seriesScope: "agnostic",
     src: "/images/nascar/san-diego-street-course/photo-1920.webp",
     srcSet:
       "/images/nascar/san-diego-street-course/photo-640.webp 640w, /images/nascar/san-diego-street-course/photo-1280.webp 1280w, /images/nascar/san-diego-street-course/photo-1920.webp 1920w",
@@ -367,6 +388,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_November_2018_(31245565117).jpg",
+    seriesScope: "agnostic",
     src: "/images/nascar/indianapolis-motor-speedway/photo-1920.webp",
     srcSet:
       "/images/nascar/indianapolis-motor-speedway/photo-640.webp 640w, /images/nascar/indianapolis-motor-speedway/photo-1280.webp 1280w, /images/nascar/indianapolis-motor-speedway/photo-1920.webp 1920w",
@@ -383,6 +405,7 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Gateway_MSP_Circle_Track_Tower.jpg",
+    seriesScope: ["nascar"],
     src: "/images/nascar/world-wide-technology-raceway-gateway/photo-1920.webp",
     srcSet:
       "/images/nascar/world-wide-technology-raceway-gateway/photo-640.webp 640w, /images/nascar/world-wide-technology-raceway-gateway/photo-1280.webp 1280w, /images/nascar/world-wide-technology-raceway-gateway/photo-1920.webp 1920w",
@@ -411,12 +434,27 @@ const REUSED_ALT: Readonly<Record<string, string>> = {
     "A raised view over Circuit of the Americas: the track curving past red, white and blue kerbs in the foreground, with green infield and the rest of the circuit beyond."
 }
 
+/** Venues with no file of their own, which borrow one as described above. */
+const REUSED_VENUE_SLUGS = [
+  "circuit-of-the-americas",
+  "kansas-speedway",
+  "nashville-superspeedway",
+  "phoenix-raceway"
+] as const
+
+const REUSED_CIRCUIT_PHOTOS = [
+  ...circuitOfTheAmericas,
+  ...nashvilleSuperspeedway
+]
+
 export function nascarVenuePhoto(venueSlug: string): IndyCarPhotoImage | null {
   const own = NASCAR_VENUE_PHOTOS[venueSlug]
   if (own) return own
   const indyCar = INDYCAR_VENUE_PHOTOS[venueSlug]?.hero
   if (indyCar) return indyCar
-  const hub = findCircuitPhoto(venueSlug, "photo-hero")
+  const hub = REUSED_CIRCUIT_PHOTOS.find(
+    photo => photo.circuitSlug === venueSlug && photo.slot === "photo-hero"
+  )
   if (!hub) return null
   const widest = hub.sizes[hub.sizes.length - 1]
   const alt = hub.alt ?? REUSED_ALT[venueSlug]
@@ -428,9 +466,23 @@ export function nascarVenuePhoto(venueSlug: string): IndyCarPhotoImage | null {
     licence: hub.licence,
     licenceUrl: hub.licenceUrl,
     commonsUrl: hub.sourcePageUrl,
+    seriesScope: hub.seriesScope,
     src: circuitPhotoSrc(hub, widest.width),
     srcSet: circuitPhotoSrcSet(hub),
     width: widest.width,
     height: widest.height
   }
+}
+
+/** Every NASCAR venue with a photograph, by venue slug. */
+export function nascarVenuePhotos(): {
+  venueSlug: string
+  photo: IndyCarPhotoImage
+}[] {
+  return [...Object.keys(NASCAR_VENUE_PHOTOS), ...REUSED_VENUE_SLUGS].flatMap(
+    venueSlug => {
+      const photo = nascarVenuePhoto(venueSlug)
+      return photo ? [{ venueSlug, photo }] : []
+    }
+  )
 }

@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Morio",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Tokyo_Big_Sight_2024_Tokyo_e-Prix_noon_1.jpg",
+    seriesScope: ["formula-e"],
     credit:
       "Photo: Morio, CC BY-SA 4.0, via Wikimedia Commons. Cropped from the original.",
     creditHtml:

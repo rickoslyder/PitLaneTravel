@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Willtron",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Motorland_Arag%C3%B3n,_recta_principal.jpg",
+    seriesScope: ["motogp"],
     credit:
       "Photo: Willtron, CC BY-SA 3.0, via Wikimedia Commons. Cropped from the original.",
     creditHtml:

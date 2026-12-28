@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Yu Chu Chin",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:The_Pit_Straight_at_the_2026_Adelaide_Grand_Final_-_12.jpg",
+    seriesScope: ["motogp"],
     credit: "Photo: Yu Chu Chin, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Pit_Straight_at_the_2026_Adelaide_Grand_Final_-_12.jpg" target="_blank" rel="noopener noreferrer">Yu Chu Chin</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:The_Pit_Straight_at_the_2026_Adelaide_Grand_Final_-_12.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
