@@ -46,7 +46,10 @@ export function parseNascarFeed(raw: unknown): NascarFeedEvent[] {
       raceId: Number(entry.race_id),
       name: String(entry.race_name ?? "").trim(),
       trackName: String(entry.track_name ?? ""),
-      date: String(entry.date_scheduled ?? "").slice(0, 10),
+      // The stored calendar's date is written from race_date
+      // (scripts/refresh-nascar-feed.ts), so compare that field: a rescheduled
+      // race moves race_date while date_scheduled can keep the original day.
+      date: String(entry.race_date ?? "").slice(0, 10),
       laps: Number(entry.scheduled_laps ?? 0),
       distance: Number(entry.scheduled_distance ?? 0),
       tv: String(entry.television_broadcaster ?? "").trim(),

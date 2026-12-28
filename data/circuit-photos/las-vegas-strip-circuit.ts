@@ -11,6 +11,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Another Believer",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Harry_Reid_International_Airport,_2025_-_01.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Another Believer, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Harry_Reid_International_Airport,_2025_-_01.jpg" target="_blank" rel="noopener noreferrer">Another Believer</a>, via <a href="https://commons.wikimedia.org/wiki/File:Harry_Reid_International_Airport,_2025_-_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
@@ -28,6 +29,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Carol M. Highsmith",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Night_aerial_view,_Las_Vegas,_Nevada,_04649u.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Carol M. Highsmith, public domain, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Night_aerial_view,_Las_Vegas,_Nevada,_04649u.jpg" target="_blank" rel="noopener noreferrer">Carol M. Highsmith</a>, via <a href="https://commons.wikimedia.org/wiki/File:Night_aerial_view,_Las_Vegas,_Nevada,_04649u.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:Night_aerial_view,_Las_Vegas,_Nevada,_04649u.jpg" target="_blank" rel="noopener noreferrer">Public domain</a>',
@@ -45,6 +47,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Notdjey",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Las_Vegas_by_night_2019_-_45946529144.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Notdjey, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Las_Vegas_by_night_2019_-_45946529144.jpg" target="_blank" rel="noopener noreferrer">Notdjey</a>, via <a href="https://commons.wikimedia.org/wiki/File:Las_Vegas_by_night_2019_-_45946529144.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',

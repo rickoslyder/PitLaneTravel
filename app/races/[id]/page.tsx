@@ -89,6 +89,7 @@ import {
   raceHeroLcpHref
 } from "@/lib/race-hero-lcp"
 import { buildRaceSummary } from "@/lib/race-summary"
+import { replacedRoundDescription } from "@/lib/replaced-rounds"
 
 export const revalidate = 3600
 
@@ -482,7 +483,9 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
   const experience = indyCarHeroModel(raceRow)
     ? null
     : buildRaceExperience({
-        sketch: experienceSketch(raceRow.description),
+        sketch: experienceSketch(
+          replacedRoundDescription(raceRow.slug, raceRow.description)
+        ),
         things: thingsFromFanTips(
           fanTipsForRace({
             slug: raceRow.slug,

@@ -127,7 +127,11 @@ export default function HomePage() {
             <HomeHero racesPromise={racesPromise} />
           </Suspense>
         </HeroFrame>
-        <Suspense fallback={null}>
+        {/* A screen of space keeps the footer out of view until the sections
+            stream in, so it is never painted and then pushed down. */}
+        <Suspense
+          fallback={<div aria-hidden="true" className="min-h-screen" />}
+        >
           <HomeBelow racesPromise={racesPromise} />
         </Suspense>
       </div>

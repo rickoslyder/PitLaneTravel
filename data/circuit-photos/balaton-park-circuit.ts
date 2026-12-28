@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Laszlo Szilagyi",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Balaton_Park_Circuit_-_Pitlane.jpg",
+    seriesScope: "agnostic",
     credit:
       "Photo: Laszlo Szilagyi, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
     creditHtml:

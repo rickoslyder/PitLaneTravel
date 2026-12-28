@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Benjamín Núñez González",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Jornada_de_puertas_abiertas,_Circuito_del_Jarama,_Madrid,_Espa%C3%B1a,_2016_02.jpg",
+    seriesScope: ["formula-e"],
     credit:
       "Photo: Benjamín Núñez González, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
     creditHtml:

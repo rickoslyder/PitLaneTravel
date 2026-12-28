@@ -17,6 +17,7 @@ import {
   presentedClerkCredentials,
   shouldSkipClerkHandshake
 } from "@/lib/clerk-public-document"
+import { withCountryCookie } from "@/lib/units/country-cookie"
 
 // Routes that require an authenticated session. Server actions and route handlers
 // still enforce their own authorization (see lib/auth.ts); this is defense-in-depth.
@@ -98,7 +99,7 @@ const permanentMoves = new Map<string, string>([
   ["/hotels/transport/", "/transport"]
 ])
 
-export default function middleware(req: NextRequest, event: NextFetchEvent) {
+function route(req: NextRequest, event: NextFetchEvent) {
   // Next would otherwise 308 trailing slashes before a 301 in
   // next.config.mjs. Exact paths only, so /flights/confirmation is unchanged.
   const movedTo = permanentMoves.get(req.nextUrl.pathname)
@@ -145,6 +146,13 @@ export default function middleware(req: NextRequest, event: NextFetchEvent) {
       }
       throw error
     })
+}
+
+export default function middleware(req: NextRequest, event: NextFetchEvent) {
+  const result = route(req, event)
+  return result instanceof Promise
+    ? result.then(res => withCountryCookie(req, res))
+    : withCountryCookie(req, result)
 }
 
 // Keep the matcher pattern for static assets

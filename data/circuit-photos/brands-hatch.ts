@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Matt Buck",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Brands_Hatch_Sheene_Curve_2018_(45518207712).jpg",
+    seriesScope: ["formula-e"],
     credit: "Photo: Matt Buck, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Brands_Hatch_Sheene_Curve_2018_(45518207712).jpg" target="_blank" rel="noopener noreferrer">Matt Buck</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Brands_Hatch_Sheene_Curve_2018_(45518207712).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',

@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Michael Barera",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_May_2026_8.jpg",
+    seriesScope: ["indycar"],
     credit:
       "Photo: Michael Barera, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
     creditHtml:
@@ -31,6 +32,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Kimaz2412",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_Aerial_August_2018.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Kimaz2412, CC BY 2.0 (cropped), via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_Aerial_August_2018.jpg" target="_blank" rel="noopener noreferrer">Kimaz2412</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_Aerial_August_2018.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
@@ -46,6 +48,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Michael Barera",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_May_2026_8.jpg",
+    seriesScope: ["indycar"],
     credit:
       "Photo: Michael Barera, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
     creditHtml:

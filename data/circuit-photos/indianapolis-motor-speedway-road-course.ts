@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "tpsdave",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Indianapolis-motor-speedway-1848561.jpg",
+    seriesScope: "agnostic",
     credit:
       "Photo: tpsdave, CC0, via Wikimedia Commons. Cropped from the original.",
     creditHtml:

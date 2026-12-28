@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import type { TravelHubAirportFact } from "@/lib/travel-hub-circuits"
 import {
   formatTravelDistance,
@@ -54,12 +55,12 @@ export function AirportRow({ airport }: { airport: TravelHubAirportFact }) {
         </span>
         {detail ? (
           <span className="text-muted-foreground text-small mt-0.5 block leading-5">
-            {detail}
+            {measured(detail)}
           </span>
         ) : null}
         {note ? (
           <span className="text-muted-foreground text-small mt-0.5 block leading-5">
-            {formatTravelDistance(note, "long")}
+            {measured(formatTravelDistance(note, "long"))}
           </span>
         ) : null}
       </span>
@@ -94,7 +95,7 @@ export function AirportList({
               key={note}
               className="text-muted-foreground text-small leading-5"
             >
-              {formatTravelDistance(note, "long")}
+              {measured(formatTravelDistance(note, "long"))}
             </li>
           ))}
         </ul>

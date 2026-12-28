@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Deni Williams",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:S%C3%A3o_Paulo_Indy_300_(2010).jpg",
+    seriesScope: ["indycar"],
     credit: "Photo: Deni Williams, CC BY 2.0 (cropped), via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:S%C3%A3o_Paulo_Indy_300_(2010).jpg" target="_blank" rel="noopener noreferrer">Deni Williams</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:S%C3%A3o_Paulo_Indy_300_(2010).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',

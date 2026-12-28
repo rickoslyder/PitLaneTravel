@@ -1,3 +1,4 @@
+import { measured } from "@/components/units/measure"
 import "@/styles/card-table.css"
 import type { CircuitCardTable } from "@/lib/circuit-card-table"
 import { withMiles } from "@/lib/format-distance"
@@ -48,7 +49,7 @@ export function CardTable({
                     data-column={table.columns[index]}
                     className="px-2 py-1.5 align-top"
                   >
-                    {withMiles(cell)}
+                    {measured(withMiles(cell))}
                   </td>
                 )
               )}

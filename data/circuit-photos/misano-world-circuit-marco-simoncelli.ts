@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Enrico Siboni",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Misano_World_Circuit_Panoramica_(Misano_Adriatico).jpg",
+    seriesScope: "agnostic",
     credit:
       "Photo: Enrico Siboni, CC BY-SA 3.0, via Wikimedia Commons. Cropped from the original.",
     creditHtml:

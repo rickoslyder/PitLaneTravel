@@ -1,3 +1,4 @@
+import { usReaderMarkup } from "@/lib/units/reader-markup"
 import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { createElement } from "react"
@@ -33,7 +34,11 @@ const INDY_SLUG = "111th-running-of-the-indianapolis-500-2027-indycar-2027"
 const BCN_SLUG = "grand-prix-of-barcelona-2027-indycar-2027"
 
 const page = (venue: IndyCarVenue, raceSlug?: string) =>
-  renderToStaticMarkup(createElement(IndyCarRaceTemplate, { venue, raceSlug }))
+  usReaderMarkup(
+    renderToStaticMarkup(
+      createElement(IndyCarRaceTemplate, { venue, raceSlug })
+    )
+  )
 const visible = (html: string) =>
   html
     .replace(/<svg[\s\S]*?<\/svg>/g, " ")

@@ -36,7 +36,14 @@ function FactValue({ fact }: { fact: CircuitFact }) {
   const inKm = fact.unit === "km" && Number.isFinite(Number(fact.value))
   const figure = (
     <div className="text-lg font-bold sm:text-xl lg:text-3xl">
-      {inKm ? milesFigure(fact) : fact.value}
+      {inKm ? (
+        <>
+          <span className="u-km">{fact.value}</span>
+          <span className="u-mi">{milesFigure(fact)}</span>
+        </>
+      ) : (
+        fact.value
+      )}
     </div>
   )
   if (!fact.unit) return figure
@@ -44,7 +51,18 @@ function FactValue({ fact }: { fact: CircuitFact }) {
     <div className="flex items-baseline gap-1">
       {figure}
       <div className="text-muted-foreground text-xs sm:text-sm">
-        {inKm ? <MilesUnit fact={fact} /> : fact.unit}
+        {inKm ? (
+          <>
+            <span className="u-km">
+              km ({milesFigure(fact)} {milesUnit(Number(milesFigure(fact)))})
+            </span>
+            <span className="u-mi">
+              <MilesUnit fact={fact} />
+            </span>
+          </>
+        ) : (
+          fact.unit
+        )}
       </div>
     </div>
   )

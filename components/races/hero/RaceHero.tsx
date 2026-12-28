@@ -41,7 +41,10 @@ import { cn } from "@/lib/utils"
 import { toast } from "sonner"
 import { seriesDisplayName } from "@/lib/series"
 import { raceHasFinished } from "@/lib/finished-race"
-import { roundWasReplaced } from "@/lib/replaced-rounds"
+import {
+  replacedRoundDescription,
+  roundWasReplaced
+} from "@/lib/replaced-rounds"
 import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
 import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { useEffect, useState, useMemo, type ReactNode } from "react"
@@ -291,7 +294,9 @@ export function RaceHero({
     }
   })()
   const title = venue ? venue.title : race.name
-  const standfirst = heroStandfirst(venue ? venue.lead : race.description)
+  const standfirst = heroStandfirst(
+    venue ? venue.lead : replacedRoundDescription(race.slug, race.description)
+  )
 
   const place = heroPlaceLines({
     circuitName: race.circuit?.name,

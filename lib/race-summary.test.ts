@@ -77,6 +77,24 @@ describe("buildRaceSummary", () => {
     expect(summary).not.toContain("Tickets:")
   })
 
+  it.each([
+    "qatar-1812km-2026-wec-2026",
+    "bapco-energies-8-hours-of-bahrain-2026-wec-2026"
+  ])("says the replaced round %s did not take place", slug => {
+    const replaced: RaceWithCircuitAndSeries = {
+      ...RACE,
+      slug,
+      date: "2026-10-24T00:00:00.000Z",
+      weekend_start: null,
+      weekend_end: null,
+      season: 2026,
+      status: "completed"
+    }
+    const summary = buildRaceSummary(replaced, NOW)
+    expect(summary).toContain("This race did not take place.")
+    expect(summary).not.toContain("The race weekend has finished.")
+  })
+
   it("marks a cancelled race", () => {
     const cancelled: RaceWithCircuitAndSeries = {
       ...RACE,

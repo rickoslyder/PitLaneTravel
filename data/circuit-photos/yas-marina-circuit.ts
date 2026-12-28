@@ -11,6 +11,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Oleg Yunakov",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Zayed_International_Airport_-_01.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Oleg Yunakov, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Zayed_International_Airport_-_01.jpg" target="_blank" rel="noopener noreferrer">Oleg Yunakov</a>, via <a href="https://commons.wikimedia.org/wiki/File:Zayed_International_Airport_-_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
@@ -27,6 +28,7 @@ const photos: readonly CircuitPhoto[] = [
     ],
     author: "Pi3.124",
     sourcePageUrl: "https://commons.wikimedia.org/wiki/File:YasMarina2.jpeg",
+    seriesScope: "agnostic",
     credit: "Photo: Pi3.124, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:YasMarina2.jpeg" target="_blank" rel="noopener noreferrer">Pi3.124</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:YasMarina2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
@@ -47,6 +49,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Jamie C2009",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:GP2_2011_Final_Abu_Dhabi_008.jpg",
+    seriesScope: ["f1"],
     credit: "Photo: Jamie C2009, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:GP2_2011_Final_Abu_Dhabi_008.jpg" target="_blank" rel="noopener noreferrer">Jamie C2009</a>, via <a href="https://commons.wikimedia.org/wiki/File:GP2_2011_Final_Abu_Dhabi_008.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',

@@ -299,9 +299,10 @@ export function RaceSectionNav({
     }
   }, [targets, goTo])
 
-  // The active chip scrolls into view only when it is fully hidden, and never
-  // while the reader is dragging the row.
-  useEffect(() => {
+  // The active chip is kept wholly in view, by scrolling the row and never the
+  // page, and never while the reader is dragging the row. Fonts arriving and
+  // the screen turning both change what fits, so those check again.
+  const revealActiveChip = useCallback(() => {
     const list = row.current
     if (!list || dragging.current) return
     const chip = list.querySelector<HTMLElement>('[aria-current="true"]')
@@ -311,10 +312,20 @@ export function RaceSectionNav({
       rowWidth: list.clientWidth,
       chipLeft: chip.offsetLeft - list.offsetLeft,
       chipWidth: chip.offsetWidth,
-      isFirst: active === items[0]?.id
+      isFirst: chip.getAttribute("href") === `#${itemsRef.current[0]?.id}`
     })
     if (target !== null) list.scrollLeft = target
-  }, [active, items])
+  }, [])
+
+  useEffect(() => {
+    revealActiveChip()
+  }, [active, items, revealActiveChip])
+
+  useEffect(() => {
+    void document.fonts?.ready.then(revealActiveChip)
+    window.addEventListener("resize", revealActiveChip)
+    return () => window.removeEventListener("resize", revealActiveChip)
+  }, [revealActiveChip])
 
   // The edge fades follow whichever side of the row overflows.
   useEffect(() => {

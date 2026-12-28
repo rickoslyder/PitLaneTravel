@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Eddie Maloney",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:EM_NASHVILLE_SUPERSPEEDWAY_(3283565118).jpg",
+    seriesScope: "agnostic",
     credit:
       "Photo: Eddie Maloney, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
     creditHtml:

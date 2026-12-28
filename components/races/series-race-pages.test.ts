@@ -7,6 +7,7 @@ import {
   RaceInfoTab,
   raceInfoTabHasData
 } from "@/components/races/tabs/RaceInfoTab"
+import { RaceHero } from "@/components/races/hero/RaceHero"
 import { RaceCardCtas } from "@/components/races/race-card-ctas"
 import { TicketSection } from "@/components/races/tickets/TicketSection"
 import { SERIES_TICKET_SALES } from "@/data/series-ticket-on-sale"
@@ -571,6 +572,40 @@ describe("series race page server HTML", () => {
     expect(html).not.toMatch(/PROVISIONAL|not yet official/)
     expect(html).toContain("6 Hours of Barcelona")
   })
+
+  it.each([
+    {
+      name: "Qatar 1812km 2026",
+      slug: "qatar-1812km-2026-wec-2026",
+      circuitName: "Lusail International Circuit",
+      replacement: "Barcelona"
+    },
+    {
+      name: "Bapco Energies 8 Hours of Bahrain 2026",
+      slug: "bapco-energies-8-hours-of-bahrain-2026-wec-2026",
+      circuitName: "Bahrain International Circuit",
+      replacement: "Monza"
+    }
+  ])(
+    "keeps the old relocation note out of the hero for $name",
+    ({ replacement, ...round }) => {
+      const html = renderToStaticMarkup(
+        createElement(RaceHero, {
+          race: {
+            ...race({ ...round, seriesSlug: "wec" }),
+            date: "2026-10-24T00:00:00.000Z",
+            season: 2026,
+            status: "completed" as const,
+            description: `Note: PROVISIONAL - relocation to ${replacement} reported, not yet official`
+          },
+          onTabChange: () => undefined
+        })
+      )
+
+      expect(html).toContain(round.name)
+      expect(html).not.toMatch(/PROVISIONAL|not yet official/)
+    }
+  )
 
   it("keeps the weekday comma and day ranges in About the Race", () => {
     const html = serverHtml({

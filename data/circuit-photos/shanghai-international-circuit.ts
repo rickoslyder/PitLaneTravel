@@ -11,6 +11,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "4084470 0.smil",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Exit_No._5_of_Shanghai_Circuit_Sta._of_Line_11_20250330.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: 4084470 0.smil, CC BY 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Exit_No._5_of_Shanghai_Circuit_Sta._of_Line_11_20250330.jpg" target="_blank" rel="noopener noreferrer">4084470 0.smil</a>, via <a href="https://commons.wikimedia.org/wiki/File:Exit_No._5_of_Shanghai_Circuit_Sta._of_Line_11_20250330.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
@@ -27,6 +28,7 @@ const photos: readonly CircuitPhoto[] = [
     ],
     author: "Ericbenjaming",
     sourcePageUrl: "https://commons.wikimedia.org/wiki/File:RTT_2018.jpg",
+    seriesScope: "agnostic",
     credit: "Photo: Ericbenjaming, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:RTT_2018.jpg" target="_blank" rel="noopener noreferrer">Ericbenjaming</a>, via <a href="https://commons.wikimedia.org/wiki/File:RTT_2018.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
@@ -43,6 +45,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "CyberCop",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Formula_1_Circuit_(Shanghai)_-_panoramio.jpg",
+    seriesScope: ["f1"],
     credit: "Photo: CyberCop, CC BY 3.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Formula_1_Circuit_(Shanghai)_-_panoramio.jpg" target="_blank" rel="noopener noreferrer">CyberCop</a>, via <a href="https://commons.wikimedia.org/wiki/File:Formula_1_Circuit_(Shanghai)_-_panoramio.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>',

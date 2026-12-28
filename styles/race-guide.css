@@ -677,6 +677,8 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x proximity;
+  /* A snapped chip lands clear of the edge fade. */
+  scroll-padding-inline: 40px;
   scrollbar-width: none;
 }
 

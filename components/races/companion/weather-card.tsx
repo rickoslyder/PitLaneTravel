@@ -7,6 +7,7 @@ import {
   formatTemperature,
   monthNameOf
 } from "@/lib/companion/format"
+import { measured } from "@/components/units/measure"
 import { CompanionCard, CompanionPill, SourceLinks } from "./companion-parts"
 
 type Climatology = Extract<CompanionWeather, { kind: "climatology" }>
@@ -62,11 +63,11 @@ function ClimatologyView({
       <dl className="rc-stats" data-weather-kind="climatology">
         <div>
           <dt>Daytime high</dt>
-          <dd>{formatTemperature(weather.mean_max_c)}</dd>
+          <dd>{measured(formatTemperature(weather.mean_max_c))}</dd>
         </div>
         <div>
           <dt>Night low</dt>
-          <dd>{formatTemperature(weather.mean_min_c)}</dd>
+          <dd>{measured(formatTemperature(weather.mean_min_c))}</dd>
         </div>
         <div>
           <dt>Days with rain</dt>
@@ -76,18 +77,20 @@ function ClimatologyView({
         </div>
         <div>
           <dt>Monthly rainfall</dt>
-          <dd>{formatRainfall(weather.precipitation_mm)}</dd>
+          <dd>{measured(formatRainfall(weather.precipitation_mm))}</dd>
         </div>
       </dl>
       <p className="rc-note">
-        {weather.rain_days_10mm === 0
-          ? "Heavy rain, 10 mm (0.4 inches) or more in a day, is rare this month."
-          : `Heavy rain, 10 mm (0.4 inches) or more in a day, falls on about ${weather.rain_days_10mm} ${weather.rain_days_10mm === 1 ? "day" : "days"}.`}{" "}
+        {measured(
+          weather.rain_days_10mm === 0
+            ? "Heavy rain, 10 mm (0.4 inches) or more in a day, is rare this month."
+            : `Heavy rain, 10 mm (0.4 inches) or more in a day, falls on about ${weather.rain_days_10mm} ${weather.rain_days_10mm === 1 ? "day" : "days"}.`
+        )}{" "}
         Averages for {from}–{to} from {weather.station}. Conditions on the day
         can differ. A forecast replaces this inside two weeks of the race, once
         one is available.
       </p>
-      {caveat ? <p className="rc-note">{caveat}</p> : null}
+      {caveat ? <p className="rc-note">{measured(caveat)}</p> : null}
       <p className="rc-fresh" data-companion-freshness="">
         <span>
           Checked{" "}
@@ -131,15 +134,18 @@ function ForecastView({ weather }: { weather: Forecast }) {
               {day.date === raceDay ? " (race day)" : ""}
             </span>
             <span>
-              {formatTemperature(day.temp_max_c)} high,{" "}
-              {formatTemperature(day.temp_min_c)} low
+              {measured(formatTemperature(day.temp_max_c))} high,{" "}
+              {measured(formatTemperature(day.temp_min_c))} low
             </span>
             <span>
               {day.conditions}
               {day.precip_probability_pct !== null
                 ? `, ${Math.round(day.precip_probability_pct)}% chance of rain`
                 : ""}
-              {day.precip_mm > 0 ? `, ${formatRainfall(day.precip_mm)}` : ""}
+              {day.precip_mm > 0 ? ", " : ""}
+              {day.precip_mm > 0
+                ? measured(formatRainfall(day.precip_mm))
+                : null}
             </span>
           </li>
         ))}

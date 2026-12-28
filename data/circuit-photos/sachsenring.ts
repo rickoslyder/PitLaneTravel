@@ -12,6 +12,7 @@ const photos: readonly CircuitPhoto[] = [
     author: "Carsten Steger",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Sachsenring_(view_from_the_southwest).jpg",
+    seriesScope: "agnostic",
     credit:
       "Photo: Carsten Steger, CC BY-SA 4.0, via Wikimedia Commons. Cropped from the original.",
     creditHtml:
