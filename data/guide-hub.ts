@@ -57,6 +57,10 @@ export const GUIDE_HUB: Readonly<Record<string, GuideHubEntry>> = {
     series: "indycar",
     circuitSlug: "streets-of-long-beach"
   },
+  "barber-indycar-2027-tickets-travel-planner": {
+    series: "indycar",
+    circuitSlug: "barber-motorsports-park"
+  },
   "indycar-race-trip-cost-2027": { series: "indycar" },
   "motogp-2027-first-timer-guide": { series: "motogp" },
   "motogp-sachsenring-2027-tickets-travel-guide": {
