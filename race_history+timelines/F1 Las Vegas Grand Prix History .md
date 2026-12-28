@@ -14,7 +14,7 @@ Building upon this history, the modern Las Vegas Strip Circuit is a purpose-buil
 
 The city has granted Formula One permission to use the roads required for the race for ten years7. When the race was announced in March 2022, the track layout featured 14 corners. It was later revised with the addition of a chicane, bringing the number of corners to 177. Formula One also made a significant investment in the city, purchasing a piece of land for $240 million to build permanent pit and paddock facilities6. These facilities are not only used during race weekends but also contribute to the overall infrastructure of the area.
 
-The circuit itself is a high-speed spectacle, designed to deliver thrilling racing action. It features long straights where cars can reach top speeds, interspersed with challenging corners that test the drivers' skills and bravery6. One of the most notable features is a 1.2-mile straight along Las Vegas Boulevard, where cars can reach exhilarating speeds6. This combination of speed, challenging corners, and the iconic backdrop of the Las Vegas Strip is what sets this Grand Prix apart6.
+The circuit itself is a high-speed spectacle, designed to deliver thrilling racing action. It features long straights where cars can reach top speeds, interspersed with challenging corners that test the drivers' skills and bravery6. One of the most notable features is a 1.2-mile (1.9 km) straight along Las Vegas Boulevard, where cars can reach exhilarating speeds6. This combination of speed, challenging corners, and the iconic backdrop of the Las Vegas Strip is what sets this Grand Prix apart6.
 
 ## **Track Records: A Glimpse of the Fastest Laps**
 

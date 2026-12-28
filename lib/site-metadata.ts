@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { brand } from "@/config/brand"
+import { roundWasReplaced } from "@/lib/replaced-rounds"
 
 export const SITE_ORIGIN = "https://www.pitlanetravel.com"
 
@@ -92,6 +93,8 @@ export type SportsEventJsonLdInput = {
   startDate: string
   endDate?: string | null
   status?: string | null
+  /** The race slug, so a round called off after it was stored reads as cancelled. */
+  slug?: string | null
   url: string
   sport?: string | null
   locationName?: string | null
@@ -130,7 +133,7 @@ export function buildSportsEventJsonLd(input: SportsEventJsonLdInput) {
     ...(sport ? { sport } : {}),
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     eventStatus:
-      input.status === "cancelled"
+      input.status === "cancelled" || roundWasReplaced(input.slug)
         ? "https://schema.org/EventCancelled"
         : "https://schema.org/EventScheduled",
     url: canonicalUrl(input.url),
