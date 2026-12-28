@@ -10,7 +10,7 @@ Despite its unpopularity, the Caesars Palace Grand Prix saw some legendary drive
 
 ## **The Las Vegas Strip Circuit: Where Speed Meets Spectacle**
 
-Building upon this history, the modern Las Vegas Strip Circuit is a purpose-built street circuit designed to showcase the city's vibrant atmosphere1. The circuit was designed by Tilke GmbH, with Carsten Tilke, son of renowned circuit designer Hermann Tilke, leading the project6. At 3.853 miles long with 17 corners, it winds its way through some of the most iconic landmarks on the Las Vegas Strip6. Imagine Formula 1 cars speeding past the Bellagio fountains, Caesars Palace, and the MSG Sphere – it's a truly unique experience3.
+Building upon this history, the modern Las Vegas Strip Circuit is a purpose-built street circuit designed to showcase the city's vibrant atmosphere1. The circuit was designed by Tilke GmbH, with Carsten Tilke, son of renowned circuit designer Hermann Tilke, leading the project6. At 3.853 miles (6.201 km) long with 17 corners, it winds its way through some of the most iconic landmarks on the Las Vegas Strip6. Imagine Formula 1 cars speeding past the Bellagio fountains, Caesars Palace, and the MSG Sphere – it's a truly unique experience3.
 
 The city has granted Formula One permission to use the roads required for the race for ten years7. When the race was announced in March 2022, the track layout featured 14 corners. It was later revised with the addition of a chicane, bringing the number of corners to 177. Formula One also made a significant investment in the city, purchasing a piece of land for $240 million to build permanent pit and paddock facilities6. These facilities are not only used during race weekends but also contribute to the overall infrastructure of the area.
 
