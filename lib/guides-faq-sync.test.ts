@@ -8,6 +8,7 @@ import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on
 import { indycarPhoenix2027Faq } from "@/data/guides/indycar-phoenix-2027-planner-faq"
 import { kansasSpeedway2027WeekendFaq } from "@/data/guides/kansas-speedway-2027-indycar-nascar-weekend-guide-faq"
 import { longBeachGp2027Faq } from "@/data/guides/long-beach-grand-prix-2027-tickets-travel-guide-faq"
+import { barberIndycar2027Faq } from "@/data/guides/barber-indycar-2027-tickets-travel-planner-faq"
 import { motogpSachsenring2027Faq } from "@/data/guides/motogp-sachsenring-2027-tickets-travel-guide-faq"
 import { sixHoursOfSpa2027Faq } from "@/data/guides/6-hours-of-spa-2027-tickets-planner-faq"
 import { wecLaunchWeekFaq } from "@/data/guides/wec-2027-launch-week-faq"
@@ -79,6 +80,10 @@ describe("2027 ticket guide FAQ sync", () => {
       {
         slug: "long-beach-grand-prix-2027-tickets-travel-guide",
         faq: longBeachGp2027Faq
+      },
+      {
+        slug: "barber-indycar-2027-tickets-travel-planner",
+        faq: barberIndycar2027Faq
       },
       {
         slug: "indycar-race-trip-cost-2027",
