@@ -89,6 +89,7 @@ describe("guide presentation data", () => {
         "kansas-speedway-2027-indycar-nascar-weekend-guide",
         "long-beach-grand-prix-2027-tickets-travel-guide",
         "barber-indycar-2027-tickets-travel-planner",
+        "detroit-grand-prix-2027-tickets-travel-guide",
         "motogp-sachsenring-2027-tickets-travel-guide"
       ])
     )

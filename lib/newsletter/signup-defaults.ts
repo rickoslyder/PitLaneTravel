@@ -248,6 +248,13 @@ const GUIDE_DEFAULTS_BY_SLUG: ReadonlyMap<
     }
   ],
   [
+    "detroit-grand-prix-2027-tickets-travel-guide",
+    {
+      heading: "Get Streets of Detroit updates",
+      preselected: ["circuit:streets-of-detroit"]
+    }
+  ],
+  [
     "motogp-sachsenring-2027-tickets-travel-guide",
     {
       heading: "Get Sachsenring updates",
