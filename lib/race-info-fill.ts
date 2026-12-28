@@ -1,3 +1,4 @@
+import { RACE_CHILD_TICKET_RULES } from "@/data/race-child-ticket-rules"
 import { withMiles } from "@/lib/format-distance"
 import {
   airportsForCircuit,
@@ -675,6 +676,11 @@ function relevantGuides(race: RaceWithDetails): RaceInfoFillLink[] {
     seriesSlug: race.series?.slug
   })
   if (mapped) add(mapped, GUIDE_TITLES[mapped] ?? "Race travel guide")
+
+  const childRule = RACE_CHILD_TICKET_RULES[race.slug ?? ""]
+  if (childRule) {
+    add(childRule.guideHref.replace("/guides/", ""), childRule.guideLabel)
+  }
 
   const circuitName = clean(race.circuit?.name)
   if (circuitName) {

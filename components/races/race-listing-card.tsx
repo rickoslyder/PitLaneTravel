@@ -2,6 +2,9 @@ import {
   type ListingCardImage,
   type ListingCardModel
 } from "@/components/races/race-listing-card-view"
+import { raceSearchAliases } from "@/data/race-search-aliases"
+import { listingCountry } from "@/lib/listing-country"
+import type { ListingAvailability } from "@/lib/race-listing-availability"
 import type { TicketListingState } from "@/components/races/tickets/ticket-availability"
 import {
   formatRaceCalendarMonth,
@@ -26,7 +29,8 @@ export function toListingCardModel(
   race: RaceWithCircuitAndSeries,
   timing: RaceTiming,
   coverage: PublicCoverageSummary | undefined,
-  listingState: TicketListingState | undefined
+  listingState: TicketListingState | undefined,
+  availability: ListingAvailability | null = null
 ): ListingCardModel {
   const seriesSlug = race.series?.slug ?? "f1"
   const cancelled = race.status === "cancelled"
@@ -49,6 +53,8 @@ export function toListingCardModel(
     }
   }
 
+  const country = listingCountry(race.country)
+
   return {
     id: race.id,
     timing,
@@ -58,6 +64,15 @@ export function toListingCardModel(
     name: race.name,
     circuitName: race.circuit?.name ?? "",
     country: race.country ?? "",
+    filterCountry: country.label,
+    availability,
+    searchAliases: [
+      ...country.searchTerms,
+      ...raceSearchAliases({
+        slug: race.slug,
+        circuitName: race.circuit?.name
+      })
+    ],
     location: race.circuit?.location ?? "",
     month: formatRaceCalendarMonth(race.date),
     dateIso: dateIso(race.date),

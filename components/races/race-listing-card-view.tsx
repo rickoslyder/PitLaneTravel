@@ -39,6 +39,10 @@ export type ListingCardModel = {
   name: string
   circuitName: string
   country: string
+  /** One label per country, for the Country filter. */
+  filterCountry?: string
+  availability?: string | null
+  searchAliases?: readonly string[]
   location: string
   month: string
   dateIso: string
@@ -172,7 +176,9 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
       data-race-series={model.seriesSlug}
       data-race-name={model.name}
       data-race-circuit={model.circuitName}
-      data-race-country={model.country}
+      data-race-country={model.filterCountry ?? model.country}
+      data-race-availability={model.availability ?? undefined}
+      data-race-aliases={model.searchAliases?.join("|") || undefined}
       data-race-location={model.location}
       data-race-month={model.month}
       data-race-date={model.dateIso}

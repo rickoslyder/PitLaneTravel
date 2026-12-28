@@ -1311,6 +1311,15 @@
   line-height: 1.5;
 }
 
+.rg-gift-link {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .rg-gift dd b {
   font-weight: 600;
 }

@@ -39,6 +39,10 @@ export type ListingCardData = {
   country: string
   location: string
   month: string
+  /** Null when the race is over or its ticket status is not known. */
+  availability?: string | null
+  /** Other names and spellings that search accepts. */
+  searchAliases?: readonly string[]
 }
 
 export type ListingFilterState = {
@@ -66,9 +70,8 @@ export function hasListingFilters(
 }
 
 /**
- * Same rules as the previous client calendar: availability selections match
- * nothing, search is a case-insensitive includes on name, circuit, country,
- * and location, and a missing country never satisfies a country filter.
+ * Search is a case-insensitive includes on name, circuit, country, location
+ * and aliases. A missing country or ticket status never satisfies its filter.
  */
 export function listingCardMatches(
   card: ListingCardData,
@@ -83,13 +86,19 @@ export function listingCardMatches(
       card.name,
       card.circuitName,
       card.country,
-      card.location
+      card.location,
+      ...(card.searchAliases ?? [])
     ].filter(Boolean)
     const matchesSearch = terms.some(term => term.toLowerCase().includes(query))
     if (!matchesSearch) return false
   }
 
-  if (state.availability.length > 0) return false
+  if (
+    state.availability.length > 0 &&
+    (!card.availability || !state.availability.includes(card.availability))
+  ) {
+    return false
+  }
 
   if (state.month.length > 0 && !state.month.includes(card.month)) return false
 

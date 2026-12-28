@@ -84,3 +84,43 @@ export async function listRaceIdsWithTicketListingsAction(): Promise<
     return null
   }
 }
+
+const loadCachedTicketRowStates = cachedPublicRead(
+  async () =>
+    db
+      .select({
+        raceId: ticketsTable.raceId,
+        availability: ticketsTable.availability,
+        resellerUrl: ticketsTable.resellerUrl
+      })
+      .from(ticketsTable),
+  ["public", "ticket-row-states"],
+  { tags: [PUBLIC_CACHE_TAGS.tickets] }
+)
+
+/**
+ * Availability and seller link of every stored ticket row, grouped by race,
+ * for the calendar's Availability filter. Null when the lookup fails at
+ * request time. During `next build` a failed read throws instead.
+ */
+export async function listTicketRowStatesByRaceAction(): Promise<Record<
+  string,
+  { availability: string; resellerUrl: string }[]
+> | null> {
+  try {
+    const byRace: Record<
+      string,
+      { availability: string; resellerUrl: string }[]
+    > = {}
+    for (const { raceId, ...row } of await loadCachedTicketRowStates()) {
+      ;(byRace[raceId] ??= []).push(row)
+    }
+    return byRace
+  } catch (error) {
+    console.error("Error listing ticket row states:", error)
+    if (isBuildPhase()) {
+      throw loaderFailure("listTicketRowStatesByRaceAction", error)
+    }
+    return null
+  }
+}

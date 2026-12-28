@@ -8,6 +8,10 @@ import type { TicketListingState } from "@/components/races/tickets/ticket-avail
 import { raceHasFinished } from "@/lib/finished-race"
 import { publicTicketListingState } from "@/lib/public-ticket-status"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
+import {
+  listingAvailability,
+  type ListingTicketRow
+} from "@/lib/race-listing-availability"
 import { racesForTiming, type RaceTiming } from "@/lib/race-calendar-window"
 import { seriesTabs } from "@/lib/race-listing-filter"
 import type { RaceWithCircuitAndSeries } from "@/types/database"
@@ -20,13 +24,16 @@ interface RacesPageProps {
   asOfIso: string
   /** Race ids with ticket rows. Omitted keeps the details button on each card. */
   ticketedRaceIds?: readonly string[]
+  /** Stored ticket rows by race id, for the Availability filter. */
+  ticketRowsByRaceId?: Record<string, ListingTicketRow[]>
 }
 
 export function RacesPage({
   initialRaces,
   coverageByRaceId,
   asOfIso,
-  ticketedRaceIds
+  ticketedRaceIds,
+  ticketRowsByRaceId
 }: RacesPageProps) {
   const now = new Date()
   const ticketed = ticketedRaceIds ? new Set(ticketedRaceIds) : null
@@ -47,13 +54,21 @@ export function RacesPage({
     })
   }
 
-  const modelFor = (race: RaceWithCircuitAndSeries, timing: RaceTiming) =>
-    toListingCardModel(
+  const modelFor = (race: RaceWithCircuitAndSeries, timing: RaceTiming) => {
+    const listingState = listingStateFor(race)
+    return toListingCardModel(
       race,
       timing,
       coverageByRaceId?.[race.id],
-      listingStateFor(race)
+      listingState,
+      listingAvailability({
+        race,
+        rows: ticketRowsByRaceId?.[race.id],
+        listingState,
+        finished: raceHasFinished(race, now)
+      })
     )
+  }
 
   return (
     <>

@@ -407,6 +407,7 @@ describe("deliberate request-time degradations", () => {
       [],
       null
     ],
+    ["./ticket-listing-actions", "listTicketRowStatesByRaceAction", [], null],
     [
       "./series-calendar-actions",
       "listSeriesTicketedRaceIdsAction",

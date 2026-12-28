@@ -18,6 +18,10 @@
  *   domain, and whether the seller is official, a partner or a reseller.
  */
 
+import {
+  RACE_CHILD_TICKET_RULES,
+  type RaceChildTicketRule
+} from "@/data/race-child-ticket-rules"
 import type {
   RaceTicketPriceLine,
   RaceTicketStatusEntry
@@ -128,6 +132,8 @@ export interface GiftCell {
   text: string
   /** True when the data holds no answer and the cell says so. */
   unknown: boolean
+  /** A page that answers in more detail. */
+  link?: { href: string; label: string }
 }
 
 export interface RaceTickets {
@@ -642,6 +648,7 @@ function giftBlock(input: {
   doubleHeader: boolean
   feeNote: string | null
   checkedNote: string | null
+  childRule: RaceChildTicketRule | null
 }): GiftCell[] {
   const lead = input.primary ?? input.sellers[0] ?? null
   const name = lead ? sellerRef(lead.displayName) : "the seller"
@@ -703,13 +710,16 @@ function giftBlock(input: {
     text: `Not published. Ask ${name} before buying for someone else.`,
     unknown: true
   })
+  const rule = input.childRule
   cells.push({
     key: "kids",
     label: "Kids",
     text:
       input.checkedNote ??
+      rule?.text ??
       `Not published yet. Ask ${name} about children's tickets.`,
-    unknown: input.checkedNote === null
+    unknown: input.checkedNote === null && rule === null,
+    ...(rule ? { link: { href: rule.guideHref, label: rule.guideLabel } } : {})
   })
   if (input.doubleHeader) {
     cells.push({
@@ -938,7 +948,8 @@ export function buildRaceTickets(input: BuildRaceTicketsInput): RaceTickets {
     tiers: adultAvailable,
     doubleHeader: double !== null,
     feeNote: checked?.prices ? feeNote : null,
-    checkedNote: childNote(checked?.prices?.note)
+    checkedNote: childNote(checked?.prices?.note),
+    childRule: RACE_CHILD_TICKET_RULES[race.slug ?? ""] ?? null
   })
 
   return {
