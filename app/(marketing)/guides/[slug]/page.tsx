@@ -15,6 +15,7 @@ import { leMans2027FirstTimerFaq } from "@/data/guides/24-hours-of-le-mans-2027-
 import { abuDhabiGrandPrixTravelGuideFaq } from "@/data/guides/abu-dhabi-grand-prix-travel-guide-faq"
 import { azerbaijanGp2027Faq } from "@/data/guides/azerbaijan-grand-prix-2027-faq"
 import { barberIndycar2027Faq } from "@/data/guides/barber-indycar-2027-tickets-travel-planner-faq"
+import { detroitGp2027Faq } from "@/data/guides/detroit-grand-prix-2027-tickets-travel-guide-faq"
 import { f1TicketSaleFaq } from "@/data/guides/f1-2027-ticket-on-sale-faq"
 import { f1TicketSales2027 } from "@/data/guides/f1-2027-ticket-sales"
 import { f1HospitalityVsGrandstand2027Faq } from "@/data/guides/f1-hospitality-vs-grandstand-2027-faq"
@@ -97,7 +98,8 @@ const NEW_GUIDE_SLUGS = new Set([
   "indycar-phoenix-2027-planner",
   "kansas-speedway-2027-indycar-nascar-weekend-guide",
   "long-beach-grand-prix-2027-tickets-travel-guide",
-  "barber-indycar-2027-tickets-travel-planner"
+  "barber-indycar-2027-tickets-travel-planner",
+  "detroit-grand-prix-2027-tickets-travel-guide"
 ])
 
 function faqJsonLdForNewGuide(slug: string) {
@@ -161,6 +163,9 @@ function faqJsonLdForNewGuide(slug: string) {
   }
   if (slug === "barber-indycar-2027-tickets-travel-planner") {
     return barberIndycar2027Faq
+  }
+  if (slug === "detroit-grand-prix-2027-tickets-travel-guide") {
+    return detroitGp2027Faq
   }
   return null
 }
