@@ -1,6 +1,7 @@
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
+import { unknownCoverage } from "@/lib/ticket-coverage"
 import { INDYCAR_VENUES } from "@/content/indycar-venues"
 import type { IndyCarPriceCard } from "@/content/indycar-venues/types"
 import { IndyCarPriceCards } from "./indycar-price-cards"
@@ -14,6 +15,7 @@ const visible = (html: string) =>
 const card = (overrides: Partial<IndyCarPriceCard>): IndyCarPriceCard => ({
   title: "Two-day ticket",
   price: 89,
+  covers: unknownCoverage,
   includes: [],
   ...overrides
 })

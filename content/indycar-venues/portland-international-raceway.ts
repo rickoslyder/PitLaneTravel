@@ -1,3 +1,4 @@
+import { unknownCoverage } from "@/lib/ticket-coverage"
 import { factText, paragraphsOf, travelMode } from "./template-data"
 import type {
   IndyCarCircuitGuide,
@@ -860,6 +861,7 @@ const TEMPLATE: IndyCarTemplate = {
   priceCards: [
     {
       title: "2027 tickets",
+      covers: unknownCoverage,
       price: null,
       blankReason: "not_on_sale",
       summary:

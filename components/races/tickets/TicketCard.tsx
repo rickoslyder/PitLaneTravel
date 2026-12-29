@@ -28,7 +28,10 @@ import { SUPPORTED_CURRENCIES } from "@/config/currencies"
 import { convertPriceAction } from "@/actions/db/currency-actions"
 import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
 import { OfferStatusChip } from "./race-tickets-panels"
-import { offerStatusFromRow } from "@/lib/race-tickets-view-model"
+import {
+  offerStatusFromRow,
+  storedTicketPassNote
+} from "@/lib/race-tickets-view-model"
 import type { RaceKeyFactsTicket } from "@/lib/race-key-facts"
 import {
   affiliatePartnerFromUrl,
@@ -196,6 +199,7 @@ export function TicketCard({
   featured = false,
   disclosure = null
 }: TicketCardProps) {
+  const passNoteText = storedTicketPassNote(ticket, raceDate)
   const [selectedCurrency, setSelectedCurrency] = useState(
     ticket.currentPrice?.currency || SUPPORTED_CURRENCIES[0].code
   )
@@ -372,6 +376,11 @@ export function TicketCard({
                     {selectedCurrency}{" "}
                     {formatPrice(convertedPrice ?? ticket.currentPrice.price)}
                   </div>
+                  {passNoteText ? (
+                    <div className="text-muted-foreground text-sm" data-pass="">
+                      {passNoteText} price
+                    </div>
+                  ) : null}
                   {conversionRate && (
                     <div className="text-muted-foreground text-sm">
                       1 {ticket.currentPrice.currency} ={" "}

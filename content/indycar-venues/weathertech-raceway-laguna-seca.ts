@@ -1,3 +1,4 @@
+import { onDay, passFor } from "@/lib/ticket-coverage"
 import { factText, paragraphsOf, priceRange, travelMode } from "./template-data"
 import type {
   IndyCarCircuitGuide,
@@ -889,6 +890,7 @@ const TEMPLATE: IndyCarTemplate = {
   priceCards: [
     {
       title: "3-day Grounds and Paddock Pass",
+      covers: passFor("2027-09-03", "2027-09-05"),
       price: priceOf(LAGUNA_SECA_PASS_PRICES.threeDay),
       unit: "3 days",
       summary:
@@ -902,6 +904,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Friday",
+      covers: onDay("2027-09-03"),
       price: priceOf(LAGUNA_SECA_PASS_PRICES.friday),
       unit: "Friday, September 3",
       summary: "Single-day passes include the same access and parking for that day.",
@@ -909,6 +912,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Saturday",
+      covers: onDay("2027-09-04"),
       price: priceOf(LAGUNA_SECA_PASS_PRICES.saturday),
       unit: "Saturday, September 4",
       summary: "Single-day passes include the same access and parking for that day.",
@@ -916,6 +920,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Sunday",
+      covers: onDay("2027-09-05"),
       price: priceOf(LAGUNA_SECA_PASS_PRICES.sunday),
       unit: "Sunday, September 5",
       summary: "Single-day passes include the same access and parking for that day.",
@@ -923,12 +928,14 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Preferred Parking",
+      covers: passFor("2027-09-03", "2027-09-05"),
       price: priceOf(LAGUNA_SECA_PARKING_PRICES.threeDay),
       unit: "3 days",
       summary:
         "The Green and Lakebed lot. It is day-use only, with no overnight parking.",
       includes: [{ included: false, text: "It doesn't include admission." }],
-      foot: "One day (Friday, Saturday or Sunday): US$55 each."
+      foot: "One day (Friday, Saturday or Sunday): US$55 each.",
+      mentions: [{ price: "US$55", reason: "add_on" }]
     }
   ],
   sellerCta: "Buy from the raceway",

@@ -2,6 +2,7 @@ import { measured } from "@/components/units/measure"
 import { finishedRaceSentence } from "@/lib/replaced-rounds"
 import Link from "next/link"
 import { useContext, type ReactNode } from "react"
+import { passNote } from "@/lib/ticket-coverage"
 import { CatalogueTicketRows } from "@/components/races/catalogue-ticket-rows"
 import { formatDistanceKm } from "@/lib/format-distance"
 import { formatIsoCalendarDay } from "@/lib/race-datetime"
@@ -71,7 +72,11 @@ function TicketPrices({ ticket }: { ticket: RaceKeyFactsTicket }) {
         <ul className="space-y-1">
           {prices.lines.map(line => (
             <li key={line.label}>
-              {line.label}: {line.price}
+              {line.label}
+              {passNote(line.label, line.covers)
+                ? ` (${passNote(line.label, line.covers)})`
+                : null}
+              : {line.price}
             </li>
           ))}
         </ul>

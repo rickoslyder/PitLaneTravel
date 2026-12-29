@@ -1,3 +1,4 @@
+import { passFor, unknownCoverage } from "@/lib/ticket-coverage"
 import { factText, paragraphsOf, travelMode } from "./template-data"
 import type {
   IndyCarCircuitGuide,
@@ -1038,6 +1039,7 @@ const TEMPLATE: IndyCarTemplate = {
   priceCards: [
     {
       title: "Three-day grandstand ticket",
+      covers: passFor("2027-03-05", "2027-03-07"),
       price: 150,
       from: true,
       unit: "adult, three days",
@@ -1059,6 +1061,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Three-day general admission",
+      covers: passFor("2027-03-05", "2027-03-07"),
       price: 95,
       unit: "adult, three days",
       includes: [
@@ -1069,11 +1072,13 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Paddock pass",
+      covers: unknownCoverage,
       price: 55,
       from: true,
       unit: "single day",
       summary:
         "Firestone INDYCAR Paddock, two days: US$85. Pit and Firestone INDYCAR Paddock, three days: US$170.",
+      mentions: [{ price: "US$85", reason: "add_on" }],
       includes: [
         {
           included: false,
@@ -1083,6 +1088,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Single-day ticket",
+      covers: unknownCoverage,
       price: null,
       blankReason: "not_on_sale",
       summary: "Go on sale January 7, 2027. Only three-day tickets are on the ticket page so far.",

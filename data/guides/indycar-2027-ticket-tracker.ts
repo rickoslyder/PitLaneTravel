@@ -55,6 +55,8 @@ export interface IndycarTrackerRow {
   lowestBuys?: string
   lowestRaceDayPrice: number | null
   lowestRaceDayPriceFrom?: boolean
+  /** Set where the race-day price buys more than race day, e.g. "three-day ticket". */
+  lowestRaceDayPass?: string
   priceBlankReason?: IndycarPriceBlankReason
   priceBlankNote?: string
   raceDayBlankNote?: string
@@ -85,6 +87,7 @@ const ROWS: readonly Row[] = [
     lowestBuys:
       "three-day general admission for an adult (Friday to Sunday, no reserved seat)",
     lowestRaceDayPrice: 95,
+    lowestRaceDayPass: "three-day ticket",
     sellerName: "Official St. Petersburg ticket page",
     sellerUrl: "https://gpstpete.com/buy-tickets/ticket-options"
   },
@@ -272,8 +275,9 @@ const ROWS: readonly Row[] = [
     listingNote: "current listing",
     lowestBuys:
       "The raceway's own pages don't print a price, but its \"Buy tickets now\" button goes to its official ticket seller.",
-    lowestRaceDayPrice: 45,
-    lowestRaceDayPriceFrom: true,
+    lowestRaceDayPrice: null,
+    raceDayBlankNote:
+      "The listing doesn't say which days the US$45 ticket covers",
     sellerName: "Official Gateway ticket page",
     sellerUrl: "https://wwtraceway.com/"
   },

@@ -142,11 +142,12 @@ describe("tracker data matches the guide file", () => {
       expect(name).toContain(`](/races/${row.raceSlug})`)
       expect(status).toBe(row.statusNote ?? INDYCAR_STATUS_LABELS[row.status])
       const listed = (value: number | null) =>
-        row.listingNote
+        row.listingNote && value !== null
           ? `From ${money(value, row)} (${row.listingNote})`
           : money(value, row)
       expect(lowest).toBe(listed(row.lowestPrice))
-      expect(raceDay).toBe(listed(row.lowestRaceDayPrice))
+      const pass = row.lowestRaceDayPass ? ` (${row.lowestRaceDayPass})` : ""
+      expect(raceDay).toBe(`${listed(row.lowestRaceDayPrice)}${pass}`)
     })
   })
 

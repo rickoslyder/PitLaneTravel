@@ -9,6 +9,7 @@ import {
 import { MoreDisclosure } from "@/components/races/guide/more-disclosure"
 import { formatIsoCalendarDay } from "@/lib/race-datetime"
 import { cn } from "@/lib/utils"
+import { passNote } from "@/lib/ticket-coverage"
 import {
   sellerRef,
   type GiftCell,
@@ -168,7 +169,10 @@ export function TicketsStatusLine({
         ) : null}
         {tickets.from ? (
           <p className="m-0 text-base font-semibold" data-tickets-from="">
-            From {tickets.from.text}
+            {tickets.from.pass
+              ? `${tickets.from.pass.charAt(0).toUpperCase()}${tickets.from.pass.slice(1)} from`
+              : "From"}{" "}
+            {tickets.from.text.replace(/^from\s+/i, "")}
           </p>
         ) : null}
       </div>
@@ -334,6 +338,11 @@ export function SellerTierGrid({
       >
         {featured ? <p className="rg-tag">Best available</p> : null}
         <h3 className="rg-h3">{product.name}</h3>
+        {passNote(product.name, product.coverage) ? (
+          <p className="rg-disc" data-pass="">
+            {passNote(product.name, product.coverage)}
+          </p>
+        ) : null}
         {product.priceText ? (
           <p className="rg-price">
             <strong className="text-2xl font-bold">
@@ -392,7 +401,12 @@ export function SellerTierGrid({
                   key={product.id}
                   className="flex min-h-14 flex-wrap items-center justify-between gap-x-4 gap-y-1"
                 >
-                  <span>{product.name}</span>
+                  <span>
+                    {product.name}
+                    {passNote(product.name, product.coverage)
+                      ? ` (${passNote(product.name, product.coverage)})`
+                      : null}
+                  </span>
                   <span className="flex items-center gap-3">
                     {product.priceText ? (
                       <strong>{product.priceText}</strong>
