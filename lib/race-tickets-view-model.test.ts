@@ -765,6 +765,9 @@ describe("adult fares set the headline price", () => {
     const austria = RACE_TICKET_STATUS["austrian-grand-prix-2027-f1-2027"]
     const lines = austria?.prices?.lines ?? []
     expect(lines.map(line => line.label)).toEqual([
+      "T10 grandstand, adult, 3 days",
+      "T10 grandstand, reduced (disability badge), 3 days",
+      "T10 grandstand, child under 15, 3 days",
       "T3 grandstand, adult, 3 days",
       "T3 grandstand, reduced (disability badge), 3 days",
       "T3 grandstand, child under 15, 3 days"
@@ -788,8 +791,8 @@ describe("adult fares set the headline price", () => {
     const featured = products.find(
       product => product.id === tickets.featuredProductId
     )
-    expect(featured?.name).toBe("T3 grandstand, adult, 3 days")
-    expect(featured?.priceText).toBe("€660")
+    expect(featured?.name).toBe("T10 grandstand, adult, 3 days")
+    expect(featured?.priceText).toBe("€520")
     expect(products.map(product => product.name)).toEqual(
       expect.arrayContaining([
         "T3 grandstand, reduced (disability badge), 3 days",
@@ -799,7 +802,7 @@ describe("adult fares set the headline price", () => {
     expect(products.filter(product => product.featured)).toHaveLength(1)
 
     const cost = costText(tickets)
-    expect(cost).toContain("T3 grandstand: €1,320 for two.")
+    expect(cost).toContain("T10 grandstand: €1,040 for two.")
     // Child €42 × 2 and reduced €330 × 2 must not set Cost for two.
     expect(cost).not.toContain("€84")
     expect(cost).not.toContain("€660")
@@ -925,8 +928,8 @@ describe("adult fares set the headline price", () => {
       finished: false
     })
     expect(tickets.from).toMatchObject({
-      text: "€660",
-      amount: 660,
+      text: "€520",
+      amount: 520,
       currency: "€"
     })
   })

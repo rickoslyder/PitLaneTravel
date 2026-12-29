@@ -18,23 +18,16 @@ const AUSTRALIAN_GP_2027_PRICES: RaceTicketPrices = {
 
 const MONACO_GP_2027_PRICES: RaceTicketPrices = {
   headline:
-    "On the F1 store every 3-day pass is sold out except Grandstand T Low (US$1,910.27); single-day seats remain in 7 grandstands, from US$304.15",
+    "On the F1 store no Monaco 3-day passes are listed, and the Automobile Club de Monaco ticketing site says no more 3-day or 2-day packages are available; single-day seats are on sale in 11 grandstands, from €285 for a Friday seat in Grandstand T Low",
   lines: [
     {
-      label: "Grandstand T Low, three days (Friday to Sunday)",
-      price: "US$1,910.27"
+      label: "Friday pass, Grandstands B, K3-K6, N, O High, P, L, T High and T Low",
+      price: "from €285"
     },
-    {
-      label: "Friday pass, Grandstands K3-K6, T High and T Low",
-      price: "from US$304.15"
-    },
-    { label: "Saturday pass, 7 grandstands", price: "from US$731.03" },
-    {
-      label: "Sunday pass, Grandstands L and T Low",
-      price: "from US$1,043.71"
-    }
+    { label: "Saturday pass, 10 grandstands", price: "from €660" },
+    { label: "Sunday pass, 7 grandstands", price: "from €960" }
   ],
-  note: "General admission (the Rocher and Z areas) is sold out on the F1 store, and no seats are left in Grandstands A, K1-K2, K Gold, N, P, L Gold or V."
+  note: "General admission on the Rocher is on sale again on the F1 store: €60 on Friday (marked last tickets), €120 on Saturday and €240 on Sunday. Zone Z general admission is sold out. On the F1 store, Grandstand A and Grandstand K Gold have no seats left on any day, and Grandstand L Gold has no seats left on Sunday."
 }
 
 const BRITISH_GP_2027_PRICES: RaceTicketPrices = {
@@ -52,21 +45,27 @@ const BRITISH_GP_2027_PRICES: RaceTicketPrices = {
     { label: "Copse B grandstand (covered), 3 days", price: "£782" },
     { label: "Woodcote B grandstand (covered), 3 days", price: "£790" }
   ],
-  note: "Sold out on the F1 store: Hamilton Straight A and B, Abbey A and B, Club Corner, Village B, Becketts, Chapel and Woodcote A. One general admission ticket (£490), marked last tickets, is still listed."
+  note: "Sold out on the F1 store: general admission (£490), Hamilton Straight A and B, Abbey A and B, Club Corner, Village B, Becketts, Chapel and Woodcote A."
 }
 
 const AUSTRIAN_GP_2027_PRICES: RaceTicketPrices = {
   headline:
-    'On the F1 store, which marks the race "Tickets selling fast", 51 of 54 products are sold out; all general admission 3-day passes are sold out, and only the three T3 grandstand 3-day passes are left',
+    'On the F1 store, which marks the race "Tickets selling fast", 48 of 54 products are sold out; all general admission 3-day passes are sold out, and six 3-day grandstand passes are on sale, in T10 from €520 and in T3 from €680 for an adult',
   lines: [
-    { label: "T3 grandstand, adult, 3 days", price: "€660" },
+    { label: "T10 grandstand, adult, 3 days", price: "€520" },
+    {
+      label: "T10 grandstand, reduced (disability badge), 3 days",
+      price: "€260"
+    },
+    { label: "T10 grandstand, child under 15, 3 days", price: "€42" },
+    { label: "T3 grandstand, adult, 3 days", price: "€680" },
     {
       label: "T3 grandstand, reduced (disability badge), 3 days",
-      price: "€330"
+      price: "€340"
     },
     { label: "T3 grandstand, child under 15, 3 days", price: "€42" }
   ],
-  note: "The F1 store shows 10 tickets left for each of the three T3 grandstand passes. General admission is sold out, and so is every other grandstand, including the Start-Ziel, Steiermark and Red Bull stands and the 3 Corner passes."
+  note: "The F1 store shows 10 tickets left for each of the six T10 and T3 grandstand passes, and marks the T3 child pass as last tickets. General admission is sold out, and so is every other grandstand, including the Start-Ziel, Steiermark and Red Bull stands and the 3 Corner passes."
 }
 
 const BELGIAN_GP_2027_PRICES: RaceTicketPrices = {
@@ -119,7 +118,7 @@ const ITALIAN_GP_2027_PRICES: RaceTicketPrices = {
       price: "€1,329"
     }
   ],
-  note: "Sold out: the Centrale (1), Laterale Sinistra (4), Laterale Destra C (26C), Junior Interna (32), Alta Velocita B (6B), Alta Velocita C (6C), Prima Variante Esterna A (8A), Prima Variante Esterna B (8B), Laterale Parabolica D (21D), covered Parabolica (22) and Vedano (24) grandstands. The F1 store marks Laterale Parabolica A (21A) as last tickets, with 8 left. The store lists grandstands only."
+  note: "Sold out: the Centrale (1), Laterale Sinistra (4), Laterale Destra C (26C), Junior Interna (32), Alta Velocita B (6B), Alta Velocita C (6C), Prima Variante Esterna A (8A), Prima Variante Esterna B (8B), Laterale Parabolica D (21D), covered Parabolica (22) and Vedano (24) grandstands. The F1 store shows 43 tickets left for Laterale Parabolica A (21A), at €899. The store lists grandstands only."
 }
 
 const AZERBAIJAN_GP_2027_PRICES: RaceTicketPrices = {
@@ -290,7 +289,7 @@ export const F1_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "monaco-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON_F1_STORE,
+    checkedOn: "2026-12-29",
     sellerUrl: "https://ticketing.formula1.com/monaco/",
     sellerName: "Official F1 ticket store",
     prices: MONACO_GP_2027_PRICES
@@ -307,14 +306,14 @@ export const F1_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "british-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: "2026-12-26",
+    checkedOn: "2026-12-29",
     sellerUrl: "https://ticketing.formula1.com/great-britain/",
     sellerName: "Official F1 ticket store",
     prices: BRITISH_GP_2027_PRICES
   },
   "austrian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: "2026-12-24",
+    checkedOn: "2026-12-29",
     sellerUrl: "https://ticketing.formula1.com/austria/",
     sellerName: "Official F1 ticket store",
     prices: AUSTRIAN_GP_2027_PRICES
