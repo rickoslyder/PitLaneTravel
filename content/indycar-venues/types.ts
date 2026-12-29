@@ -1,3 +1,7 @@
+import type {
+  RaceTicketOtherPrice,
+  TicketCoverage
+} from "@/data/race-ticket-status/types"
 import type { CircuitHubPhoto } from "@/lib/circuit-hub-data"
 
 /**
@@ -276,6 +280,10 @@ export interface IndyCarPriceCard {
   title: string
   price: number | null
   blankReason?: IndyCarPriceBlankReason | null
+  /** The day or days this price covers. */
+  covers: TicketCoverage
+  /** Cheaper prices quoted in this card's text that are not race-day entry. */
+  mentions?: readonly RaceTicketOtherPrice[]
   /** True when the price is the cheapest of several. */
   from?: boolean
   /** What the price buys, such as "three days". */

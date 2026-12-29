@@ -16,10 +16,12 @@ import { NASCAR_TICKET_STATUS } from "./race-ticket-status/nascar"
 import type { RaceTicketStatusEntry } from "./race-ticket-status/types"
 
 export type {
+  RaceTicketOtherPrice,
   RaceTicketPriceLine,
   RaceTicketPrices,
   RaceTicketStatus,
-  RaceTicketStatusEntry
+  RaceTicketStatusEntry,
+  TicketCoverage
 } from "./race-ticket-status/types"
 
 export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {

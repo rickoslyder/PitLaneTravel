@@ -245,7 +245,8 @@ export function IndyCarRaceTemplate({
     checked: officialTicketStatusEntry(raceSlug) ?? null,
     extraLines: (template?.priceCards ?? []).map(card => ({
       label: card.title,
-      price: `${card.from ? "From " : ""}${currencyPrefix(template?.race.currency)}${card.price}`
+      price: `${card.from ? "From " : ""}${currencyPrefix(template?.race.currency)}${card.price}`,
+      covers: card.covers
     })),
     finished: closed
   })

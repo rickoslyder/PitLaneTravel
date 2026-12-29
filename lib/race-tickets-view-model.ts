@@ -10,9 +10,11 @@
  * Rules, in short:
  * - The race is "buy now" when any seller has a race-day admission product on
  *   sale or limited. Otherwise the most useful remaining state wins.
- * - "From" counts race-day admission products on sale or limited. Add-ons and
- *   passes for other days never count. When a product cannot be shown to
- *   admit on race day, it is left out.
+ * - What a price covers comes from structured data, never from its wording.
+ *   Unknown coverage never counts as race-day entry.
+ * - "From" counts adult race-day admission products on sale or limited.
+ *   Add-ons, concessions and tickets for other days never count. A price that
+ *   buys several days is named as a pass wherever it is shown.
  * - A sold-out product is never featured and never holds the red button.
  * - Every buy button has a disclosure line built from data: the final
  *   domain, and whether the seller is official, a partner or a reseller.
@@ -26,6 +28,14 @@ import type {
   RaceTicketPriceLine,
   RaceTicketStatusEntry
 } from "@/data/race-ticket-status"
+import {
+  coverageFromStoredDays,
+  coversRaceDay,
+  passName,
+  passNote,
+  unknownCoverage,
+  type TicketCoverage
+} from "@/lib/ticket-coverage"
 import {
   affiliatePartnerFromUrl,
   ticketOutboundRel
@@ -73,7 +83,7 @@ export interface TicketProduct {
   kind: ProductKind
   /** True only when the data shows the product admits on race day. */
   admitsRaceDay: boolean
-  days: string[]
+  coverage: TicketCoverage
   /** The price as written, such as "US$55". */
   priceText: string | null
   /** The price in whole units, for comparing inside one currency. */
@@ -117,6 +127,8 @@ export interface TicketFromPrice {
   amount: number
   currency: string | null
   productId: string
+  /** "3-day pass" and the like when the price buys several days. */
+  pass: string | null
 }
 
 export interface GiftCell {
@@ -246,7 +258,7 @@ const DAY_NAMES = [
 
 /** Things that are not an entry ticket for the race itself. */
 const NOT_ADMISSION =
-  /\b(wristband|snake pit|legends day|carb day|practice|parking|camping|campsite|paddock|pit ?walk|hospitality|add-?on|upgrade|programme|program|merchandise|shuttle|transfer|lounge|suite|vip)\b/i
+  /\b(wristband|snake pit|legends day|carb day|practice|parking|camping|campsite|camper|moto camp|paddock|pit ?walk|hospitality|add-?on|upgrade|programme|program|merchandise|shuttle|transfer|lounge|suite|vip)\b/i
 
 /**
  * Child, junior, youth, senior, student and reduced or disability concession
@@ -279,53 +291,33 @@ export function isConcessionTicket(name: string): boolean {
   return CONCESSION.test(name)
 }
 
-/**
- * The products that set headline adult pricing. When a race lists only
- * concession lines, those are all there is, so they are used rather than
- * showing no price at all.
- */
+/** Child, reduced and other concession fares never set a headline price. */
 function adultFares(products: readonly TicketProduct[]): TicketProduct[] {
-  const adult = products.filter(product => !isConcessionTicket(product.name))
-  return adult.length > 0 ? adult : [...products]
-}
-
-/** Words that say a ticket covers the race. "3 days" counts as "3-day" does. */
-const RACE_COVER =
-  /\b(race day|race weekend|weekend|three[- ]days?|3[- ]days?|four[- ]days?|4[- ]days?|all days|grandstand|general admission|reserved|gate|sunday)\b/i
-
-function raceWeekday(date: string): string | null {
-  const time = new Date(date).getTime()
-  if (Number.isNaN(time)) return null
-  return DAY_NAMES[new Date(time).getUTCDay()]
+  return products.filter(product => !isConcessionTicket(product.name))
 }
 
 /**
- * Whether a product admits on race day. Conservative: it needs a word that
- * says so, or a days map that says so, and no word that says otherwise.
+ * The race's calendar dates: the checked list for a race that runs over more
+ * than one day, otherwise the race's own date.
  */
+function raceDatesOf(
+  raceDate: string,
+  checked: RaceTicketStatusEntry | null
+): string[] {
+  if (checked?.raceDates?.length) return [...checked.raceDates]
+  const time = new Date(raceDate).getTime()
+  if (Number.isNaN(time)) return []
+  return [new Date(time).toISOString().slice(0, 10)]
+}
+
+/** Whether a product is an entry ticket that admits on race day. */
 export function admitsRaceDay(input: {
   name: string
-  days?: readonly string[]
-  raceDate: string
+  coverage: TicketCoverage
+  raceDates: readonly string[]
 }): boolean {
-  const name = input.name
-  if (NOT_ADMISSION.test(name)) return false
-  const race = raceWeekday(input.raceDate)
-  const mentioned = DAY_NAMES.filter(day =>
-    new RegExp(`\\b${day}\\b`, "i").test(name)
-  )
-  const coversMany =
-    /\b(weekend|three[- ]days?|3[- ]days?|four[- ]days?|4[- ]days?|all days)\b/i.test(
-      name
-    )
-  if (mentioned.length > 0 && !coversMany) {
-    // A single named day other than the race day is not race-day admission.
-    return race !== null && mentioned.includes(race)
-  }
-  if (input.days && input.days.length > 0 && race) {
-    return input.days.includes(race)
-  }
-  return RACE_COVER.test(name)
+  if (NOT_ADMISSION.test(input.name)) return false
+  return coversRaceDay(input.coverage, input.raceDates)
 }
 
 function daysFromRow(value: unknown): string[] {
@@ -340,6 +332,20 @@ function daysFromRow(value: unknown): string[] {
       .map(([day]) => day.toLowerCase())
   }
   return []
+}
+
+/** The pass wording for a stored row's price, when its title does not say it. */
+export function storedTicketPassNote(
+  row: { title: string; daysIncluded?: unknown },
+  raceDate?: string | Date | null
+): string | null {
+  if (!raceDate) return null
+  const coverage = coverageFromStoredDays({
+    title: row.title,
+    days: daysFromRow(row.daysIncluded),
+    raceDates: raceDatesOf(String(new Date(raceDate).toISOString()), null)
+  })
+  return passNote(row.title, coverage)
 }
 
 export function offerStatusFromRow(availability: string): OfferStatus {
@@ -454,11 +460,15 @@ function slugKey(value: string): string {
 
 function productFromRow(
   row: TicketRowInput,
-  raceDate: string,
+  raceDates: readonly string[],
   sellerStatusHint: OfferStatus
 ): TicketProduct {
   const name = row.title.trim()
-  const days = daysFromRow(row.daysIncluded)
+  const coverage = coverageFromStoredDays({
+    title: name,
+    days: daysFromRow(row.daysIncluded),
+    raceDates
+  })
   const price = row.currentPrice ? Number(row.currentPrice.price) : Number.NaN
   const currency = row.currentPrice?.currency?.trim() || null
   const status = offerStatusFromRow(row.availability)
@@ -475,8 +485,8 @@ function productFromRow(
     name,
     kind,
     admitsRaceDay:
-      kind === "admission" && admitsRaceDay({ name, days, raceDate }),
-    days,
+      kind === "admission" && admitsRaceDay({ name, coverage, raceDates }),
+    coverage,
     priceText: Number.isFinite(price)
       ? `${currency ? `${currency} ` : ""}${groupedAmount(price)}`
       : null,
@@ -492,7 +502,7 @@ function productFromRow(
 
 function productsFromLines(
   lines: readonly RaceTicketPriceLine[],
-  raceDate: string,
+  raceDates: readonly string[],
   status: OfferStatus,
   fee: string
 ): TicketProduct[] {
@@ -507,8 +517,12 @@ function productsFromLines(
         !nonAdmission &&
         price !== null &&
         price.amount > 0 &&
-        admitsRaceDay({ name: line.label, raceDate }),
-      days: [],
+        admitsRaceDay({
+          name: line.label,
+          coverage: line.covers ?? unknownCoverage,
+          raceDates
+        }),
+      coverage: line.covers ?? unknownCoverage,
       priceText: price?.text ?? (line.price.trim() || null),
       amount: price && price.amount > 0 ? price.amount : null,
       currency: price?.currency ?? null,
@@ -671,7 +685,11 @@ function giftBlock(input: {
     })
     const lines = tiers.slice(0, 3).map(tier => {
       const from = tier.priceIsFrom ? "from " : ""
-      return `${shortTierName(tier.name)}: ${from}${twoFor(tier.amount as number, tier.currency)} for two.`
+      const name = shortTierName(tier.name)
+      // The short name can drop the words that said it was a pass.
+      const pass = passNote(name, tier.coverage)
+      const what = pass ? `${name}, ${pass}` : name
+      return `${what}: ${from}${twoFor(tier.amount as number, tier.currency)} for two.`
     })
     cells.push({
       key: "cost",
@@ -748,6 +766,7 @@ export function buildRaceTickets(input: BuildRaceTicketsInput): RaceTickets {
   const checkedAt = checked?.checkedOn ?? null
   const sellers: TicketSeller[] = []
   const feeNote = feeLine(checked?.prices?.note)
+  const raceDates = raceDatesOf(race.date, checked)
 
   // 1. The checked official seller, with its price lines as products.
   const checkedHost = checked ? ticketSellerHost(checked.sellerUrl) : null
@@ -757,7 +776,7 @@ export function buildRaceTickets(input: BuildRaceTicketsInput): RaceTickets {
     const products = checked.prices
       ? productsFromLines(
           checked.prices.lines,
-          race.date,
+          raceDates,
           mapped.status,
           feeNote
         )
@@ -819,7 +838,7 @@ export function buildRaceTickets(input: BuildRaceTicketsInput): RaceTickets {
     byHost.set(host, [...(byHost.get(host) ?? []), row])
   }
   for (const [host, group] of byHost) {
-    const products = group.map(row => productFromRow(row, race.date, "unknown"))
+    const products = group.map(row => productFromRow(row, raceDates, "unknown"))
     const status = bestStatus(products.map(product => product.status))
     const sameAsChecked = checkedHost !== null && host === checkedHost
     if (sameAsChecked && sellers[0]) {
@@ -855,7 +874,7 @@ export function buildRaceTickets(input: BuildRaceTicketsInput): RaceTickets {
       ...sellers[0].products,
       ...productsFromLines(
         input.extraLines,
-        race.date,
+        raceDates,
         sellers[0].status,
         feeNote
       )
@@ -886,30 +905,23 @@ export function buildRaceTickets(input: BuildRaceTicketsInput): RaceTickets {
         product.admitsRaceDay &&
         isLive(product.status)
     )
-  const priced = available.filter(product => product.amount !== null)
-  const currency = priced[0]?.currency ?? null
-  const sameCurrency = priced.filter(product => product.currency === currency)
-  const cheapest = [...sameCurrency].sort(
-    (a, b) => (a.amount as number) - (b.amount as number)
-  )[0]
-  // Best available is an adult fare: child and reduced lines are never it.
+  // Best available and "from" are the cheapest adult fare. A concession is
+  // never either, even when it is all a seller lists.
   const adultAvailable = adultFares(available)
   const adultPriced = adultAvailable.filter(product => product.amount !== null)
   const adultCurrency = adultPriced[0]?.currency ?? null
   const adultCheapest = adultPriced
     .filter(product => product.currency === adultCurrency)
     .sort((a, b) => (a.amount as number) - (b.amount as number))[0]
-  // "From" matches Best available: the cheapest adult fare, falling back to the
-  // overall cheapest only when no adult fare exists.
-  const fromProduct = adultCheapest ?? cheapest
-  const from: TicketFromPrice | null = fromProduct
+  const from: TicketFromPrice | null = adultCheapest
     ? {
         text:
-          fromProduct.priceText ??
-          `${fromProduct.currency ?? ""}${fromProduct.amount}`,
-        amount: fromProduct.amount as number,
-        currency: fromProduct.currency,
-        productId: fromProduct.id
+          adultCheapest.priceText ??
+          `${adultCheapest.currency ?? ""}${adultCheapest.amount}`,
+        amount: adultCheapest.amount as number,
+        currency: adultCheapest.currency,
+        productId: adultCheapest.id,
+        pass: passName(adultCheapest.coverage)
       }
     : null
   const featured = adultCheapest ?? adultAvailable[0] ?? null
@@ -1019,13 +1031,18 @@ export function heroTicketLine(tickets: RaceTickets): HeroTicketLine | null {
     "the official seller"
   const fromText = tickets.from?.text.replace(/^from\s+/i, "") ?? null
   switch (tickets.state) {
-    case "buy_now":
+    case "buy_now": {
+      // A price for several days is named as a pass, never as race-day entry.
+      const pass = tickets.from?.pass ?? null
       return {
         long: fromText
-          ? `Tickets on sale · race-day entry from ${fromText}`
+          ? `Tickets on sale · ${pass ?? "race-day entry"} from ${fromText}`
           : "Tickets on sale",
-        short: fromText ? `On sale · entry from ${fromText}` : "On sale"
+        short: fromText
+          ? `On sale · ${pass ?? "entry"} from ${fromText}`
+          : "On sale"
       }
+    }
     case "waitlist":
       return {
         long: `Waitlist open at ${seller}`,

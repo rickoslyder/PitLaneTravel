@@ -1,3 +1,4 @@
+import { unknownCoverage } from "@/lib/ticket-coverage"
 import { factText, paragraphsOf, travelMode } from "./template-data"
 import type {
   IndyCarCircuitGuide,
@@ -859,6 +860,7 @@ const TEMPLATE: IndyCarTemplate = {
   priceCards: [
     {
       title: "General admission",
+      covers: unknownCoverage,
       price: null,
       blankReason: "checkout_only",
       summary: "Includes the Fan Zone and the Kids Zone.",
@@ -874,6 +876,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Garage Pass",
+      covers: unknownCoverage,
       price: null,
       blankReason: "checkout_only",
       summary: "A paid upgrade. It is not included in general admission.",

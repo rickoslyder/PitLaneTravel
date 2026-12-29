@@ -1,3 +1,4 @@
+import { onDay, passFor } from "@/lib/ticket-coverage"
 import { factText, paragraphsOf, priceRange, travelMode } from "./template-data"
 import type {
   IndyCarCircuitGuide,
@@ -852,6 +853,7 @@ const TEMPLATE: IndyCarTemplate = {
   priceCards: [
     {
       title: "Two-day ticket, Saturday and Sunday",
+      covers: passFor("2027-03-13", "2027-03-14"),
       price: 89,
       from: true,
       unit: "two days",
@@ -867,6 +869,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Saturday ticket",
+      covers: onDay("2027-03-13"),
       price: null,
       blankReason: "not_on_sale",
       summary: `It covers the IndyCar race and the ${SATURDAY_SUPPORT_RACE}.`,

@@ -1,3 +1,4 @@
+import { unknownCoverage } from "@/lib/ticket-coverage"
 import { factText, paragraphsOf, priceRange, travelMode } from "./template-data"
 import type {
   IndyCarCircuitGuide,
@@ -818,6 +819,7 @@ const TEMPLATE: IndyCarTemplate = {
   priceCards: [
     {
       title: "FanWalk",
+      covers: unknownCoverage,
       price: priceRange(KANSAS_FANWALK_TEXT).low,
       from: true,
       summary:
@@ -829,6 +831,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Premium parking",
+      covers: unknownCoverage,
       price: priceRange(KANSAS_PREMIUM_PARKING_TEXT).low,
       from: true,
       summary: "General parking is free. The FAQ says it is always free.",

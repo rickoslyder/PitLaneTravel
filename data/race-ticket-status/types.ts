@@ -7,9 +7,24 @@ export type RaceTicketStatus =
   | "renewals_or_presale_only"
   | "sold_out"
 
+import type { TicketCoverage } from "@/lib/ticket-coverage"
+
+export type { TicketCoverage } from "@/lib/ticket-coverage"
+
 export interface RaceTicketPriceLine {
   label: string
   price: string
+  /** The day or days this price covers, as the seller states them. */
+  covers: TicketCoverage
+}
+
+/**
+ * A price the headline or note quotes below the cheapest race-day line without
+ * being a line itself, and why it is not a cheaper way in on race day.
+ */
+export interface RaceTicketOtherPrice {
+  price: string
+  reason: "concession" | "not_race_day" | "price_history" | "other_offer"
 }
 
 /** Entry prices as listed by the seller on the date in `checkedOn`. */
@@ -17,6 +32,7 @@ export interface RaceTicketPrices {
   headline: string
   lines: readonly RaceTicketPriceLine[]
   note: string
+  otherPrices?: readonly RaceTicketOtherPrice[]
 }
 
 export interface RaceTicketStatusEntry {
@@ -37,6 +53,11 @@ export interface RaceTicketStatusEntry {
   /** The official announcement that gives `singleDayOnSaleDate`. */
   singleDayOnSaleSourceUrl?: string
   prices?: RaceTicketPrices
+  /**
+   * The race's calendar dates when it runs over more than one, such as a
+   * 24-hour race. Otherwise the race's own date is its race day.
+   */
+  raceDates?: readonly string[]
   /**
    * This check is newer than the stored ticket rows, so the Tickets tab shows
    * it in place of a row that still says "not on sale".

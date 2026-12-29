@@ -1,3 +1,4 @@
+import { passFor } from "@/lib/ticket-coverage"
 import { describe, expect, it } from "vitest"
 import { raceDatesLabel, raceKeyFacts } from "./race-key-facts"
 import type { RaceWithDetails } from "@/types/race"
@@ -88,7 +89,8 @@ describe("raceKeyFacts ticket status", () => {
     expect(prices?.headline).toContain("all 5 three-day grandstand passes")
     expect(prices?.lines[0]).toEqual({
       label: "Victory Grandstand, 3 days",
-      price: "US$157.22"
+      price: "US$157.22",
+      covers: passFor("2027-03-12", "2027-03-14")
     })
     expect(facts.circuit).toBe("Bahrain International Circuit")
     expect(facts.location).toBe("Sakhir")
@@ -108,7 +110,9 @@ describe("raceKeyFacts ticket status", () => {
       race({ slug: "grand-prix-of-japan-2027-motogp-2027" }),
       NOW
     )
-    expect(comingSoon.ticket?.label).toBe("Not on sale yet (sign up for alerts)")
+    expect(comingSoon.ticket?.label).toBe(
+      "Not on sale yet (sign up for alerts)"
+    )
     expect(comingSoon.ticket?.sellerName).toBe("Official MotoGP ticket store")
 
     const register = raceKeyFacts(

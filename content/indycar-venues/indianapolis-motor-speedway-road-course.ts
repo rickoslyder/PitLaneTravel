@@ -1,3 +1,4 @@
+import { onDay, unknownCoverage } from "@/lib/ticket-coverage"
 import {
   factText,
   ledItems,
@@ -1050,6 +1051,7 @@ const TEMPLATE: IndyCarTemplate = {
   priceCards: [
     {
       title: "Friday general admission",
+      covers: onDay("2027-05-14"),
       price: tablePrice(RACE_PAGE.tickets, "Friday general admission"),
       from: true,
       unit: "one day, Friday",
@@ -1059,6 +1061,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Saturday general admission",
+      covers: onDay("2027-05-15"),
       price: tablePrice(RACE_PAGE.tickets, "Saturday general admission"),
       from: true,
       unit: "race day",
@@ -1074,6 +1077,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Flex Admission",
+      covers: unknownCoverage,
       price: tablePrice(RACE_PAGE.tickets, "Flex Admission"),
       from: true,
       summary:
@@ -1082,6 +1086,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Reserved seat",
+      covers: onDay("2027-05-15"),
       price: tablePrice(RACE_PAGE.tickets, "Reserved, South Terrace"),
       from: true,
       summary:

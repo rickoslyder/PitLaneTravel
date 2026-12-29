@@ -1,3 +1,4 @@
+import { passFor, unknownCoverage } from "@/lib/ticket-coverage"
 import { factText, paragraphsOf, priceRange, travelMode } from "./template-data"
 import type {
   IndyCarCircuitGuide,
@@ -884,6 +885,7 @@ const TEMPLATE: IndyCarTemplate = {
   priceCards: [
     {
       title: "El Mirador",
+      covers: passFor("2027-07-16", "2027-07-18"),
       price: 95,
       from: true,
       unit: "three days",
@@ -893,6 +895,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "La Recta Principal",
+      covers: passFor("2027-07-16", "2027-07-18"),
       price: 115,
       from: true,
       unit: "three days",
@@ -902,6 +905,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "L'Estadi",
+      covers: passFor("2027-07-16", "2027-07-18"),
       price: 145,
       from: true,
       unit: "three days",
@@ -911,6 +915,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Paddock Pass",
+      covers: unknownCoverage,
       price: PADDOCK_PASS_PRICE,
       from: true,
       summary: "Access to the IndyCar paddock on the day shown on the pass.",
