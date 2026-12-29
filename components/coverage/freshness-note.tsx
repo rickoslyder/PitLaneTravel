@@ -2,15 +2,20 @@ import React from "react"
 import {
   formatCoverageUtc,
   hasCurrentChainFreshness,
-  type PublicCoverageSummary
+  type PublicCoverageSummary,
+  type SettledCoverageSummary
 } from "@/lib/public-coverage"
 
 export function FreshnessNote({
   summary
 }: {
-  summary: PublicCoverageSummary
+  /** A settled summary has had its freshness checked by the server. */
+  summary: PublicCoverageSummary | SettledCoverageSummary
 }) {
-  if (!hasCurrentChainFreshness(summary.freshUntil, summary.derivedAt)) {
+  if (
+    "derivedAt" in summary &&
+    !hasCurrentChainFreshness(summary.freshUntil, summary.derivedAt)
+  ) {
     return null
   }
   const formatted = formatCoverageUtc(summary.freshUntil)

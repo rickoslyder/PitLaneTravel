@@ -9,6 +9,7 @@ import {
 import { locatorGeometry, nextRaceChipText } from "@/lib/circuit-locator"
 import { WORLD_MAP, projectOnMap } from "@/lib/travel-hub-maps"
 import { cn } from "@/lib/utils"
+import { WORLD_LAND_HREF } from "@/lib/world-map-frame"
 import "@/styles/circuit-locator.css"
 
 const LOCATOR_CAPTION = "We don't have a photo of this circuit yet."
@@ -150,20 +151,27 @@ export function LocatorThumb({
   )
 }
 
-/** The regional map on its own, captioned as a location map. */
+/**
+ * The regional map on its own, captioned as a location map. With
+ * `landFromFile` the land comes from a static file the browser caches, so the
+ * page does not carry the 69 KB outline.
+ */
 export function LocatorMap({
   name,
   latitude,
-  longitude
+  longitude,
+  landFromFile = false
 }: {
   name: string
   latitude: number
   longitude: number
+  landFromFile?: boolean
 }) {
   return (
     <div className="min-w-0" data-location-map="">
-      <TravelMapSprite />
+      {landFromFile ? null : <TravelMapSprite />}
       <SpriteLocator
+        landHref={landFromFile ? WORLD_LAND_HREF : undefined}
         pinLabel={name}
         latitude={latitude}
         longitude={longitude}
@@ -188,12 +196,14 @@ function SpriteLocator({
   pinLabel,
   latitude,
   longitude,
-  alt
+  alt,
+  landHref = "#circuit-world-land"
 }: {
   pinLabel: string
   latitude: number
   longitude: number
   alt: string
+  landHref?: string
 }) {
   const pin = projectOnMap(WORLD_MAP, longitude, latitude)
   const geometry = locatorGeometry(WORLD_MAP, pin)
@@ -216,7 +226,7 @@ function SpriteLocator({
           className="fill-muted"
         />
         <use
-          href="#circuit-world-land"
+          href={landHref}
           // In dark mode the land fill and the sea share a token, so lift
           // both the land and its coastline.
           className="fill-secondary stroke-border dark:fill-border dark:stroke-muted-foreground"

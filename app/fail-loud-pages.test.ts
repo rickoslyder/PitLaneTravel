@@ -1,3 +1,4 @@
+import { Suspense, type ReactElement } from "react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 /**
@@ -501,6 +502,154 @@ describe("a failed read fails the render of the race page", () => {
     fn("getRaceBySlugAction").mockResolvedValue(ok(RACE))
 
     await expect(mod.default({ params: raceParams })).resolves.toBeTruthy()
+  })
+
+  const CIRCUIT = {
+    id: "c1",
+    name: "Circuit de Monaco",
+    country: "Monaco",
+    location: "Monte Carlo",
+    latitude: "43.7347",
+    longitude: "7.4206",
+    imageUrl: null,
+    trackMapUrl: null,
+    openf1Key: null,
+    openf1ShortName: null,
+    timezoneId: "Europe/Monaco",
+    timezoneName: null,
+    websiteUrl: null,
+    createdAt: new Date("2026-01-01T00:00:00.000Z"),
+    updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+    details: undefined,
+    airports: [],
+    locations: [],
+    local_attractions: [],
+    transport_info: []
+  }
+
+  /** Renders the section below the hero, which sits in a Suspense boundary. */
+  async function renderDetails() {
+    const mod = await import("@/app/races/[id]/page")
+    const tree = await mod.default({ params: raceParams })
+    const children = ([] as ReactElement<{ children?: unknown }>[]).concat(
+      tree.props.children
+    )
+    const boundary = children.find(child => child?.type === Suspense)!
+    const details = boundary.props.children as ReactElement<unknown> & {
+      type: (props: unknown) => Promise<ReactElement<{ coverage: unknown }>>
+    }
+    return details.type(details.props)
+  }
+
+  it.each([
+    ["getCircuitWithDetailsAction", "throws"],
+    ["getPublicCoverageSummariesAction", "throws"],
+    ["getGrandstandsByCircuitAction", "throws"],
+    ["getHubCircuitsAction", "throws"],
+    ["getRacePackagesAction", "throws"],
+    ["getRaceHistoryAction", "throws"],
+    ["getRacesAction", "envelope"],
+    ["getReviewsAction", "envelope"]
+  ] as const)(
+    "fails the details section when %s fails (%s)",
+    async (loader, how) => {
+      fn("getRaceBySlugAction").mockResolvedValue(ok(RACE))
+      fn("getCircuitWithDetailsAction").mockResolvedValue(ok(CIRCUIT))
+      if (how === "throws") {
+        fn(loader).mockRejectedValue(new mocks.DataLoaderErrorStub(loader))
+      } else {
+        fn(loader).mockResolvedValue(failed("Failed"))
+      }
+
+      await expect(renderDetails()).rejects.toMatchObject(loaderError(loader))
+    }
+  )
+
+  it("is a 404 when the circuit is really missing", async () => {
+    fn("getRaceBySlugAction").mockResolvedValue(ok(RACE))
+
+    await expect(renderDetails()).rejects.toThrow("NEXT_NOT_FOUND")
+  })
+
+  it("starts every read before the first one answers", async () => {
+    const mod = await import("@/app/races/[id]/page")
+    fn("getRaceBySlugAction").mockResolvedValue(ok(RACE))
+    let answerTickets: (value: unknown) => void = () => undefined
+    fn("getRaceTicketsAction").mockReturnValue(
+      new Promise(resolve => {
+        answerTickets = resolve
+      })
+    )
+    const page = mod.default({ params: raceParams })
+    await vi.waitFor(() =>
+      expect(fn("getRaceTicketsAction")).toHaveBeenCalled()
+    )
+    for (const loader of [
+      "getCircuitWithDetailsAction",
+      "getRaceHistoryAction",
+      "getPublicCoverageSummariesAction",
+      "getGrandstandsByCircuitAction",
+      "getHubCircuitsAction",
+      "getReviewsAction",
+      "getRacePackagesAction",
+      "getRacesAction"
+    ] as const) {
+      expect(fn(loader), loader).toHaveBeenCalled()
+    }
+    answerTickets(ok([]))
+    await page
+  })
+
+  it("asks about ticket listings only when there is no ticket row", async () => {
+    const mod = await import("@/app/races/[id]/page")
+    fn("getRaceBySlugAction").mockResolvedValue(ok(RACE))
+    await mod.default({ params: raceParams })
+    expect(fn("raceHasTicketListingsAction")).toHaveBeenCalledTimes(1)
+
+    fn("raceHasTicketListingsAction").mockClear()
+    fn("getRaceTicketsAction").mockResolvedValue(
+      ok([
+        {
+          id: 1,
+          raceId: RACE.id,
+          title: "Grandstand K",
+          description: "",
+          ticketType: "three_day",
+          availability: "available",
+          resellerUrl: "https://example.com",
+          currentPrice: null,
+          features: []
+        }
+      ])
+    )
+    await mod.default({ params: raceParams })
+    expect(fn("raceHasTicketListingsAction")).not.toHaveBeenCalled()
+  })
+
+  it("renders the same page again when only the read time moved", async () => {
+    fn("getRaceBySlugAction").mockResolvedValue(ok(RACE))
+    fn("getCircuitWithDetailsAction").mockResolvedValue(ok(CIRCUIT))
+    const coverageAt = (derivedAt: string) =>
+      ok([
+        {
+          raceId: RACE.id,
+          tier: 2,
+          liveOfferState: "missing",
+          freshUntil: "2099-01-01T00:00:00.000Z",
+          derivedAt
+        }
+      ])
+    fn("getPublicCoverageSummariesAction").mockResolvedValue(
+      coverageAt("2026-12-29T10:00:00.000Z")
+    )
+    const first = await renderDetails()
+    fn("getPublicCoverageSummariesAction").mockResolvedValue(
+      coverageAt("2026-12-29T10:10:00.000Z")
+    )
+    const second = await renderDetails()
+
+    expect(first.props.coverage).toMatchObject({ tier: 2 })
+    expect(second.props.coverage).toEqual(first.props.coverage)
   })
 
   it("is a 404 when the race is really missing", async () => {

@@ -37,6 +37,7 @@ import { getRaceHistoryAction } from "@/actions/db/race-history-actions"
 import { requireLoaded } from "@/lib/data-loader-error"
 import { getReviewsAction } from "@/actions/db/community-actions"
 import { getPublicCoverageSummariesAction } from "@/actions/db/public-coverage-actions"
+import { settleCoverageSummary } from "@/lib/public-coverage"
 import { Metadata } from "next"
 import {
   buildRacePageMetadata,
@@ -114,14 +115,17 @@ const getRaceTicketsOnce = cache((raceId: string) =>
   getRaceTicketsAction(raceId)
 )
 
-// The hero and the details section both ask whether the race has ticket
-// listings, and the hub list is read for the hero's follow-on link and for the
-// circuit hub link. One read each per request keeps a race page's fan-out
-// small; a cold burst of race pages otherwise runs these twice per page.
-const getTicketListingsOnce = cache((raceId: string) =>
-  raceHasTicketListingsAction(raceId)
-)
+// Whether the race has ticket listings. A loaded ticket row already answers
+// it, so the separate lookup runs only for a race without ticket rows, where a
+// package row can still count.
+async function raceHasTicketListings(raceId: string): Promise<boolean> {
+  const tickets = await getRaceTicketsOnce(raceId)
+  if (tickets.isSuccess && tickets.data.length > 0) return true
+  return raceHasTicketListingsAction(raceId)
+}
 
+// The hub list is read for the hero's follow-on link and for the circuit hub
+// link. One read per request keeps a race page's fan-out small.
 const getHubCircuitsOnce = cache(() => getHubCircuitsAction())
 
 const getPublicRaceList = cache(async function getPublicRaceList() {
@@ -151,6 +155,64 @@ async function finishedRaceFollowOnFor(
     ),
     asOf
   })
+}
+
+type RaceRow = NonNullable<Awaited<ReturnType<typeof getRaceData>>>["race"]
+
+/**
+ * Starts every read a race page needs as soon as the race itself is known, so
+ * the hero and the details section wait for the slowest read instead of for
+ * each group in turn. The promises belong to one render; nothing is kept
+ * between requests.
+ */
+function startRaceReads(raceRow: RaceRow, asOf: Date) {
+  const finished = raceHasFinished(raceRow, asOf)
+  const repoCircuit = isNascarRepoRace(raceRow)
+    ? nascarRepoCircuit(raceRow)
+    : null
+  const circuit = repoCircuit
+    ? Promise.resolve({ isSuccess: true as const, data: repoCircuit })
+    : getCircuitWithDetailsAction(raceRow.circuit_id)
+
+  const reads = {
+    circuit,
+    tickets: getRaceTicketsOnce(raceRow.id),
+    hasTicketListings: raceHasTicketListings(raceRow.id),
+    finishedRaceFollowOn: finished
+      ? finishedRaceFollowOnFor(raceRow, asOf)
+      : Promise.resolve(null),
+    history: getRaceHistoryAction(raceRow.id),
+    coverage: getPublicCoverageSummariesAction([raceRow.id]),
+    grandstands: getGrandstandsByCircuitAction(
+      repoCircuit?.id ?? raceRow.circuit_id
+    ),
+    hubCircuits: getHubCircuitsOnce(),
+    reviews: getReviewsAction(raceRow.id),
+    packages: getRacePackagesAction(raceRow.id),
+    publicRaces: getPublicRaceList(),
+    // A finished or cancelled race has nothing left to pack for.
+    companion:
+      finished || raceRow.status === "cancelled"
+        ? Promise.resolve(null)
+        : circuit.then(result =>
+            result.isSuccess
+              ? loadRaceCompanion(
+                  raceCompanionInputForRace(raceRow, {
+                    country: result.data.country ?? raceRow.country ?? null,
+                    circuitName: result.data.name,
+                    now: asOf
+                  })
+                )
+              : null
+          )
+  }
+  // A read can fail before the section that awaits it gets there. This only
+  // stops Node reporting that as unhandled: each promise is still awaited
+  // below, so a failed read still fails the page.
+  for (const read of Object.values(reads)) {
+    read.catch(() => undefined)
+  }
+  return reads
 }
 
 export async function generateMetadata({
@@ -224,15 +286,14 @@ export default async function RacePage({ params }: RacePageProps) {
 
   const raceRow = data.race
   const asOf = new Date()
+  const reads = startRaceReads(raceRow, asOf)
   const [hasTicketListings, finishedRaceFollowOn, heroTicketsResult] =
     await Promise.all([
-      getTicketListingsOnce(raceRow.id),
-      raceHasFinished(raceRow, asOf)
-        ? finishedRaceFollowOnFor(raceRow, asOf)
-        : Promise.resolve(null),
+      reads.hasTicketListings,
+      reads.finishedRaceFollowOn,
       // The hero button is red only when something can be bought, so the hero
       // needs the same ticket state the Tickets section works out.
-      getRaceTicketsOnce(raceRow.id)
+      reads.tickets
     ])
   const heroTickets = raceTicketsForRace({
     race: raceRow,
@@ -324,30 +385,27 @@ export default async function RacePage({ params }: RacePageProps) {
       <Suspense
         fallback={<div aria-hidden="true" style={{ minHeight: "50vh" }} />}
       >
-        <RaceDetailsLoaded id={resolvedParams.id} />
+        <RaceDetailsLoaded raceRow={raceRow} reads={reads} asOf={asOf} />
       </Suspense>
     </div>
   )
 }
 
-async function RaceDetailsLoaded({ id }: { id: string }) {
-  const data = await getRaceData(id)
-  if (!data?.race.circuit) {
-    return notFound()
-  }
-
-  const raceRow = data.race
-  const repoServed = isNascarRepoRace(raceRow)
-  const repoCircuit = repoServed ? nascarRepoCircuit(raceRow) : null
-  const circuitResult = repoCircuit
-    ? { isSuccess: true as const, data: repoCircuit }
-    : await getCircuitWithDetailsAction(raceRow.circuit_id)
+async function RaceDetailsLoaded({
+  raceRow,
+  reads,
+  asOf
+}: {
+  raceRow: RaceRow
+  reads: ReturnType<typeof startRaceReads>
+  asOf: Date
+}) {
+  const circuitResult = await reads.circuit
   // Only a circuit that is really missing is not found; a failed read throws.
   if (!circuitResult.isSuccess) {
     return notFound()
   }
   const circuitData = circuitResult.data
-  const asOf = new Date()
 
   const [
     historyResult,
@@ -359,32 +417,28 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
     finishedRaceFollowOn,
     ticketsResult,
     packagesResult,
-    companionData
+    companionData,
+    publicRaces
   ] = await Promise.all([
-    getRaceHistoryAction(raceRow.id),
-    getPublicCoverageSummariesAction([raceRow.id]),
-    getTicketListingsOnce(raceRow.id),
-    getGrandstandsByCircuitAction(circuitData.id),
-    getHubCircuitsOnce(),
-    getReviewsAction(raceRow.id),
-    raceHasFinished(raceRow, asOf)
-      ? finishedRaceFollowOnFor(raceRow, asOf)
-      : Promise.resolve(null),
-    getRaceTicketsOnce(raceRow.id),
-    getRacePackagesAction(raceRow.id),
-    // A finished or cancelled race has nothing left to pack for.
-    raceHasFinished(raceRow, asOf) || raceRow.status === "cancelled"
-      ? Promise.resolve(null)
-      : loadRaceCompanion(
-          raceCompanionInputForRace(raceRow, {
-            country: circuitData.country ?? raceRow.country ?? null,
-            circuitName: circuitData.name,
-            now: asOf
-          })
-        )
+    reads.history,
+    reads.coverage,
+    reads.hasTicketListings,
+    reads.grandstands,
+    reads.hubCircuits,
+    reads.reviews,
+    reads.finishedRaceFollowOn,
+    reads.tickets,
+    reads.packages,
+    reads.companion,
+    reads.publicRaces
   ])
-  const coverage =
-    requireLoaded("getPublicCoverageSummariesAction", coverageResult)[0] ?? null
+  const coverageSummary = requireLoaded(
+    "getPublicCoverageSummariesAction",
+    coverageResult
+  )[0]
+  const coverage = coverageSummary
+    ? settleCoverageSummary(coverageSummary)
+    : null
 
   // Convert to RaceWithDetails
   const raceWithDetails: RaceWithDetails = {
@@ -478,7 +532,7 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
 
   const pageRace = withRacePageOverrides(raceWithDetails)
   const summary = buildRaceSummary(pageRace, asOf)
-  const siblingRace = selectSameWeekendRace(raceRow, await getPublicRaceList())
+  const siblingRace = selectSameWeekendRace(raceRow, publicRaces)
   const nascarWeekend = nascarWeekendForRaceRow(raceRow)
   const heroPhoto = raceCardImage(raceRow)
   const experience = indyCarHeroModel(raceRow)

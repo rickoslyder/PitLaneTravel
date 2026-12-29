@@ -9,21 +9,19 @@ import { loaderFailure } from "@/lib/data-loader-error"
 
 const loadCachedRaceHasTicketListings = cachedPublicRead(
   async (raceId: string): Promise<boolean> => {
-    const [ticket] = await db
-      .select({ id: ticketsTable.id })
-      .from(ticketsTable)
-      .where(eq(ticketsTable.raceId, raceId))
-      .limit(1)
-
-    if (ticket) return true
-
-    const [pkg] = await db
-      .select({ id: ticketPackagesTable.id })
-      .from(ticketPackagesTable)
-      .where(eq(ticketPackagesTable.raceId, raceId))
-      .limit(1)
-
-    return Boolean(pkg)
+    const [tickets, packages] = await Promise.all([
+      db
+        .select({ id: ticketsTable.id })
+        .from(ticketsTable)
+        .where(eq(ticketsTable.raceId, raceId))
+        .limit(1),
+      db
+        .select({ id: ticketPackagesTable.id })
+        .from(ticketPackagesTable)
+        .where(eq(ticketPackagesTable.raceId, raceId))
+        .limit(1)
+    ])
+    return tickets.length > 0 || packages.length > 0
   },
   ["public", "race-has-ticket-listings"],
   { tags: [PUBLIC_CACHE_TAGS.tickets] }

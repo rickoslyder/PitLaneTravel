@@ -191,6 +191,7 @@ export function IndyCarGettingThere({
               name={venue.name}
               latitude={point.latitude}
               longitude={point.longitude}
+              landFromFile
             />
           ) : (
             <div className="p-3">
