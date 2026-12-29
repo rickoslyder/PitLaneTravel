@@ -34,6 +34,10 @@ const allowed = [
   "vercel-screenshot/1.0",
   "vercel-favicon/1.0",
   "GitHub-Hookshot/abc123",
+  // Link previews are not search, SEO or AI crawlers.
+  "Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)",
+  "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+  `${chrome} Chrome-Lighthouse`,
   ""
 ]
 
