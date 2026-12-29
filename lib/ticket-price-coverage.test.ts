@@ -408,3 +408,51 @@ describe("a cheaper race-day ticket cannot hide in free text", () => {
     }
   })
 })
+
+describe("pinned race-day figures from the live data", () => {
+  const featured = (tickets: ReturnType<typeof buildRaceTickets>) =>
+    tickets.sellers
+      .flatMap(seller => seller.products)
+      .find(product => product.id === tickets.featuredProductId)
+
+  it("Le Mans 2027: race-day entry is the €77 Sunday ticket", () => {
+    const slug = "24-hours-of-le-mans-2027-wec-2027"
+    const tickets = buildRaceTickets({
+      race: {
+        slug,
+        name: "24 Hours of Le Mans",
+        date: "2027-06-12T00:00:00.000Z"
+      },
+      checked: RACE_TICKET_STATUS[slug]
+    })
+
+    expect(tickets.from).toMatchObject({ amount: 77, currency: "€" })
+    expect(featured(tickets)?.name).toBe("Race day entry, Sunday June 13, 2027")
+    expect(cost(tickets)).toMatch(/^Race day entry: €154 for two/)
+  })
+
+  it("Long Beach 2027: race-day entry is the US$115 Sunday ticket", () => {
+    const slug = "grand-prix-of-long-beach-2027-indycar-2027"
+    const venue = INDYCAR_VENUES.find(
+      item => item.slug === "streets-of-long-beach"
+    )!
+    // The same lines the IndyCar race page builds from the venue's price cards.
+    const tickets = buildRaceTickets({
+      race: {
+        slug,
+        name: "Grand Prix of Long Beach",
+        date: "2027-04-18T00:00:00.000Z"
+      },
+      checked: RACE_TICKET_STATUS[slug] ?? null,
+      extraLines: venue.template!.priceCards.map(card => ({
+        label: card.title,
+        price: `${card.from ? "From " : ""}US$${card.price}`,
+        covers: card.covers
+      }))
+    })
+
+    expect(tickets.from).toMatchObject({ amount: 115, currency: "US$" })
+    expect(featured(tickets)?.name).toBe("General admission, Sunday")
+    expect(cost(tickets)).toMatch(/^General admission: US\$230 for two/)
+  })
+})
