@@ -853,6 +853,52 @@ describe("adult fares set the headline price", () => {
     }
   )
 
+  it("counts the Rocher general admission lines for Monaco 2027: From €240, the Sunday Rocher pass featured", () => {
+    // Sunday, June 6, 2027. The F1 store lists Rocher general admission again
+    // (€60 / €120 / €240): the cheapest race-day admission, below every grandstand.
+    const checked = RACE_TICKET_STATUS["monaco-grand-prix-2027-f1-2027"]
+    expect(checked).toBeDefined()
+    const lines = checked!.prices?.lines ?? []
+    expect(lines.map(line => line.label).slice(0, 3)).toEqual([
+      "Rocher general admission, Friday",
+      "Rocher general admission, Saturday",
+      "Rocher general admission, Sunday"
+    ])
+
+    const tickets = raceTicketsForRace({
+      race: {
+        slug: "monaco-grand-prix-2027-f1-2027",
+        name: "Monaco Grand Prix",
+        date: "2027-06-06T13:00:00.000Z",
+        weekend_start: "2027-06-04T08:00:00.000Z",
+        weekend_end: "2027-06-06T16:00:00.000Z"
+      },
+      rows: [],
+      checked,
+      storeOffer: null,
+      finished: false
+    })
+    const products = tickets.sellers.flatMap(seller => seller.products)
+    expect(products.length).toBe(lines.length)
+    expect(
+      products.find(
+        product => product.name === "Rocher general admission, Friday"
+      )?.admitsRaceDay
+    ).toBe(false)
+    expect(
+      products.find(
+        product => product.name === "Rocher general admission, Sunday"
+      )?.admitsRaceDay
+    ).toBe(true)
+    expect(tickets.from?.text).toBe("€240")
+    expect(costText(tickets)).toContain("€480 for two")
+    const featured = products.find(
+      product => product.id === tickets.featuredProductId
+    )
+    expect(featured?.name).toBe("Rocher general admission, Sunday")
+    expect(products.filter(product => product.featured)).toHaveLength(1)
+  })
+
   it("keeps child and reduced lines in the product list, but never features them", () => {
     const { tickets, name } = featuredName([
       { label: "T3 grandstand, child under 15", price: "US$44.82" },

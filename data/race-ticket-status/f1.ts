@@ -20,8 +20,12 @@ const MONACO_GP_2027_PRICES: RaceTicketPrices = {
   headline:
     "On the F1 store no Monaco 3-day passes are listed, and the Automobile Club de Monaco ticketing site says no more 3-day or 2-day packages are available; single-day seats are on sale in 11 grandstands, from €285 for a Friday seat in Grandstand T Low",
   lines: [
+    { label: "Rocher general admission, Friday", price: "€60" },
+    { label: "Rocher general admission, Saturday", price: "€120" },
+    { label: "Rocher general admission, Sunday", price: "€240" },
     {
-      label: "Friday pass, Grandstands B, K3-K6, N, O High, P, L, T High and T Low",
+      label:
+        "Friday pass, Grandstands B, K3-K6, N, O High, P, L, T High and T Low",
       price: "from €285"
     },
     { label: "Saturday pass, 10 grandstands", price: "from €660" },
