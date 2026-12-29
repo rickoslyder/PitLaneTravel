@@ -23,7 +23,8 @@ const TICKETS = "https://www.hondaindy.com/tickets/"
 const FAN_GUIDE = "https://hondaindy.com/festival/info/fanguide"
 const SCHEDULE_2026 =
   "https://hondaindy.com/media/attachments/2026/06/25/2026-ontario-honda-dealers-indy-at-markham-schedule-2.pdf"
-const THANK_YOU_FANS = "https://www.hondaindy.com/news/801-thank-you-fans-markham"
+const THANK_YOU_FANS =
+  "https://www.hondaindy.com/news/801-thank-you-fans-markham"
 const GO_TRANSIT =
   "https://www.gotransit.com/en/partners-and-promotions/event-go-to-markham-indy"
 const CITY_EVENT =
@@ -133,7 +134,9 @@ const RACE_PAGE: IndyCarRacePage = {
             date: "2027-08-13",
             dateText: "Friday, August 13",
             items: [
-              { text: "Not listed yet. In 2026 the Friday on-track sessions did not take place." }
+              {
+                text: "Not listed yet. In 2026 the Friday on-track sessions did not take place."
+              }
             ]
           },
           {
@@ -165,7 +168,9 @@ const RACE_PAGE: IndyCarRacePage = {
         table: {
           columns: ["Day", "2026 programme"],
           rows: [
-            cells("Friday, August 14, 2026 | The on-track sessions did not take place."),
+            cells(
+              "Friday, August 14, 2026 | The on-track sessions did not take place."
+            ),
             cells(
               "Saturday, August 15, 2026 | 8:30 AM gates. 8:50 AM USF2000 race. 10:05 AM–11:30 AM IndyCar practice 2. 11:55 AM Radical race. 1:05 PM USF Pro 2000 race. 2:25 PM–4:00 PM IndyCar qualifying. 4:45 PM–6:05 PM NASCAR Canada race. Evening concert by The Glorious Sons."
             ),
@@ -189,7 +194,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          '2027 tickets aren\'t on sale yet. The official page has a sign-up for ticket news. 2027 prices: Not listed yet.',
+          "2027 tickets aren't on sale yet. The official page has a sign-up for ticket news. 2027 prices: Not listed yet.",
           {
             lead: "For reference, 2026.",
             text: "Prices were in Canadian dollars, with taxes included and no ticket fees."
@@ -235,7 +240,11 @@ const RACE_PAGE: IndyCarRacePage = {
     key: "where-to-sit",
     title: "Where to sit",
     blocks: [
-      { paragraphs: ["The 2027 layout isn't published. The 2026 grandstands were:"] },
+      {
+        paragraphs: [
+          "The 2027 layout isn't published. The 2026 grandstands were:"
+        ]
+      },
       {
         list: {
           items: [
@@ -243,12 +252,18 @@ const RACE_PAGE: IndyCarRacePage = {
               lead: "Pit Lane:",
               text: "in the Unionville GO car park, by the double-sided pit lane and the finish."
             },
-            { lead: "Turn 3:", text: "central, and the closest to Thunder Alley." },
+            {
+              lead: "Turn 3:",
+              text: "central, and the closest to Thunder Alley."
+            },
             {
               lead: "Remington Turn 5:",
               text: "the hairpin, with late braking, then the back straight."
             },
-            { lead: "Turn 8:", text: "a technical left, then a sweeping right at Turn 9." }
+            {
+              lead: "Turn 8:",
+              text: "a technical left, then a sweeping right at Turn 9."
+            }
           ]
         }
       },
@@ -313,59 +328,79 @@ const RACE_PAGE: IndyCarRacePage = {
     cards: [
       {
         title: "Where to sit: the Turn 8 grandstand",
-        text:
-          "A fan in the Turn 8 grandstand in 2026 said \"the sponsor banners and elevation meant we couldn’t see the turn 7 braking zone at all.\"",
+        text: 'A fan in the Turn 8 grandstand in 2026 said "the sponsor banners and elevation meant we couldn’t see the turn 7 braking zone at all."',
         reports: [
           {
             label: "A fan on Reddit, mid-August 2026",
-            links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1vraqfx/people_who_attended_markham_in_person_this/")]
+            links: [
+              link(
+                "r/INDYCAR",
+                "https://www.reddit.com/r/INDYCAR/comments/1vraqfx/people_who_attended_markham_in_person_this/"
+              )
+            ]
           }
         ]
       },
       {
         title: "Food",
-        text:
-          "The same fan said, \"Close to Thunder Alley but there were only 3 real food options.\"",
+        text: 'The same fan said, "Close to Thunder Alley but there were only 3 real food options."',
         reports: [
           {
             label: "A fan on Reddit, mid-August 2026",
-            links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1vraqfx/people_who_attended_markham_in_person_this/")]
+            links: [
+              link(
+                "r/INDYCAR",
+                "https://www.reddit.com/r/INDYCAR/comments/1vraqfx/people_who_attended_markham_in_person_this/"
+              )
+            ]
           }
         ]
       },
       {
         title: "Heat relief and water",
-        text:
-          "The same fan said it was \"Close to Pan-Am center which was mostly good for taking a break from the heat in air conditioning, and a bottle-filling station\".",
+        text: 'The same fan said it was "Close to Pan-Am center which was mostly good for taking a break from the heat in air conditioning, and a bottle-filling station".',
         reports: [
           {
             label: "A fan on Reddit, mid-August 2026",
-            links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1vraqfx/people_who_attended_markham_in_person_this/")]
+            links: [
+              link(
+                "r/INDYCAR",
+                "https://www.reddit.com/r/INDYCAR/comments/1vraqfx/people_who_attended_markham_in_person_this/"
+              )
+            ]
           }
         ]
       },
       {
         title: "Getting there: the GO train",
-        text:
-          "A fan in 2026 said, \"I decided to take the GO train from my house, so it ended up being about 1/3 the price to park there, as I later found out.\"",
+        text: 'A fan in 2026 said, "I decided to take the GO train from my house, so it ended up being about 1/3 the price to park there, as I later found out."',
         reports: [
           {
             label: "A fan blog, August 2026",
-            links: [link("Steve's Motorsport Blog", "https://stevesmotorsport.blog/2026/08/18/2026-markham-indy/")]
+            links: [
+              link(
+                "Steve's Motorsport Blog",
+                "https://stevesmotorsport.blog/2026/08/18/2026-markham-indy/"
+              )
+            ]
           }
         ]
       },
       {
         title: "Getting around: pedestrian bridges",
-        text:
-          "A fan attending with their father in 2026 said, \"Dad couldn’t manage the pedestrian bridge, and despite a ground-level pit gate being right there, we were denied an accommodation to access the pit walk.\"",
+        text: 'A fan attending with their father in 2026 said, "Dad couldn’t manage the pedestrian bridge, and despite a ground-level pit gate being right there, we were denied an accommodation to access the pit walk."',
         reports: [
           {
             label: "A fan on Reddit, mid-August 2026",
-            links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1vq68a6/markham_indy_needs_to_do_better_for_disabled_fans/")]
+            links: [
+              link(
+                "r/INDYCAR",
+                "https://www.reddit.com/r/INDYCAR/comments/1vq68a6/markham_indy_needs_to_do_better_for_disabled_fans/"
+              )
+            ]
           }
         ]
-      },
+      }
     ],
     footer:
       "Based on reports from 3 fans on Reddit and Steve's Motorsport Blog, August 2026. Last checked December 13, 2026."
@@ -418,7 +453,10 @@ const RACE_PAGE: IndyCarRacePage = {
       answer:
         "Not listed yet. In 2026, the Friday on-track sessions did not take place, so check the 2027 programme before you plan around Friday."
     },
-    { question: "What currency are the prices in?", answer: "Canadian dollars." },
+    {
+      question: "What currency are the prices in?",
+      answer: "Canadian dollars."
+    },
     {
       question: "Can I get there by train?",
       answer:
@@ -473,7 +511,10 @@ const RACE_PAGE: IndyCarRacePage = {
 const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
   atAGlance: {
     rows: [
-      { label: "Circuit", text: "Streets of Markham, a temporary street circuit" },
+      {
+        label: "Circuit",
+        text: "Streets of Markham, a temporary street circuit"
+      },
       {
         label: "Where",
         text: "Markham Centre, Markham, Ontario, Canada",
@@ -550,7 +591,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       {
         list: {
           items: [
-            { lead: "Address:", text: "16 Main Street, Unionville, ON L3R 0W7." },
+            {
+              lead: "Address:",
+              text: "16 Main Street, Unionville, ON L3R 0W7."
+            },
             {
               lead: "GO Transit:",
               text: "take the Stouffville Line to Unionville GO, steps from the circuit. In 2026, special services ran on the Lakeshore West and Stouffville lines, and GO combo tickets that included general admission and a return trip cost C$55 for Saturday, C$80 for Sunday and C$95 for both days. Children 12 and under rode free. In 2026, parking and pick-up and drop-off at Unionville GO were closed from the Wednesday before the race, and the organiser pointed fans to Milliken GO or Centennial GO instead, each about 10 minutes away by car. 2027: Not listed yet."
@@ -671,7 +715,9 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
   whereToSit: {
     key: "where-to-sit",
     title: "Where to sit",
-    blocks: [{ paragraphs: ["Where to sit and ticket prices are on the race page."] }]
+    blocks: [
+      { paragraphs: ["Where to sit and ticket prices are on the race page."] }
+    ]
   },
   faq: [
     {
@@ -703,7 +749,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         publisher: "City of Markham",
         text: [source("event page", CITY_EVENT)]
       },
-      { publisher: "GO Transit", text: [source("GO to Markham Indy", GO_TRANSIT)] },
+      {
+        publisher: "GO Transit",
+        text: [source("GO to Markham Indy", GO_TRANSIT)]
+      },
       {
         publisher: "Ontario Honda Dealers Indy at Markham",
         text: [source("fan guide", FAN_GUIDE)]
@@ -730,7 +779,8 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
   }
 }
 
-const ORGANISER_DATES_PENDING = "IndyCar's calendar. The organiser's dates: Not listed yet."
+const ORGANISER_DATES_PENDING =
+  "IndyCar's calendar. The organiser's dates: Not listed yet."
 
 const TEMPLATE: IndyCarTemplate = {
   race: {

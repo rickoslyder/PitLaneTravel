@@ -484,11 +484,11 @@ const RACE_PAGE: IndyCarRacePage = {
       question: "How much are tickets?",
       answer: `Two-day tickets start at US$89 as a holiday offer until ${PHOENIX_OFFER_ENDS}. The single-day Saturday price is not listed yet.`
     },
-      {
-        question: "Can children get in free?",
-        answer:
-          "Youth 17 and under are free in sections 155–165 on Saturday, March 13, 2027, with an adult ticket purchase. Youth tickets start at US$10 in select seats."
-      },
+    {
+      question: "Can children get in free?",
+      answer:
+        "Youth 17 and under are free in sections 155–165 on Saturday, March 13, 2027, with an adult ticket purchase. Youth tickets start at US$10 in select seats."
+    },
     {
       question: "Can I sit on the hillside?",
       answer: "Not on Saturday. Hillside admission is Sunday only."
@@ -773,7 +773,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       {
         publisher: "Phoenix Sky Harbor International Airport",
         text: [
-          source("Sky Harbor International Airport", "https://www.skyharbor.com/")
+          source(
+            "Sky Harbor International Airport",
+            "https://www.skyharbor.com/"
+          )
         ]
       }
     ]

@@ -24,7 +24,13 @@ export interface RaceTicketPriceLine {
  */
 export interface RaceTicketOtherPrice {
   price: string
-  reason: "concession" | "not_race_day" | "price_history" | "other_offer"
+  reason:
+    | "add_on"
+    | "concession"
+    | "not_race_day"
+    | "other_offer"
+    | "price_history"
+    | "sold_out"
 }
 
 /** Entry prices as listed by the seller on the date in `checkedOn`. */

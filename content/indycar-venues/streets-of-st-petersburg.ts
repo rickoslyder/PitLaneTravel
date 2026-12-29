@@ -249,7 +249,11 @@ const RACE_PAGE: IndyCarRacePage = {
         wide: true,
         sourceUrl: TICKET_OPTIONS
       },
-      { label: "Single-day tickets", text: "Go on sale January 7, 2027", sourceUrl: TICKET_OPTIONS },
+      {
+        label: "Single-day tickets",
+        text: "Go on sale January 7, 2027",
+        sourceUrl: TICKET_OPTIONS
+      },
       {
         label: "Paddock",
         text: "From US$55 for a single day",
@@ -1078,6 +1082,7 @@ const TEMPLATE: IndyCarTemplate = {
       unit: "single day",
       summary:
         "Firestone INDYCAR Paddock, two days: US$85. Pit and Firestone INDYCAR Paddock, three days: US$170.",
+      mentions: [{ price: "US$85", reason: "add_on" }],
       includes: [
         {
           included: false,
@@ -1090,7 +1095,8 @@ const TEMPLATE: IndyCarTemplate = {
       covers: unknownCoverage,
       price: null,
       blankReason: "not_on_sale",
-      summary: "Go on sale January 7, 2027. Only three-day tickets are on the ticket page so far.",
+      summary:
+        "Go on sale January 7, 2027. Only three-day tickets are on the ticket page so far.",
       includes: []
     }
   ],

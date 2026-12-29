@@ -993,7 +993,11 @@ const TEMPLATE: IndyCarTemplate = {
       from: true,
       unit: "Sunday",
       includes: [],
-      foot: "Friday US$25. Saturday US$60."
+      foot: "Friday US$25. Saturday US$60.",
+      mentions: [
+        { price: "US$25", reason: "not_race_day" },
+        { price: "US$60", reason: "not_race_day" }
+      ]
     }
   ],
   sellerCta: "Buy from the organiser",

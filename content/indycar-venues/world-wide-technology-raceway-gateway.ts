@@ -223,7 +223,7 @@ const RACE_PAGE: IndyCarRacePage = {
         paragraphs: [
           {
             lead: "2027 prices, current listing.",
-            text: 'The raceway\'s own pages don\'t print a price, but its "Buy tickets now" button goes to its official ticket seller. That listing shows:'
+            text: "The raceway's own pages don't print a price, but its \"Buy tickets now\" button goes to its official ticket seller. That listing shows:"
           }
         ]
       },
@@ -264,7 +264,9 @@ const RACE_PAGE: IndyCarRacePage = {
     sourceUrl: SEATING_CHART,
     blocks: [
       {
-        paragraphs: ["The raceway hasn't published its 2027 grandstands or their views."]
+        paragraphs: [
+          "The raceway hasn't published its 2027 grandstands or their views."
+        ]
       },
       {
         list: {
@@ -371,59 +373,79 @@ const RACE_PAGE: IndyCarRacePage = {
     cards: [
       {
         title: "Where to sit: general admission",
-        text:
-          "A fan said, \"General Admission is only good for the bottom few rows of the main grandstand. The view there isn't bad for the price.\"",
+        text: 'A fan said, "General Admission is only good for the bottom few rows of the main grandstand. The view there isn\'t bad for the price."',
         reports: [
           {
             label: "A fan on TrackForum, July 2024",
-            links: [link("TrackForum", "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7217206-bommarito-500-ticket-questions")]
+            links: [
+              link(
+                "TrackForum",
+                "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7217206-bommarito-500-ticket-questions"
+              )
+            ]
           }
         ]
       },
       {
         title: "Where to sit: high towards Turn 1",
-        text:
-          "Another fan said, \"You want to sit high towards turn 1, otherwise you're kind of fence blind.\"",
+        text: 'Another fan said, "You want to sit high towards turn 1, otherwise you\'re kind of fence blind."',
         reports: [
           {
             label: "A fan on TrackForum, July 2024",
-            links: [link("TrackForum", "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7217206-bommarito-500-ticket-questions")]
+            links: [
+              link(
+                "TrackForum",
+                "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7217206-bommarito-500-ticket-questions"
+              )
+            ]
           }
         ]
       },
       {
         title: "Where to sit, and shade",
-        text:
-          "A fan said, \"I'd much rather be at the entrance to 1 or the exit of four...or in the daytime in the shade high in the middle.\"",
+        text: 'A fan said, "I\'d much rather be at the entrance to 1 or the exit of four...or in the daytime in the shade high in the middle."',
         reports: [
           {
             label: "A fan on TrackForum, January 2024",
-            links: [link("TrackForum", "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7135324-milwaukee-mile")]
+            links: [
+              link(
+                "TrackForum",
+                "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7135324-milwaukee-mile"
+              )
+            ]
           }
         ]
       },
       {
         title: "Shade in the garages",
-        text:
-          "A fan at the August 2024 race said \"being able to walk through the garages in the shade was really nice.\"",
+        text: 'A fan at the August 2024 race said "being able to walk through the garages in the shade was really nice."',
         reports: [
           {
             label: "A fan on Reddit, approx. August 2024",
-            links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1f1ayby/gateway_recap/")]
+            links: [
+              link(
+                "r/INDYCAR",
+                "https://www.reddit.com/r/INDYCAR/comments/1f1ayby/gateway_recap/"
+              )
+            ]
           }
         ]
       },
       {
         title: "Heat: misting stations",
-        text:
-          "A fan at the August 2024 race said \"there are misting stations to provide a short respite from the heat.\" These two heat and shade reports are from the August 2024 race. The race has since moved to June.",
+        text: 'A fan at the August 2024 race said "there are misting stations to provide a short respite from the heat." These two heat and shade reports are from the August 2024 race. The race has since moved to June.',
         reports: [
           {
             label: "A fan blog, August 2024",
-            links: [link("The Pit Window", "https://thepitwindow.blog/2024/08/17/world-wide-technology-raceway-dresses-up/")]
+            links: [
+              link(
+                "The Pit Window",
+                "https://thepitwindow.blog/2024/08/17/world-wide-technology-raceway-dresses-up/"
+              )
+            ]
           }
         ]
-      },
+      }
     ],
     footer:
       "Based on reports from 5 fans on TrackForum, Reddit and The Pit Window, January 2024 to August 2024. Last checked December 13, 2026."
@@ -464,8 +486,7 @@ const RACE_PAGE: IndyCarRacePage = {
   faq: [
     {
       question: "When is the IndyCar race at Gateway?",
-      answer:
-        "Sunday, June 13, 2027. The raceway lists events from June 12."
+      answer: "Sunday, June 13, 2027. The raceway lists events from June 12."
     },
     {
       question: "Is it one race or two?",
@@ -511,12 +532,7 @@ const RACE_PAGE: IndyCarRacePage = {
     items: [
       {
         publisher: "World Wide Technology Raceway",
-        text: [
-          source(
-            "NTT IndyCar Series returns June 12–13, 2027",
-            RACE_2027
-          )
-        ]
+        text: [source("NTT IndyCar Series returns June 12–13, 2027", RACE_2027)]
       },
       {
         publisher: "World Wide Technology Raceway",
@@ -676,7 +692,9 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       {
         list: {
           title: "Public transit",
-          items: ["None published. The gate guidelines page lists charter-bus partners."]
+          items: [
+            "None published. The gate guidelines page lists charter-bus partners."
+          ]
         }
       },
       {
@@ -769,9 +787,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
   whereToSit: {
     key: "where-to-sit",
     title: "Where to sit",
-    blocks: [
-      { paragraphs: ["Seats and prices are on the race page above."] }
-    ]
+    blocks: [{ paragraphs: ["Seats and prices are on the race page above."] }]
   },
   faq: [
     {
@@ -793,13 +809,18 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "Is there a shuttle?",
-      answer: "None is published. The gate guidelines page lists charter-bus partners."
+      answer:
+        "None is published. The gate guidelines page lists charter-bus partners."
     },
     {
       question: "Can I camp?",
-      answer: "Yes. The raceway has camping. IndyCar weekend prices: Not listed yet."
+      answer:
+        "Yes. The raceway has camping. IndyCar weekend prices: Not listed yet."
     },
-    { question: "How long is the track?", answer: "1.2 miles (2.0 km), officially 1.25 miles." }
+    {
+      question: "How long is the track?",
+      answer: "1.2 miles (2.0 km), officially 1.25 miles."
+    }
   ],
   sources: {
     intro: "Official pages, checked December 7, 2026.",
@@ -818,12 +839,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         publisher: "World Wide Technology Raceway",
-        text: [
-          source(
-            "NTT IndyCar Series returns June 12–13, 2027",
-            RACE_2027
-          )
-        ]
+        text: [source("NTT IndyCar Series returns June 12–13, 2027", RACE_2027)]
       },
       {
         publisher: "IndyCar",
@@ -915,7 +931,11 @@ const TEMPLATE: IndyCarTemplate = {
       label: "Parking or camping",
       value: "Parking or camping from US$79 (current listing)"
     },
-    { icon: "flag", label: "On TV", value: factText(RACE_PAGE.atAGlance, "On TV") }
+    {
+      icon: "flag",
+      label: "On TV",
+      value: factText(RACE_PAGE.atAGlance, "On TV")
+    }
   ],
   tileRowLabels: [
     "Race day",
@@ -934,7 +954,7 @@ const TEMPLATE: IndyCarTemplate = {
       price: TICKET_PRICE,
       from: true,
       summary:
-        'The raceway\'s own pages don\'t print a price, but its "Buy tickets now" button goes to its official ticket seller.',
+        "The raceway's own pages don't print a price, but its \"Buy tickets now\" button goes to its official ticket seller.",
       includes: [],
       foot: "Parking or camping from US$79 (current listing).",
       featured: true

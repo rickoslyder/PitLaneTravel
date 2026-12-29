@@ -1228,7 +1228,7 @@ const CLEARED: Record<string, Record<string, ClearedText>> = {
       commonsUrl:
         "https://commons.wikimedia.org/wiki/File:Downtown_Long_Beach_station_platform,_November_2023.jpg",
       caption: "Downtown Long Beach station on the Metro A Line (2023).",
-      alt: "Platform at Downtown Long Beach station with the Metro \"M\" sign and a waiting train."
+      alt: 'Platform at Downtown Long Beach station with the Metro "M" sign and a waiting train.'
     },
     overview: {
       author: "Vision360media",

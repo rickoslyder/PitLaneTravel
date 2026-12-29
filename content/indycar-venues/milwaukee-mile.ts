@@ -70,7 +70,8 @@ export const MILWAUKEE_2026_PRICE_LINES = {
   saturdayGeneralAdmission: "Saturday general admission | Not listed yet",
   sundayGeneralAdmission: "Sunday general admission | Not listed yet",
   weekendPass: "Weekend pass | Not listed yet",
-  orderFee: "Order fee | US$5 (current listing on the organiser's ticket store)",
+  orderFee:
+    "Order fee | US$5 (current listing on the organiser's ticket store)",
   garagePassFriday: "Garage pass, Friday (2026) | US$25",
   garagePassSaturdayOrSunday: "Garage pass, Saturday or Sunday (2026) | US$40",
   garagePassWeekend: "Garage pass, weekend (2026) | US$75"
@@ -228,7 +229,9 @@ const RACE_PAGE: IndyCarRacePage = {
         table: {
           columns: ["Day", "Programme"],
           rows: [
-            cells("Friday, August 28, 2026 | Gates 12:00 PM. IndyCar practice 5:00 PM."),
+            cells(
+              "Friday, August 28, 2026 | Gates 12:00 PM. IndyCar practice 5:00 PM."
+            ),
             cells(
               "Saturday, August 29, 2026 | Gates 7:00 AM. IndyCar qualifying 10:00 AM. Race 1 (the Snap-on Makers and Fixers 250) 1:30 PM. Rain suspended it after 90 laps and it was finished on Sunday."
             ),
@@ -327,7 +330,10 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         list: {
           items: [
-            { lead: "Bags:", text: "up to 23 × 25 × 30 cm (9 × 10 × 12 inches)." },
+            {
+              lead: "Bags:",
+              text: "up to 23 × 25 × 30 cm (9 × 10 × 12 inches)."
+            },
             {
               lead: "Cooler:",
               text: [
@@ -398,59 +404,79 @@ const RACE_PAGE: IndyCarRacePage = {
     cards: [
       {
         title: "Parking: street parking around the fair park",
-        text:
-          "A fan's advice before the 2024 return was, \"There is plenty of street parking on 3 of the 4 sides of the fair park. I would aim for between 77th and 82nd and Orchard North.\"",
+        text: 'A fan\'s advice before the 2024 return was, "There is plenty of street parking on 3 of the 4 sides of the fair park. I would aim for between 77th and 82nd and Orchard North."',
         reports: [
           {
             label: "A fan on TrackForum, May 2024",
-            links: [link("TrackForum", "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7195072-milwaukee-tips")]
+            links: [
+              link(
+                "TrackForum",
+                "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7195072-milwaukee-tips"
+              )
+            ]
           }
         ]
       },
       {
         title: "Parking: side streets and yards",
-        text:
-          "Another fan said, \"There is typically parking on side streets and yards around the fair grounds. I paid nothng for a street spot the last time I was there.\"",
+        text: 'Another fan said, "There is typically parking on side streets and yards around the fair grounds. I paid nothng for a street spot the last time I was there."',
         reports: [
           {
             label: "A fan on TrackForum, May 2024",
-            links: [link("TrackForum", "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7195072-milwaukee-tips")]
+            links: [
+              link(
+                "TrackForum",
+                "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7195072-milwaukee-tips"
+              )
+            ]
           }
         ]
       },
       {
         title: "Parking: coming from the south",
-        text:
-          "A third fan said, \"On street parking is easy, I come from the south on National and work my way closer from the iron works and behind the hotel.\"",
+        text: 'A third fan said, "On street parking is easy, I come from the south on National and work my way closer from the iron works and behind the hotel."',
         reports: [
           {
             label: "A fan on TrackForum, May 2024",
-            links: [link("TrackForum", "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7195072-milwaukee-tips")]
+            links: [
+              link(
+                "TrackForum",
+                "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7195072-milwaukee-tips"
+              )
+            ]
           }
         ]
       },
       {
         title: "Garage pass",
-        text:
-          "One fan said, \"Definitely get the garage pass if you can, the access in this series is as good as it gets.\" Another said, \"The garage pass nice at Milwaukee because the paddock and motor homes are all squeezed together in a small footprint, so you have ample opportunity to see drivers.\"",
+        text: 'One fan said, "Definitely get the garage pass if you can, the access in this series is as good as it gets." Another said, "The garage pass nice at Milwaukee because the paddock and motor homes are all squeezed together in a small footprint, so you have ample opportunity to see drivers."',
         reports: [
           {
             label: "Fans on TrackForum, May 2024",
-            links: [link("TrackForum", "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7195072-milwaukee-tips")]
+            links: [
+              link(
+                "TrackForum",
+                "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7195072-milwaukee-tips"
+              )
+            ]
           }
         ]
       },
       {
         title: "Video boards and sun glare",
-        text:
-          "A fan at the 2024 doubleheader, writing about the three front-stretch video boards, said \"the angle of the sun made them hard to see for most of yesterday.\"",
+        text: 'A fan at the 2024 doubleheader, writing about the three front-stretch video boards, said "the angle of the sun made them hard to see for most of yesterday."',
         reports: [
           {
             label: "A fan blog, September 2024",
-            links: [link("The Pit Window", "https://thepitwindow.blog/2024/09/02/milwaukee-wrap-up-indycar-can-go-home-again/")]
+            links: [
+              link(
+                "The Pit Window",
+                "https://thepitwindow.blog/2024/09/02/milwaukee-wrap-up-indycar-can-go-home-again/"
+              )
+            ]
           }
         ]
-      },
+      }
     ],
     footer:
       "Based on reports from 5 fans on TrackForum and The Pit Window, May 2024 to September 2024. Last checked December 13, 2026."
@@ -592,9 +618,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         publisher: "IndyCar",
-        text: [
-          source("Race 2 recap, August 30, 2026", INDYCAR_RECAP_2026)
-        ]
+        text: [source("Race 2 recap, August 30, 2026", INDYCAR_RECAP_2026)]
       },
       {
         publisher: "Motorsport.com",
@@ -607,9 +631,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         publisher: "Visit Milwaukee (tourism board, secondary)",
-        text: [
-          source("IndyCar weekend guide, 2026", VISIT_MILWAUKEE_2026)
-        ]
+        text: [source("IndyCar weekend guide, 2026", VISIT_MILWAUKEE_2026)]
       }
     ]
   }
@@ -667,7 +689,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
               lead: "History:",
               text: "opened in 1903 and billed as the oldest continuously operating motor speedway. It was paved in 1954."
             },
-            { lead: "Infield:", text: "three video boards and a Free Fan Zone." },
+            {
+              lead: "Infield:",
+              text: "three video boards and a Free Fan Zone."
+            },
             {
               lead: "Race distance:",
               text: "not announced for 2027. Both 2026 races were 250 laps."
@@ -747,7 +772,9 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           ]
         }
       },
-      { paragraphs: ["Distances by road are map figures, not official figures."] }
+      {
+        paragraphs: ["Distances by road are map figures, not official figures."]
+      }
     ]
   },
   gettingAround: {
@@ -806,15 +833,15 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           ]
         }
       },
-      { paragraphs: ["Distances by road are map figures, not official figures."] }
+      {
+        paragraphs: ["Distances by road are map figures, not official figures."]
+      }
     ]
   },
   whereToSit: {
     key: "where-to-sit",
     title: "Where to sit",
-    blocks: [
-      { paragraphs: ["Seats and prices are on the race page above."] }
-    ]
+    blocks: [{ paragraphs: ["Seats and prices are on the race page above."] }]
   },
   faq: [
     {
@@ -828,15 +855,22 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "Which highway exit do I take?",
-      answer: "I-94 to the 84th Street exit. Only right turns are allowed into the park."
+      answer:
+        "I-94 to the 84th Street exit. Only right turns are allowed into the park."
     },
-    { question: "Where do rideshares stop?", answer: "West of the Main Entrance." },
+    {
+      question: "Where do rideshares stop?",
+      answer: "West of the Main Entrance."
+    },
     {
       question: "How far is the airport?",
       answer:
         "About 11 miles (18 km) to Milwaukee Mitchell International, about 23 minutes by road."
     },
-    { question: "How long is the track?", answer: "1 mile (1.63 km), officially 1.015 miles." },
+    {
+      question: "How long is the track?",
+      answer: "1 mile (1.63 km), officially 1.015 miles."
+    },
     { question: "Is there a lap record?", answer: "Not listed yet." }
   ],
   sources: {
@@ -852,9 +886,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         publisher: "IndyCar",
-        text: [
-          source("Milwaukee Mile, Race 1 event page", INDYCAR_EVENT_2027)
-        ]
+        text: [source("Milwaukee Mile, Race 1 event page", INDYCAR_EVENT_2027)]
       }
     ],
     notes: ["Distances by road are map figures, not official figures."]

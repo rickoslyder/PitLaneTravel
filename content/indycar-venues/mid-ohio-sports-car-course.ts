@@ -23,7 +23,8 @@ import type {
 
 const CHECKED_ON = "2026-12-07"
 
-const EVENT_PAGE = "https://www.midohio.com/events/the-honda-indy-200-at-mid-ohio"
+const EVENT_PAGE =
+  "https://www.midohio.com/events/the-honda-indy-200-at-mid-ohio"
 const SCHEDULE =
   "https://www.midohio.com/the-honda-indy-200-at-mid-ohio-indycar-schedule"
 const TICKETS =
@@ -37,7 +38,8 @@ const INDYCAR_EVENT_2027 = "https://www.indycar.com/Schedule/2027/Mid-Ohio"
 const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
 const INDYCAR_EVENT_2026 = "https://www.indycar.com/Schedule/2026/Mid-Ohio"
 const RACE_REPORT_2026 = "https://www.indycar.com/news/2026/07/07-05-mo-race"
-const TICKETS_ON_SALE = "https://www.indycar.com/news/2026/12/12-1-barca-mo-tickets"
+const TICKETS_ON_SALE =
+  "https://www.indycar.com/news/2026/12/12-1-barca-mo-tickets"
 
 const TRACKFORUM_FIRST_TIMER_2024 =
   "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7208843-mid-ohio-first-timer-guide"
@@ -130,12 +132,18 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             date: "2027-07-01",
             dateText: "Thursday, July 1",
-            items: [{ text: "Organiser's fan activities begin. Details: Not listed yet." }]
+            items: [
+              {
+                text: "Organiser's fan activities begin. Details: Not listed yet."
+              }
+            ]
           },
           {
             date: "2027-07-02",
             dateText: "Friday, July 2",
-            items: [{ text: "IndyCar weekend begins. Programme: Not listed yet." }]
+            items: [
+              { text: "IndyCar weekend begins. Programme: Not listed yet." }
+            ]
           },
           {
             date: "2027-07-03",
@@ -298,7 +306,10 @@ const RACE_PAGE: IndyCarRacePage = {
               lead: "Food and drink:",
               text: "coolers and food are allowed. Plastic or aluminium containers are recommended. Glass is banned in the pit and paddock."
             },
-            { lead: "Grilling:", text: "only in the camping and infield areas." },
+            {
+              lead: "Grilling:",
+              text: "only in the camping and infield areas."
+            },
             { lead: "Bags and coolers:", text: "may be inspected." },
             {
               lead: "Pets:",
@@ -336,8 +347,14 @@ const RACE_PAGE: IndyCarRacePage = {
               text: 'Outbound traffic uses both lanes, then ends in a "no choice" exit pattern.'
             },
             { lead: "Bring plastic or aluminium cans.", text: "" },
-            { lead: "Look for the shuttle.", text: "Shuttles run at most events." },
-            { lead: "Check the roads.", text: "Roadworks are listed on ohgo.com." }
+            {
+              lead: "Look for the shuttle.",
+              text: "Shuttles run at most events."
+            },
+            {
+              lead: "Check the roads.",
+              text: "Roadworks are listed on ohgo.com."
+            }
           ]
         }
       }
@@ -356,13 +373,19 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             label: "Fan report · July 2024",
             links: [
-              link("TrackForum", `${TRACKFORUM_FIRST_TIMER_2024}?p=7208846#post7208846`)
+              link(
+                "TrackForum",
+                `${TRACKFORUM_FIRST_TIMER_2024}?p=7208846#post7208846`
+              )
             ]
           },
           {
             label: "Fan report · July 2024",
             links: [
-              link("TrackForum", `${TRACKFORUM_FIRST_TIMER_2024}?p=7208915#post7208915`)
+              link(
+                "TrackForum",
+                `${TRACKFORUM_FIRST_TIMER_2024}?p=7208915#post7208915`
+              )
             ]
           }
         ]
@@ -374,19 +397,28 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             label: "Fan report · July 2024",
             links: [
-              link("TrackForum", `${TRACKFORUM_FIRST_TIMER_2024}?p=7208853#post7208853`)
+              link(
+                "TrackForum",
+                `${TRACKFORUM_FIRST_TIMER_2024}?p=7208853#post7208853`
+              )
             ]
           },
           {
             label: "Fan report · July 2024",
             links: [
-              link("TrackForum", `${TRACKFORUM_FIRST_TIMER_2024}?p=7208876#post7208876`)
+              link(
+                "TrackForum",
+                `${TRACKFORUM_FIRST_TIMER_2024}?p=7208876#post7208876`
+              )
             ]
           },
           {
             label: "Fan report · July 2024",
             links: [
-              link("TrackForum", `${TRACKFORUM_FIRST_TIMER_2024}?p=7208908#post7208908`)
+              link(
+                "TrackForum",
+                `${TRACKFORUM_FIRST_TIMER_2024}?p=7208908#post7208908`
+              )
             ]
           }
         ]
@@ -420,7 +452,10 @@ const RACE_PAGE: IndyCarRacePage = {
               lead: "The pass:",
               text: "O'Ward passed for the lead on lap 42 and led the rest of the way."
             },
-            { lead: "Context:", text: "it was his second Mid-Ohio win in three years." }
+            {
+              lead: "Context:",
+              text: "it was his second Mid-Ohio win in three years."
+            }
           ]
         }
       }
@@ -429,12 +464,12 @@ const RACE_PAGE: IndyCarRacePage = {
   faq: [
     {
       question: "When is the IndyCar race at Mid-Ohio?",
-      answer: "Race day is Sunday, July 4, 2027. IndyCar lists the weekend as July 2–4."
+      answer:
+        "Race day is Sunday, July 4, 2027. IndyCar lists the weekend as July 2–4."
     },
     {
       question: "What time does the race start?",
-      answer:
-        START_TIME_ANSWER
+      answer: START_TIME_ANSWER
     },
     {
       question: "How much are tickets?",
@@ -443,15 +478,18 @@ const RACE_PAGE: IndyCarRacePage = {
     },
     {
       question: "Are children free?",
-      answer: "Yes, 12 and under in general admission and the paddock, with a ticketed adult."
+      answer:
+        "Yes, 12 and under in general admission and the paddock, with a ticketed adult."
     },
     {
       question: "Can I bring a cooler?",
-      answer: "Yes. Plastic or aluminium is recommended. Glass is banned in the pit and paddock."
+      answer:
+        "Yes. Plastic or aluminium is recommended. Glass is banned in the pit and paddock."
     },
     {
       question: "Can I bring a chair?",
-      answer: "On the mounds, yes. Stadium seats aren't allowed in the grandstands."
+      answer:
+        "On the mounds, yes. Stadium seats aren't allowed in the grandstands."
     },
     {
       question: "Is parking free?",
@@ -511,7 +549,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     rows: [
       { label: "Circuit", text: "Mid-Ohio Sports Car Course" },
       { label: "Where", text: "Lexington, Ohio, USA" },
-      { label: "Address", text: "7721 Steam Corners Road (CR 37), Lexington, OH 44904" },
+      {
+        label: "Address",
+        text: "7721 Steam Corners Road (CR 37), Lexington, OH 44904"
+      },
       {
         label: "Length",
         text: "2.3 miles (3.634 km), 13 turns, IndyCar layout",
@@ -602,8 +643,16 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         table: {
           columns: ["Airport", "Distance", "Drive time"],
           rows: [
-            ["John Glenn Columbus (CMH)", "62 miles (99.4 km)", "About 81 minutes"],
-            ["Cleveland Hopkins (CLE)", "81 miles (129.6 km)", "About 100 minutes"],
+            [
+              "John Glenn Columbus (CMH)",
+              "62 miles (99.4 km)",
+              "About 81 minutes"
+            ],
+            [
+              "Cleveland Hopkins (CLE)",
+              "81 miles (129.6 km)",
+              "About 100 minutes"
+            ],
             [
               "Mansfield Lahm (MFD), small aircraft",
               "18 miles (28.4 km)",
@@ -625,8 +674,14 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
               lead: "Parking:",
               text: "general parking is free, in the southeast near Gate 3. Motorcycles can park in the infield without a pass. Disabled parking is in the infield and along the Boulevard."
             },
-            { lead: "Infield passes:", text: "limited, and you need a spectator ticket." },
-            { lead: "Shuttles:", text: "run at most events. 2027: Not listed yet." },
+            {
+              lead: "Infield passes:",
+              text: "limited, and you need a spectator ticket."
+            },
+            {
+              lead: "Shuttles:",
+              text: "run at most events. 2027: Not listed yet."
+            },
             {
               lead: "Leaving:",
               text: 'outbound traffic uses both lanes and ends in a "no choice" exit pattern. Arrive early on Sunday.'
@@ -687,7 +742,9 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
   whereToSit: {
     key: "where-to-sit",
     title: "Where to sit",
-    blocks: [{ paragraphs: ["Where to sit and ticket prices are on the race page."] }]
+    blocks: [
+      { paragraphs: ["Where to sit and ticket prices are on the race page."] }
+    ]
   },
   faq: [
     {
@@ -705,7 +762,8 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "Is there camping?",
-      answer: "Yes, on primitive sites with no hookups. A weekend ticket is required."
+      answer:
+        "Yes, on primitive sites with no hookups. A weekend ticket is required."
     },
     {
       question: "Can I bring a bike?",
@@ -743,7 +801,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
 }
 
 /** Friday or Saturday general admission in advance, the cheapest ticket, read from the table. */
-const LOWEST_PRICE = tablePrice(RACE_PAGE.tickets, "General admission, Saturday")
+const LOWEST_PRICE = tablePrice(
+  RACE_PAGE.tickets,
+  "General admission, Saturday"
+)
 
 const CHILDREN_INCLUDED = {
   included: true,
@@ -804,7 +865,12 @@ const TEMPLATE: IndyCarTemplate = {
       value: `US$${LOWEST_PRICE}`,
       meta: "Friday or Saturday general admission. Weekend grandstand US$100 in advance."
     },
-    { icon: "users", label: "Children", value: "12 and under free", meta: "With a ticketed adult." },
+    {
+      icon: "users",
+      label: "Children",
+      value: "12 and under free",
+      meta: "With a ticketed adult."
+    },
     {
       icon: "calendar",
       label: "Gates",
@@ -939,7 +1005,10 @@ const TEMPLATE: IndyCarTemplate = {
       id: "shuttles-and-bikes",
       icon: "bus",
       title: "Shuttles and bikes",
-      items: ledItems(CIRCUIT_GUIDE.gettingAround, ["Shuttles:", "Spectator bikes:"])
+      items: ledItems(CIRCUIT_GUIDE.gettingAround, [
+        "Shuttles:",
+        "Spectator bikes:"
+      ])
     },
     travelMode(CIRCUIT_GUIDE.whereToStay, "camping", "Camping")
   ],

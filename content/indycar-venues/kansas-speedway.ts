@@ -58,7 +58,8 @@ export const KANSAS_FANWALK_TEXT =
   "from US$15 (current listing on the spring weekend page). It is only valid with grandstand admission, and only on days that are not NASCAR Cup Series race days. Saturday, May 8 is one of those days."
 
 /** Open: the premium parking line. */
-export const KANSAS_PREMIUM_PARKING_TEXT = "from US$35 (current listing on the FAQ)."
+export const KANSAS_PREMIUM_PARKING_TEXT =
+  "from US$35 (current listing on the FAQ)."
 
 const RACE_PAGE: IndyCarRacePage = {
   title: KANSAS_2027_DISPLAY_TITLE,
@@ -189,7 +190,9 @@ const RACE_PAGE: IndyCarRacePage = {
           "Buy from the official seller, Kansas Speedway, through its own site. Tickets are on sale, but the speedway's pages don't list a price for the May 8 grandstand seats yet."
         ]
       },
-      { paragraphs: [{ lead: "Grandstand tickets:", text: "Not listed yet." }] },
+      {
+        paragraphs: [{ lead: "Grandstand tickets:", text: "Not listed yet." }]
+      },
       {
         paragraphs: [
           "Add-ons and parking from the speedway's general FAQ and its spring weekend page (the page that lists IndyCar on Saturday, May 8):"
@@ -200,7 +203,10 @@ const RACE_PAGE: IndyCarRacePage = {
           items: [
             { lead: "FanWalk:", text: KANSAS_FANWALK_TEXT },
             { lead: "Premium parking:", text: KANSAS_PREMIUM_PARKING_TEXT },
-            { lead: "General parking:", text: "free. The FAQ says it is always free." },
+            {
+              lead: "General parking:",
+              text: "free. The FAQ says it is always free."
+            },
             {
               lead: "GOVX discount:",
               text: "15% (current listing on the spring weekend page)."
@@ -286,7 +292,9 @@ const RACE_PAGE: IndyCarRacePage = {
     title: "Race-day tips",
     blocks: [
       {
-        paragraphs: ["From the speedway's FAQ and its parking and directions page:"]
+        paragraphs: [
+          "From the speedway's FAQ and its parking and directions page:"
+        ]
       },
       {
         tips: [
@@ -320,26 +328,36 @@ const RACE_PAGE: IndyCarRacePage = {
     cards: [
       {
         title: "Sun",
-        text:
-          "A fan at the NASCAR Cup weekend in April 2026, writing about the Sunday morning on-track fan walk, said, \"This was also the time that I would start to get an extreme sunburn.\"",
+        text: 'A fan at the NASCAR Cup weekend in April 2026, writing about the Sunday morning on-track fan walk, said, "This was also the time that I would start to get an extreme sunburn."',
         reports: [
           {
-            label: "A fan's account, April 2026, from fans at NASCAR weekends at Kansas",
-            links: [link("The Spartan Spin", "https://spartanspin.com/11417/showcase/nascar-kansas-speedway-experience/")]
+            label:
+              "A fan's account, April 2026, from fans at NASCAR weekends at Kansas",
+            links: [
+              link(
+                "The Spartan Spin",
+                "https://spartanspin.com/11417/showcase/nascar-kansas-speedway-experience/"
+              )
+            ]
           }
         ]
       },
       {
         title: "Getting around from the infield",
-        text:
-          "The same fan, camping in the Turn 4 infield at that NASCAR weekend, said that to reach the grandstands, \"we had to walk all the way across the infield to go to a pedestrian tunnel that goes under turn one, which was a little over a half mile.\" A little over half a mile is a little over 0.8 km.",
+        text: 'The same fan, camping in the Turn 4 infield at that NASCAR weekend, said that to reach the grandstands, "we had to walk all the way across the infield to go to a pedestrian tunnel that goes under turn one, which was a little over a half mile." A little over half a mile is a little over 0.8 km.',
         reports: [
           {
-            label: "A fan's account, April 2026, from fans at NASCAR weekends at Kansas",
-            links: [link("The Spartan Spin", "https://spartanspin.com/11417/showcase/nascar-kansas-speedway-experience/")]
+            label:
+              "A fan's account, April 2026, from fans at NASCAR weekends at Kansas",
+            links: [
+              link(
+                "The Spartan Spin",
+                "https://spartanspin.com/11417/showcase/nascar-kansas-speedway-experience/"
+              )
+            ]
           }
         ]
-      },
+      }
     ],
     footer:
       "Based on reports from 1 fan at a NASCAR weekend at Kansas, April 2026. Last checked December 13, 2026."
@@ -405,7 +423,8 @@ const RACE_PAGE: IndyCarRacePage = {
     },
     {
       question: "Can I bring a chair?",
-      answer: "Collapsible chairs aren't allowed. Seat cushions without metal are."
+      answer:
+        "Collapsible chairs aren't allowed. Seat cushions without metal are."
     },
     {
       question: "When did IndyCar last race at Kansas?",
@@ -552,7 +571,9 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     title: "Getting there",
     sourceUrl: PARKING,
     blocks: [
-      { paragraphs: ["Address: 400 Speedway Blvd, Kansas City, Kansas 66111."] },
+      {
+        paragraphs: ["Address: 400 Speedway Blvd, Kansas City, Kansas 66111."]
+      },
       {
         list: {
           title: "Driving and parking",
@@ -667,9 +688,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
   whereToSit: {
     key: "where-to-sit",
     title: "Where to sit",
-    blocks: [
-      { paragraphs: ["Seats and prices are on the race page above."] }
-    ]
+    blocks: [{ paragraphs: ["Seats and prices are on the race page above."] }]
   },
   faq: [
     {
@@ -713,7 +732,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           ", ",
           source("transportation", TRANSPORTATION),
           ", ",
-          source("2026 ride-share and hotel-shuttle map (PDF)", RIDE_SHARE_MAP_2026),
+          source(
+            "2026 ride-share and hotel-shuttle map (PDF)",
+            RIDE_SHARE_MAP_2026
+          ),
           ", ",
           source("maps", MAPS),
           " and ",
@@ -802,7 +824,11 @@ const TEMPLATE: IndyCarTemplate = {
       label: "Last IndyCar race here",
       value: factText(RACE_PAGE.atAGlance, "Last IndyCar race here")
     },
-    { icon: "flag", label: "On TV", value: factText(RACE_PAGE.atAGlance, "On TV") }
+    {
+      icon: "flag",
+      label: "On TV",
+      value: factText(RACE_PAGE.atAGlance, "On TV")
+    }
   ],
   tileRowLabels: [
     "IndyCar race day",

@@ -20,19 +20,18 @@ const CHECKED_ON = "2026-12-07"
 
 const EVENT_PAGE =
   "https://weathertechraceway.com/pages/indycar-grand-prix-of-monterey"
-const SEASON_PREVIEW = "https://weathertechraceway.com/pages/2027-season-preview"
+const SEASON_PREVIEW =
+  "https://weathertechraceway.com/pages/2027-season-preview"
 const TICKET_INFO = "https://weathertechraceway.com/pages/ticket-information"
 const TICKET_SHOP = "https://tickets.weathertechraceway.com"
 const HOW_TO_GET_HERE = "https://weathertechraceway.com/pages/how-to-get-here"
-const PLAN_YOUR_VISIT =
-  "https://weathertechraceway.com/pages/plan-your-visit"
+const PLAN_YOUR_VISIT = "https://weathertechraceway.com/pages/plan-your-visit"
 const CAMPING = "https://weathertechraceway.com/pages/camping"
-const INDYCAR_EVENT_2027 =
-  "https://www.indycar.com/Schedule/2027/Laguna-Seca"
-const INDYCAR_EVENT_2026 =
-  "https://www.indycar.com/Schedule/2026/Laguna-Seca"
+const INDYCAR_EVENT_2027 = "https://www.indycar.com/Schedule/2027/Laguna-Seca"
+const INDYCAR_EVENT_2026 = "https://www.indycar.com/Schedule/2026/Laguna-Seca"
 const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
-const INDYCAR_BROADCAST_TIMES = "https://www.indycar.com/news/2026/12/12-15-nics-broadcast-times"
+const INDYCAR_BROADCAST_TIMES =
+  "https://www.indycar.com/news/2026/12/12-15-nics-broadcast-times"
 const INDYCAR_RACE_2026 =
   "https://www.indycar.com/news/2026/09/09-06-nics-laguna-race"
 
@@ -168,12 +167,16 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             date: "2027-09-03",
             dateText: "Friday, September 3",
-            items: [{ text: "A separate ticket day. Programme: Not listed yet." }]
+            items: [
+              { text: "A separate ticket day. Programme: Not listed yet." }
+            ]
           },
           {
             date: "2027-09-04",
             dateText: "Saturday, September 4",
-            items: [{ text: "A separate ticket day. Programme: Not listed yet." }]
+            items: [
+              { text: "A separate ticket day. Programme: Not listed yet." }
+            ]
           },
           {
             date: "2027-09-05",
@@ -251,7 +254,9 @@ const RACE_PAGE: IndyCarRacePage = {
     key: "where-to-sit",
     title: "Where to sit",
     blocks: [
-      { paragraphs: ["General admission gives you a choice of places to watch."] },
+      {
+        paragraphs: ["General admission gives you a choice of places to watch."]
+      },
       {
         list: {
           items: [
@@ -275,9 +280,7 @@ const RACE_PAGE: IndyCarRacePage = {
         ]
       },
       {
-        paragraphs: [
-          "Not listed yet: a price and a view for each grandstand."
-        ]
+        paragraphs: ["Not listed yet: a price and a view for each grandstand."]
       }
     ]
   },
@@ -296,7 +299,10 @@ const RACE_PAGE: IndyCarRacePage = {
             },
             { lead: "Coolers:", text: "small ice chests are allowed." },
             { lead: "Glass:", text: "not allowed." },
-            { lead: "Gates:", text: "generally open at 7:00 AM during race events." }
+            {
+              lead: "Gates:",
+              text: "generally open at 7:00 AM during race events."
+            }
           ]
         }
       },
@@ -356,59 +362,84 @@ const RACE_PAGE: IndyCarRacePage = {
     cards: [
       {
         title: "What to bring: layers",
-        text:
-          "A fan at a MotoAmerica weekend said, \"Bring layers, it can be freezing cold fog at night and early morning, then the fog will break up and it could get hotter than heck.\"",
+        text: 'A fan at a MotoAmerica weekend said, "Bring layers, it can be freezing cold fog at night and early morning, then the fog will break up and it could get hotter than heck."',
         reports: [
           {
-            label: "A fan on Bay Area Riders Forum, June–July 2024, from fans at MotoAmerica weekends at Laguna Seca",
-            links: [link("Bay Area Riders Forum", "https://www.bayarearidersforum.com/forums/threads/motoamerica-at-laguna-july-12-14th.561733/")]
+            label:
+              "A fan on Bay Area Riders Forum, June–July 2024, from fans at MotoAmerica weekends at Laguna Seca",
+            links: [
+              link(
+                "Bay Area Riders Forum",
+                "https://www.bayarearidersforum.com/forums/threads/motoamerica-at-laguna-july-12-14th.561733/"
+              )
+            ]
           }
         ]
       },
       {
         title: "Where to sit: outside Turn 2",
-        text:
-          "The same fan said, \"Overall, one of the best places to watch the races for me is the outside of Turn 2, if you get in just the right spot you can see from Turn 11 to Turn 5\".",
+        text: 'The same fan said, "Overall, one of the best places to watch the races for me is the outside of Turn 2, if you get in just the right spot you can see from Turn 11 to Turn 5".',
         reports: [
           {
-            label: "A fan on Bay Area Riders Forum, June–July 2024, from fans at MotoAmerica weekends at Laguna Seca",
-            links: [link("Bay Area Riders Forum", "https://www.bayarearidersforum.com/forums/threads/motoamerica-at-laguna-july-12-14th.561733/")]
+            label:
+              "A fan on Bay Area Riders Forum, June–July 2024, from fans at MotoAmerica weekends at Laguna Seca",
+            links: [
+              link(
+                "Bay Area Riders Forum",
+                "https://www.bayarearidersforum.com/forums/threads/motoamerica-at-laguna-july-12-14th.561733/"
+              )
+            ]
           }
         ]
       },
       {
         title: "Sun: sunscreen in the bleachers",
-        text:
-          "Another fan at a MotoAmerica weekend said, \"Use sunscreen especially if you're in the bleachers. The light reflects UP & will fry your face & neck even if you have a good hat.\"",
+        text: 'Another fan at a MotoAmerica weekend said, "Use sunscreen especially if you\'re in the bleachers. The light reflects UP & will fry your face & neck even if you have a good hat."',
         reports: [
           {
-            label: "A fan on Bay Area Riders Forum, June–July 2024, from fans at MotoAmerica weekends at Laguna Seca",
-            links: [link("Bay Area Riders Forum", "https://www.bayarearidersforum.com/forums/threads/motoamerica-at-laguna-july-12-14th.561733/")]
+            label:
+              "A fan on Bay Area Riders Forum, June–July 2024, from fans at MotoAmerica weekends at Laguna Seca",
+            links: [
+              link(
+                "Bay Area Riders Forum",
+                "https://www.bayarearidersforum.com/forums/threads/motoamerica-at-laguna-july-12-14th.561733/"
+              )
+            ]
           }
         ]
       },
       {
         title: "Shade: the Corkscrew",
-        text:
-          "A fan at the July 2024 MotoAmerica weekend said, \"The Corkscrew had the only shaded areas where the rest of the track is open to the Sun.\"",
+        text: 'A fan at the July 2024 MotoAmerica weekend said, "The Corkscrew had the only shaded areas where the rest of the track is open to the Sun."',
         reports: [
           {
-            label: "A fan on TripAdvisor, July 2024, from fans at MotoAmerica weekends at Laguna Seca",
-            links: [link("TripAdvisor", "https://www.tripadvisor.com/Attraction_Review-g33002-d2006174-Reviews-WeatherTech_Raceway_Laguna_Seca-Salinas_California.html")]
+            label:
+              "A fan on TripAdvisor, July 2024, from fans at MotoAmerica weekends at Laguna Seca",
+            links: [
+              link(
+                "TripAdvisor",
+                "https://www.tripadvisor.com/Attraction_Review-g33002-d2006174-Reviews-WeatherTech_Raceway_Laguna_Seca-Salinas_California.html"
+              )
+            ]
           }
         ]
       },
       {
         title: "Parking: reports differ",
-        text:
-          "On parking, reports differ. One fan at the July 2025 MotoAmerica weekend said, \"Car parking is close, in and out of track is effortless, much less crowded than the WSBK and MotoGP days at Laguna.\" Another fan in the same thread said, \"car parking just doesn't work well. On big events, they've parked folks miles away and bused them in.\" Miles away means several kilometres.",
+        text: 'On parking, reports differ. One fan at the July 2025 MotoAmerica weekend said, "Car parking is close, in and out of track is effortless, much less crowded than the WSBK and MotoGP days at Laguna." Another fan in the same thread said, "car parking just doesn\'t work well. On big events, they\'ve parked folks miles away and bused them in." Miles away means several kilometres.',
         reports: [
           {
-            label: "Fans on Bay Area Riders Forum, July 2025, from fans at MotoAmerica weekends at Laguna Seca",
-            links: [link("Bay Area Riders Forum", "https://www.bayarearidersforum.com/forums/threads/motoamerica-superbikes-at-laguna-seca.564439/")]
+            label:
+              "Fans on Bay Area Riders Forum, July 2025, from fans at MotoAmerica weekends at Laguna Seca",
+            links: [
+              link(
+                "Bay Area Riders Forum",
+                "https://www.bayarearidersforum.com/forums/threads/motoamerica-superbikes-at-laguna-seca.564439/"
+              )
+            ]
           }
         ]
-      },
+      }
     ],
     footer:
       "Based on reports from 5 fans on Bay Area Riders Forum and TripAdvisor, June 2024 to July 2025, from MotoAmerica weekends. Last checked December 13, 2026."
@@ -636,7 +667,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           rows: [
             ["Monterey Regional (MRY)", "7 miles (11.3 km)", "Not listed yet"],
             ["San Jose (SJC)", "75 miles (120.7 km)", "About 97 minutes"],
-            ["San Francisco (SFO)", "107 miles (172.2 km)", "About 132 minutes"],
+            [
+              "San Francisco (SFO)",
+              "107 miles (172.2 km)",
+              "About 132 minutes"
+            ],
             ["Oakland (OAK)", "106 miles (170.6 km)", "About 133 minutes"],
             ["Sacramento (SMF)", "109 miles (175.4 km)", "Not listed yet"]
           ]
@@ -684,7 +719,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
               lead: "Bridges:",
               text: "Mission Foods Start/Finish, Tire Rack, Montage and the Corkscrew."
             },
-            { lead: "Paddock:", text: "inside the circuit near Turns 10 and 11." }
+            {
+              lead: "Paddock:",
+              text: "inside the circuit near Turns 10 and 11."
+            }
           ]
         }
       },
@@ -737,9 +775,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
   whereToSit: {
     key: "where-to-sit",
     title: "Where to sit",
-    blocks: [
-      { paragraphs: ["Seats and prices are on the race page above."] }
-    ]
+    blocks: [{ paragraphs: ["Seats and prices are on the race page above."] }]
   },
   faq: [
     {
@@ -749,7 +785,8 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     { question: "How far is Monterey airport?", answer: "7 miles (11.3 km)." },
     {
       question: "How far is San Francisco airport?",
-      answer: "107 miles (172.2 km), about 132 minutes by road in normal traffic."
+      answer:
+        "107 miles (172.2 km), about 132 minutes by road in normal traffic."
     },
     {
       question: "Is parking included?",
@@ -907,7 +944,8 @@ const TEMPLATE: IndyCarTemplate = {
       covers: onDay("2027-09-03"),
       price: priceOf(LAGUNA_SECA_PASS_PRICES.friday),
       unit: "Friday, September 3",
-      summary: "Single-day passes include the same access and parking for that day.",
+      summary:
+        "Single-day passes include the same access and parking for that day.",
       includes: []
     },
     {
@@ -915,7 +953,8 @@ const TEMPLATE: IndyCarTemplate = {
       covers: onDay("2027-09-04"),
       price: priceOf(LAGUNA_SECA_PASS_PRICES.saturday),
       unit: "Saturday, September 4",
-      summary: "Single-day passes include the same access and parking for that day.",
+      summary:
+        "Single-day passes include the same access and parking for that day.",
       includes: []
     },
     {
@@ -923,7 +962,8 @@ const TEMPLATE: IndyCarTemplate = {
       covers: onDay("2027-09-05"),
       price: priceOf(LAGUNA_SECA_PASS_PRICES.sunday),
       unit: "Sunday, September 5",
-      summary: "Single-day passes include the same access and parking for that day.",
+      summary:
+        "Single-day passes include the same access and parking for that day.",
       includes: []
     },
     {
@@ -934,7 +974,8 @@ const TEMPLATE: IndyCarTemplate = {
       summary:
         "The Green and Lakebed lot. It is day-use only, with no overnight parking.",
       includes: [{ included: false, text: "It doesn't include admission." }],
-      foot: "One day (Friday, Saturday or Sunday): US$55 each."
+      foot: "One day (Friday, Saturday or Sunday): US$55 each.",
+      mentions: [{ price: "US$55", reason: "add_on" }]
     }
   ],
   sellerCta: "Buy from the raceway",

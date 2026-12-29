@@ -379,13 +379,32 @@ describe("IndyCar venue registry", () => {
       expect(venue.photos, slug).toEqual([])
       expect(racePage?.faq.length, slug).toBeGreaterThanOrEqual(5)
       expect(racePage?.fansSay.intro, slug).toBeTruthy()
-      for (const key of ["summary", "schedule", "tickets", "whereToSit", "whatToBring", "raceDayTips", "lastRace"] as const) {
+      for (const key of [
+        "summary",
+        "schedule",
+        "tickets",
+        "whereToSit",
+        "whatToBring",
+        "raceDayTips",
+        "lastRace"
+      ] as const) {
         expect(racePage![key].title, `${slug} ${key}`).toBeTruthy()
-        expect(racePage![key].blocks.length, `${slug} ${key}`).toBeGreaterThan(0)
+        expect(racePage![key].blocks.length, `${slug} ${key}`).toBeGreaterThan(
+          0
+        )
       }
-      for (const key of ["trackFacts", "gettingThere", "gettingAround", "whereToStay", "whereToSit"] as const) {
+      for (const key of [
+        "trackFacts",
+        "gettingThere",
+        "gettingAround",
+        "whereToStay",
+        "whereToSit"
+      ] as const) {
         expect(circuitGuide![key].title, `${slug} ${key}`).toBeTruthy()
-        expect(circuitGuide![key].blocks.length, `${slug} ${key}`).toBeGreaterThan(0)
+        expect(
+          circuitGuide![key].blocks.length,
+          `${slug} ${key}`
+        ).toBeGreaterThan(0)
       }
       expect(circuitGuide!.faq.length, slug).toBeGreaterThanOrEqual(4)
     }
@@ -425,8 +444,7 @@ describe("Indianapolis 500 guide", () => {
   const race = venue.racePage!
   const circuit = venue.circuitGuide!
   const text = JSON.stringify(venue)
-  const find = (kind: string) =>
-    blocksOf(venue).filter(block => kind in block)
+  const find = (kind: string) => blocksOf(venue).filter(block => kind in block)
 
   it("names the open lines once, in exported constants that the guide uses", () => {
     expect(race.title).toBe(IMS.INDY500_2027_DISPLAY_TITLE)
@@ -441,7 +459,9 @@ describe("Indianapolis 500 guide", () => {
     )
     expect(listItems).toContain(IMS.IMS_SHUTTLE_PASS_TEXT)
     expect(text).toContain(IMS.IMS_COOLER_SIZE_TEXT)
-    expect(race.faq.find(item => item.question === "Can I bring a cooler?")?.answer).toBe(
+    expect(
+      race.faq.find(item => item.question === "Can I bring a cooler?")?.answer
+    ).toBe(
       `Yes, up to ${IMS.IMS_COOLER_SIZE_TEXT}. No glass. Coolers aren't allowed in the Carb Day concert pit.`
     )
     expect(race.fansSay).toMatchObject(IMS.IMS_FAN_BLOCK_TEXT)
@@ -450,14 +470,22 @@ describe("Indianapolis 500 guide", () => {
   })
 
   it("shows the Open Test line only while the flag is on", () => {
-    const days = find("days").flatMap(block => ("days" in block ? block.days : []))
-    const openTest = days.find(day => day.items.some(item => item.text === IMS.IMS_OPEN_TEST_TEXT))
+    const days = find("days").flatMap(block =>
+      "days" in block ? block.days : []
+    )
+    const openTest = days.find(day =>
+      day.items.some(item => item.text === IMS.IMS_OPEN_TEST_TEXT)
+    )
     expect(Boolean(openTest)).toBe(IMS.SHOW_IMS_OPEN_TEST_ON_RACE_PAGE)
-    expect(days.map(day => day.date)).toEqual([...days.map(day => day.date)].sort())
+    expect(days.map(day => day.date)).toEqual(
+      [...days.map(day => day.date)].sort()
+    )
   })
 
   it("describes the grandstands by price window and seat facts, never by view", () => {
-    const stands = find("stands").flatMap(block => ("stands" in block ? block.stands : []))
+    const stands = find("stands").flatMap(block =>
+      "stands" in block ? block.stands : []
+    )
     expect(stands).toHaveLength(13)
     expect(stands.map(stand => stand.prices.map(price => price.label))).toEqual(
       stands.map(() => ["Oct 28–Jan 3", "Jan 4–Feb 28", "Mar 1–May 30"])
@@ -466,14 +494,20 @@ describe("Indianapolis 500 guide", () => {
     expect(text).not.toMatch(/View: |Sun: |best view|great view/i)
     const labels = race.atAGlance.rows.map(row => row.label)
     expect(labels).toContain("Official name")
-    expect(circuit.atAGlance.rows.map(row => row.label)).toContain("Official names")
+    expect(circuit.atAGlance.rows.map(row => row.label)).toContain(
+      "Official names"
+    )
   })
 
   it("points race-day tips only at the speedway's own pages, dated", () => {
-    const tips = find("tips").flatMap(block => ("tips" in block ? block.tips : []))
+    const tips = find("tips").flatMap(block =>
+      "tips" in block ? block.tips : []
+    )
     expect(tips).toHaveLength(7)
     for (const tip of tips) {
-      expect(tip.sourceUrl).toMatch(/^https:\/\/www\.indianapolismotorspeedway\.com\//)
+      expect(tip.sourceUrl).toMatch(
+        /^https:\/\/www\.indianapolismotorspeedway\.com\//
+      )
       expect(tip.dated).toBe(CHECKED_ON)
     }
   })
@@ -487,7 +521,9 @@ describe("Barcelona guide", () => {
 
   it("sells the three official zones and no stand-level prices", () => {
     expect(race.title).toBe(BARCELONA.BARCELONA_2027_DISPLAY_TITLE)
-    const tables = blocksOf(venue).flatMap(block => ("table" in block ? [block.table] : []))
+    const tables = blocksOf(venue).flatMap(block =>
+      "table" in block ? [block.table] : []
+    )
     expect(tables).toHaveLength(1)
     expect(tables[0].rows.map(row => `${row[0]}: ${row[1]}`)).toEqual([
       "El Mirador: €95",
@@ -495,27 +531,41 @@ describe("Barcelona guide", () => {
       "L'Estadi: €145"
     ])
     expect(blocksOf(venue).some(block => "stands" in block)).toBe(false)
-    expect(text).not.toMatch(/€125|€165|Tribuna Principal|Pelouse|Motorsport\.com/)
+    expect(text).not.toMatch(
+      /€125|€165|Tribuna Principal|Pelouse|Motorsport\.com/
+    )
     expect(text).not.toMatch(/\b\d:\d{2}\.\d{3}\b/)
     const paddock = blocksOf(venue)
       .flatMap(block => ("list" in block ? block.list.items : []))
       .find(item => item === BARCELONA.BARCELONA_PADDOCK_PASS_TEXT)
-    expect(paddock).toBe("From €95. Launch offer of up to 25% off, with limited availability.")
+    expect(paddock).toBe(
+      "From €95. Launch offer of up to 25% off, with limited availability."
+    )
   })
 
   it("uses the one distance line wherever it says how far the circuit is", () => {
     const distance = BARCELONA.BARCELONA_CITY_DISTANCE_TEXT
     expect(distance).toMatch(/^About \d+–\d+ miles \(\d+–\d+ km\)$/)
-    const raceRows = race.atAGlance.rows.filter(row => row.label === "Distance from Barcelona")
-    const circuitRows = circuit.atAGlance.rows.filter(row => row.label === "Distance from Barcelona")
-    expect(raceRows).toEqual([{ label: "Distance from Barcelona", text: distance, wide: true }])
+    const raceRows = race.atAGlance.rows.filter(
+      row => row.label === "Distance from Barcelona"
+    )
+    const circuitRows = circuit.atAGlance.rows.filter(
+      row => row.label === "Distance from Barcelona"
+    )
+    expect(raceRows).toEqual([
+      { label: "Distance from Barcelona", text: distance, wide: true }
+    ])
     expect(circuitRows[0].text).toBe(distance)
-    expect(race.faq.find(item => item.question === "How far is the circuit from Barcelona?")?.answer).toBe(
-      `${distance}. See Getting there below.`
-    )
-    expect(circuit.faq.find(item => item.question === "How far is the circuit from Barcelona?")?.answer).toBe(
-      `${distance}.`
-    )
+    expect(
+      race.faq.find(
+        item => item.question === "How far is the circuit from Barcelona?"
+      )?.answer
+    ).toBe(`${distance}. See Getting there below.`)
+    expect(
+      circuit.faq.find(
+        item => item.question === "How far is the circuit from Barcelona?"
+      )?.answer
+    ).toBe(`${distance}.`)
     const intro = circuit.gettingThere.blocks[0]
     expect("paragraphs" in intro && intro.paragraphs[0]).toBe(
       `The circuit is ${distance.charAt(0).toLowerCase()}${distance.slice(1)} from Barcelona. IndyCar's site says 25 km. The circuit's official access page says 32 km. A map route from the city centre is 27.7 km, about 28 minutes by car in free-flowing traffic.`
@@ -559,9 +609,10 @@ describe("Batch C venue guides", () => {
       expect(venue.photos, slug).toEqual([])
       expect(venue.racePage!.title, slug).toBe(venue.eventName)
       expect(template.tiles.length, slug).toBe(8)
-      expect(template.tiles.map(tile => tile.label), slug).not.toContain(
-        "Not listed yet"
-      )
+      expect(
+        template.tiles.map(tile => tile.label),
+        slug
+      ).not.toContain("Not listed yet")
       // Fan reports are shown as cards, with a footer naming their sources.
       expect(venue.racePage!.fansSay.cards.length, slug).toBeGreaterThan(0)
       expect(venue.racePage!.fansSay.footer, slug).toContain(
@@ -612,12 +663,14 @@ describe("Batch C venue guides", () => {
       false
     )
     expect(GATEWAY.GATEWAY_OFFICIAL_NAME_TEXT).toBe("Title to be announced")
-    expect(tilesOf(venue).find(tile => tile.label === "Official name")).toEqual({
-      icon: "flag",
-      label: "Official name",
-      value: "Title to be announced",
-      state: "pending"
-    })
+    expect(tilesOf(venue).find(tile => tile.label === "Official name")).toEqual(
+      {
+        icon: "flag",
+        label: "Official name",
+        value: "Title to be announced",
+        state: "pending"
+      }
+    )
     const shown = JSON.stringify([
       race.title,
       race.statusText,
@@ -638,9 +691,9 @@ describe("Batch C venue guides", () => {
     expect(race.atAGlance.rows.find(row => row.label === "Race")?.text).toBe(
       "IndyCar at Gateway. A single race."
     )
-    expect(race.atAGlance.rows.find(row => row.label === "Race weekend")?.text).toBe(
-      "Events from June 12, 2027"
-    )
+    expect(
+      race.atAGlance.rows.find(row => row.label === "Race weekend")?.text
+    ).toBe("Events from June 12, 2027")
     const text = JSON.stringify(venue)
     expect(text).toContain("Tickets from US$45 (current listing).")
     expect(text).toContain("Parking or camping from US$79 (current listing).")
@@ -717,7 +770,9 @@ describe("Batch C venue guides", () => {
     expect(PORTLAND.PORTLAND_OFFICIAL_NAME).toBe(
       "OnlyBulls Grand Prix of Portland"
     )
-    expect(race.atAGlance.rows.find(row => row.label === "Official name")?.text).toBe(
+    expect(
+      race.atAGlance.rows.find(row => row.label === "Official name")?.text
+    ).toBe(
       "OnlyBulls Grand Prix of Portland (the title on the organiser's site; IndyCar's 2027 page shows the venue name)"
     )
     expect(venue.raceDays).toEqual(["2027-08-01"])
@@ -730,7 +785,9 @@ describe("Batch C venue guides", () => {
     expect(venue.template!.priceCards.map(card => card.price)).toEqual([null])
     const tickets = race.tickets.blocks
     expect(JSON.stringify(tickets[0])).toContain("2027 tickets aren't on sale")
-    expect(JSON.stringify(tickets[1])).toContain("2026 prices, for reference only.")
+    expect(JSON.stringify(tickets[1])).toContain(
+      "2026 prices, for reference only."
+    )
     const prices = tablesOf(venue).find(
       table => table.columns?.[0] === "Ticket (2026)"
     )!
@@ -761,9 +818,9 @@ describe("Batch C venue guides", () => {
     expect(venue.raceDays).toEqual(["2027-08-28", "2027-08-29"])
     expect(venue.weekend).toEqual({ start: "2027-08-27", end: "2027-08-29" })
     expect(MILWAUKEE.MILWAUKEE_OFFICIAL_NAME).toBe("Snap-on INDYCAR Weekend")
-    expect(race.atAGlance.rows.find(row => row.label === "Official name")?.text).toBe(
-      "Snap-on INDYCAR Weekend (the organiser's name for the weekend)"
-    )
+    expect(
+      race.atAGlance.rows.find(row => row.label === "Official name")?.text
+    ).toBe("Snap-on INDYCAR Weekend (the organiser's name for the weekend)")
     expect(Object.values(MILWAUKEE.MILWAUKEE_2026_PRICE_LINES)).toEqual([
       "Friday | From US$10",
       "Saturday general admission | Not listed yet",
@@ -801,12 +858,15 @@ describe("Batch C venue guides", () => {
       "US$25 Friday, US$40 Saturday or Sunday, US$75 weekend"
     )
     // Every price tile and card says which year the price is from.
-    for (const tile of tilesOf(venue).filter(tile => /US\$/.test(tile.value ?? ""))) {
+    for (const tile of tilesOf(venue).filter(tile =>
+      /US\$/.test(tile.value ?? "")
+    )) {
       expect(`${tile.label} ${tile.meta ?? ""}`, tile.label).toMatch(/2026/)
     }
     for (const card of venue.template!.priceCards) {
       expect(card.title, card.title).toMatch(/2026|2027/)
-      if (card.price !== null) expect(`${card.title} ${card.unit ?? ""}`).toMatch(/2026/)
+      if (card.price !== null)
+        expect(`${card.title} ${card.unit ?? ""}`).toMatch(/2026/)
     }
     expect(tiles["Race days"].value).toBe(
       "Saturday, August 28 and Sunday, August 29, 2027"
@@ -819,12 +879,16 @@ describe("Batch C venue guides", () => {
     // The official park link never carries a trailing slash.
     const landing = [
       ...new Set(
-        [...text.matchAll(/https:\/\/wistatefair\.com\/wsfp\/indycar-landing-page[^"]*/g)].map(
-          match => match[0]
-        )
+        [
+          ...text.matchAll(
+            /https:\/\/wistatefair\.com\/wsfp\/indycar-landing-page[^"]*/g
+          )
+        ].map(match => match[0])
       )
     ]
-    expect(landing).toEqual(["https://wistatefair.com/wsfp/indycar-landing-page"])
+    expect(landing).toEqual([
+      "https://wistatefair.com/wsfp/indycar-landing-page"
+    ])
   })
 
   it("maps the Laguna Seca adult prices as the ticket shop lists them", () => {
@@ -834,16 +898,14 @@ describe("Batch C venue guides", () => {
     const price = (line: string) => priceRange(line.split(" | ")[1]).low
     expect(
       Object.fromEntries(
-        Object.entries(LAGUNA_SECA.LAGUNA_SECA_PASS_PRICES).map(([key, line]) => [
-          key,
-          price(line)
-        ])
+        Object.entries(LAGUNA_SECA.LAGUNA_SECA_PASS_PRICES).map(
+          ([key, line]) => [key, price(line)]
+        )
       )
     ).toEqual({ threeDay: 180, friday: 40, saturday: 95, sunday: 110 })
     expect(
       Object.fromEntries(
-        venue
-          .template!.priceCards.map(card => [card.title, card.price])
+        venue.template!.priceCards.map(card => [card.title, card.price])
       )
     ).toEqual({
       "3-day Grounds and Paddock Pass": 180,
@@ -951,7 +1013,9 @@ describe("Batch C venue guides", () => {
       for (const word of ["Scout", "Grawk", "Writer", "Studio", "Grok"]) {
         expect(text, `${file}: ${word}`).not.toContain(word)
       }
-      expect(text, file).not.toMatch(/\bT3\b|\baudit\b|\/workspace|\bearmarked\b|\bagents?\b/i)
+      expect(text, file).not.toMatch(
+        /\bT3\b|\baudit\b|\/workspace|\bearmarked\b|\bagents?\b/i
+      )
     }
   })
 })
@@ -993,7 +1057,9 @@ describe("IndyCar guide source files", () => {
   it("wire no photograph: no image file or photo host in the venue data", () => {
     for (const slug of BUILT_SLUGS) {
       const text = JSON.stringify(getBuiltIndyCarVenue(slug))
-      expect(text).not.toMatch(/commons\.wikimedia|upload\.wikimedia|\.webp|"src"/)
+      expect(text).not.toMatch(
+        /commons\.wikimedia|upload\.wikimedia|\.webp|"src"/
+      )
     }
   })
 })
@@ -1013,14 +1079,20 @@ describe("IndyCar venue lookups", () => {
       "Other Circuit"
     )
     expect(getBuiltIndyCarVenue("other-circuit", registry)).toBeNull()
-    expect(getBuiltIndyCarVenue(FIXTURE_VENUE.slug, registry)).toBe(FIXTURE_VENUE)
+    expect(getBuiltIndyCarVenue(FIXTURE_VENUE.slug, registry)).toBe(
+      FIXTURE_VENUE
+    )
     expect(getBuiltIndyCarVenue("unknown", registry)).toBeNull()
     expect(getBuiltIndyCarVenue(null, registry)).toBeNull()
   })
 
   it("reads the circuit slug from a hub path", () => {
-    expect(circuitSlugFromHubPath("/circuits/road-america")).toBe("road-america")
-    expect(circuitSlugFromHubPath("/circuits/road-america#indycar")).toBe("road-america")
+    expect(circuitSlugFromHubPath("/circuits/road-america")).toBe(
+      "road-america"
+    )
+    expect(circuitSlugFromHubPath("/circuits/road-america#indycar")).toBe(
+      "road-america"
+    )
     expect(circuitSlugFromHubPath("/races/road-america")).toBeNull()
     expect(circuitSlugFromHubPath(null)).toBeNull()
   })
@@ -1032,12 +1104,21 @@ describe("IndyCar venue lookups", () => {
       circuitHubPath: `/circuits/${FIXTURE_SLUG}`
     }
     expect(getBuiltIndyCarVenueForRace(race, registry)).toBe(FIXTURE_VENUE)
-    expect(getBuiltIndyCarVenueForRace({ ...race, seriesSlug: "f1" }, registry)).toBeNull()
-    expect(getBuiltIndyCarVenueForRace({ ...race, season: 2026 }, registry)).toBeNull()
     expect(
-      getBuiltIndyCarVenueForRace({ ...race, circuitHubPath: "/circuits/other-circuit" }, registry)
+      getBuiltIndyCarVenueForRace({ ...race, seriesSlug: "f1" }, registry)
     ).toBeNull()
-    expect(getBuiltIndyCarVenueForRace({ ...race, circuitHubPath: null }, registry)).toBeNull()
+    expect(
+      getBuiltIndyCarVenueForRace({ ...race, season: 2026 }, registry)
+    ).toBeNull()
+    expect(
+      getBuiltIndyCarVenueForRace(
+        { ...race, circuitHubPath: "/circuits/other-circuit" },
+        registry
+      )
+    ).toBeNull()
+    expect(
+      getBuiltIndyCarVenueForRace({ ...race, circuitHubPath: null }, registry)
+    ).toBeNull()
   })
 
   it("finds every real 2027 IndyCar race at a built batch C venue", () => {
@@ -1089,9 +1170,7 @@ describe("IndyCar venue lookups", () => {
         code?: string | null
         distance?: string | null
       }
-      const raw = JSON.parse(
-        readFileSync(path.join(hubDir, file), "utf8")
-      ) as {
+      const raw = JSON.parse(readFileSync(path.join(hubDir, file), "utf8")) as {
         keyFacts?: { nearestAirports?: HubAirport[] }
         sections?: Array<{
           id: string
@@ -1170,7 +1249,9 @@ describe("IndyCar venue lookups", () => {
           items: [
             {
               publisher: "x",
-              text: [{ text: "x", url: "https://example.com", checkedOn: "May 2027" }]
+              text: [
+                { text: "x", url: "https://example.com", checkedOn: "May 2027" }
+              ]
             }
           ]
         }
@@ -1183,8 +1264,8 @@ describe("IndyCar venue lookups", () => {
     const problems = builtProblems(broken).join("\n")
     expect(problems).toContain("source https://example.com checkedOn")
     expect(problems).toContain("atAGlance.T sourceUrl")
-    expect(builtProblems({ ...FIXTURE_VENUE, racePage: null, circuitGuide: null })).toContain(
-      `${FIXTURE_SLUG}: no guide`
-    )
+    expect(
+      builtProblems({ ...FIXTURE_VENUE, racePage: null, circuitGuide: null })
+    ).toContain(`${FIXTURE_SLUG}: no guide`)
   })
 })

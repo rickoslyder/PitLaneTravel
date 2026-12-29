@@ -1,11 +1,6 @@
 import { onDay, passFor } from "@/lib/ticket-coverage"
 import { publishedTrackLength } from "./track-length"
-import {
-  factText,
-  ledItems,
-  noteParagraphs,
-  tablePrice
-} from "./template-data"
+import { factText, ledItems, noteParagraphs, tablePrice } from "./template-data"
 import type {
   IndyCarCircuitGuide,
   IndyCarLink,
@@ -36,7 +31,8 @@ const LODGING = "https://www.roadamerica.com/lodging-site"
 const CAMPING = "https://www.roadamerica.com/camping"
 const AREA_VISITOR = "https://www.roadamerica.com/area-visitor-information"
 const INDYCAR_EVENT_2027 = "https://www.indycar.com/Schedule/2027/Road-America"
-const RACE_REPORT_2026 = "https://www.indycar.com/news/2026/06/06-21-nics-race-ra"
+const RACE_REPORT_2026 =
+  "https://www.indycar.com/news/2026/06/06-21-nics-race-ra"
 const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
 
 const TRACKFORUM_FIRST_TRIP_2019 =
@@ -143,12 +139,20 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             date: "2027-06-24",
             dateText: "Thursday, June 24",
-            items: [{ text: "Event opens. Gates open 7:00 AM. Programme: Not listed yet." }]
+            items: [
+              {
+                text: "Event opens. Gates open 7:00 AM. Programme: Not listed yet."
+              }
+            ]
           },
           {
             date: "2027-06-25",
             dateText: "Friday, June 25",
-            items: [{ text: "IndyCar race weekend begins. Programme: Not listed yet." }]
+            items: [
+              {
+                text: "IndyCar race weekend begins. Programme: Not listed yet."
+              }
+            ]
           },
           {
             date: "2027-06-26",
@@ -291,7 +295,10 @@ const RACE_PAGE: IndyCarRacePage = {
               lead: "Not allowed:",
               text: "drones, firearms, fireworks, and personal golf carts, ATVs, UTVs and scooters."
             },
-            { lead: "Saving a spot:", text: "items left unattended are removed." },
+            {
+              lead: "Saving a spot:",
+              text: "items left unattended are removed."
+            },
             {
               lead: "Canopies and tents:",
               text: "at least 3 m from the fence, not blocking anyone's view, and not left overnight. Large party tents need prior arrangement."
@@ -349,8 +356,14 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             label: "Fan report · May 2019",
             links: [
-              link("TrackForum", `${TRACKFORUM_FIRST_TRIP_2019}?p=6496549#post6496549`),
-              link("TrackForum", `${TRACKFORUM_FIRST_TRIP_2019}?p=6496565#post6496565`)
+              link(
+                "TrackForum",
+                `${TRACKFORUM_FIRST_TRIP_2019}?p=6496549#post6496549`
+              ),
+              link(
+                "TrackForum",
+                `${TRACKFORUM_FIRST_TRIP_2019}?p=6496565#post6496565`
+              )
             ]
           },
           {
@@ -370,13 +383,19 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             label: "Fan report · May 2019",
             links: [
-              link("TrackForum", `${TRACKFORUM_FIRST_TRIP_2019}?p=6496558#post6496558`)
+              link(
+                "TrackForum",
+                `${TRACKFORUM_FIRST_TRIP_2019}?p=6496558#post6496558`
+              )
             ]
           },
           {
             label: "Fan report · May 2019",
             links: [
-              link("TrackForum", `${TRACKFORUM_FIRST_TRIP_2019}?p=6496725#post6496725`)
+              link(
+                "TrackForum",
+                `${TRACKFORUM_FIRST_TRIP_2019}?p=6496725#post6496725`
+              )
             ]
           },
           {
@@ -392,8 +411,14 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             label: "Fan report · May 2019",
             links: [
-              link("TrackForum", `${TRACKFORUM_FIRST_TRIP_2019}?p=6496549#post6496549`),
-              link("TrackForum", `${TRACKFORUM_FIRST_TRIP_2019}?p=6496725#post6496725`)
+              link(
+                "TrackForum",
+                `${TRACKFORUM_FIRST_TRIP_2019}?p=6496549#post6496549`
+              ),
+              link(
+                "TrackForum",
+                `${TRACKFORUM_FIRST_TRIP_2019}?p=6496725#post6496725`
+              )
             ]
           },
           {
@@ -441,12 +466,18 @@ const RACE_PAGE: IndyCarRacePage = {
               lead: "Podium:",
               text: "David Malukas was second, 0.6241 seconds behind. Will Power was third."
             },
-            { lead: "Pole:", text: "Alex Palou started from pole and finished fifth." },
+            {
+              lead: "Pole:",
+              text: "Alex Palou started from pole and finished fifth."
+            },
             {
               lead: "Fastest lap:",
               text: "Lundgaard, at about 220 km/h (137 mph)."
             },
-            { lead: "Race flow:", text: "six lead changes and 11 caution laps." }
+            {
+              lead: "Race flow:",
+              text: "six lead changes and 11 caution laps."
+            }
           ]
         }
       }
@@ -484,7 +515,8 @@ const RACE_PAGE: IndyCarRacePage = {
     },
     {
       question: "Is parking free?",
-      answer: "General parking is free with an admission ticket. Preferred parking is US$35."
+      answer:
+        "General parking is free with an admission ticket. Preferred parking is US$35."
     },
     { question: "Can I camp?", answer: "Yes. See the circuit guide below." }
   ],
@@ -501,7 +533,10 @@ const RACE_PAGE: IndyCarRacePage = {
           source("FAQ", FAQ)
         ]
       },
-      { publisher: "Road America", text: [source("ticket store", TICKET_STORE)] },
+      {
+        publisher: "Road America",
+        text: [source("ticket store", TICKET_STORE)]
+      },
       {
         publisher: "Road America",
         text: [
@@ -637,8 +672,16 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         table: {
           columns: ["Airport", "Distance", "Drive time"],
           rows: [
-            ["Milwaukee Mitchell International (MKE)", "63 miles (101.7 km)", "About 60 minutes"],
-            ["Appleton International (ATW)", "65 miles (104.8 km)", "About 45 minutes"],
+            [
+              "Milwaukee Mitchell International (MKE)",
+              "63 miles (101.7 km)",
+              "About 60 minutes"
+            ],
+            [
+              "Appleton International (ATW)",
+              "65 miles (104.8 km)",
+              "About 45 minutes"
+            ],
             [
               "Green Bay Austin Straubel International (GRB)",
               "56 miles (89.6 km)",
@@ -744,7 +787,9 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
   whereToSit: {
     key: "where-to-sit",
     title: "Where to sit",
-    blocks: [{ paragraphs: ["Where to sit and ticket prices are on the race page."] }]
+    blocks: [
+      { paragraphs: ["Where to sit and ticket prices are on the race page."] }
+    ]
   },
   faq: [
     {
@@ -763,7 +808,8 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     { question: "When do the gates open?", answer: "At 7:00 AM." },
     {
       question: "Can I camp?",
-      answer: "Yes. There are more than 1,000 sites. Each needs a full-event ticket."
+      answer:
+        "Yes. There are more than 1,000 sites. Each needs a full-event ticket."
     },
     {
       question: "Can I walk the paddock?",
@@ -885,8 +931,11 @@ const TEMPLATE: IndyCarTemplate = {
       covers: passFor("2027-06-24", "2027-06-27"),
       price: tablePrice(RACE_PAGE.tickets, "Full event, Thursday to Sunday"),
       unit: "four days",
-      summary: "An advance price. General admission includes gate admission and general parking.",
-      includes: [{ included: true, text: "16 and under free with a paying adult." }],
+      summary:
+        "An advance price. General admission includes gate admission and general parking.",
+      includes: [
+        { included: true, text: "16 and under free with a paying adult." }
+      ],
       foot: "The store says advance pricing ends June 16, 2027.",
       featured: true
     },
@@ -904,7 +953,9 @@ const TEMPLATE: IndyCarTemplate = {
       price: tablePrice(RACE_PAGE.tickets, "Saturday"),
       unit: "one day",
       summary: "Gate admission and general parking.",
-      includes: [{ included: true, text: "16 and under free with a paying adult." }],
+      includes: [
+        { included: true, text: "16 and under free with a paying adult." }
+      ],
       foot: "Take the free tram on Saturday and Sunday."
     },
     {
@@ -913,8 +964,11 @@ const TEMPLATE: IndyCarTemplate = {
       price: tablePrice(RACE_PAGE.tickets, "Sunday"),
       unit: "race day",
       summary: "Gate admission and general parking.",
-      includes: [{ included: true, text: "16 and under free with a paying adult." }],
-      foot: "Students with ID get US$10 off at the gate. All sales are final."
+      includes: [
+        { included: true, text: "16 and under free with a paying adult." }
+      ],
+      foot: "Students with ID get US$10 off at the gate. All sales are final.",
+      mentions: [{ price: "US$10", reason: "concession" }]
     }
   ],
   sellerCta: "Buy from Road America",
@@ -922,7 +976,11 @@ const TEMPLATE: IndyCarTemplate = {
     pick: "view",
     zones: [
       { id: "turn-5", label: "Turn 5", note: "Where many fans head." },
-      { id: "canada-corner", label: "Canada Corner", note: "Where many fans head." },
+      {
+        id: "canada-corner",
+        label: "Canada Corner",
+        note: "Where many fans head."
+      },
       { id: "the-kink", label: "The Kink", note: "Where many fans head." },
       {
         id: "the-beach",

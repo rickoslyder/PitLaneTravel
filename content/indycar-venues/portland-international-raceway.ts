@@ -203,7 +203,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          '2027 tickets aren\'t on sale yet. The organiser\'s pricing page offers an email sign-up. No date or prices are announced.'
+          "2027 tickets aren't on sale yet. The organiser's pricing page offers an email sign-up. No date or prices are announced."
         ]
       },
       {
@@ -218,9 +218,7 @@ const RACE_PAGE: IndyCarRacePage = {
         table: {
           columns: ["Ticket (2026)", "Price"],
           rows: [
-            cells(
-              "3-day Gold: Grandstand K, Paddock Pass included | US$165"
-            ),
+            cells("3-day Gold: Grandstand K, Paddock Pass included | US$165"),
             cells("3-day Silver: Grandstands C2, C3 and C4 | US$130"),
             cells("3-day Bronze: Grandstands G, H and J | US$90"),
             cells("3-day general admission | US$85"),
@@ -361,37 +359,49 @@ const RACE_PAGE: IndyCarRacePage = {
     cards: [
       {
         title: "Where to sit: the backstretch general-admission area",
-        text:
-          "A fan said of the backstretch general-admission area, \"Hardly anyone chooses that GA location. You can't see much of the track, there is no monitor, and it's out in the blazing sunshine with no nearby concessions or restrooms.\"",
+        text: "A fan said of the backstretch general-admission area, \"Hardly anyone chooses that GA location. You can't see much of the track, there is no monitor, and it's out in the blazing sunshine with no nearby concessions or restrooms.\"",
         reports: [
           {
             label: "A fan on TrackForum, 2025",
-            links: [link("TrackForum", "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7357253-positive-news-about-portland-gp-attendance-numbers?p=7357357#post7357357")]
+            links: [
+              link(
+                "TrackForum",
+                "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7357253-positive-news-about-portland-gp-attendance-numbers?p=7357357#post7357357"
+              )
+            ]
           }
         ]
       },
       {
         title: "Where to sit: the chicane",
-        text:
-          "A long-time fan at the 2025 race said, \"The chicane is pretty popular and there's a tv screen across from us so we don't miss anything.\"",
+        text: "A long-time fan at the 2025 race said, \"The chicane is pretty popular and there's a tv screen across from us so we don't miss anything.\"",
         reports: [
           {
             label: "A fan on Racing Forums, August 2025",
-            links: [link("Racing Forums", "https://racing-forums.com/threads/2025-grand-prix-of-portland.77615/page-2")]
+            links: [
+              link(
+                "Racing Forums",
+                "https://racing-forums.com/threads/2025-grand-prix-of-portland.77615/page-2"
+              )
+            ]
           }
         ]
       },
       {
         title: "Paddock",
-        text:
-          "A first-timer at the 2024 race said, \"The access in the paddock was unreal. Getting so close to the cars and drivers.\"",
+        text: 'A first-timer at the 2024 race said, "The access in the paddock was unreal. Getting so close to the cars and drivers."',
         reports: [
           {
             label: "A fan on Reddit, approx. late August 2024",
-            links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1f28h2f/my_first_indycar_event/")]
+            links: [
+              link(
+                "r/INDYCAR",
+                "https://www.reddit.com/r/INDYCAR/comments/1f28h2f/my_first_indycar_event/"
+              )
+            ]
           }
         ]
-      },
+      }
     ],
     footer:
       "Based on reports from 3 fans on TrackForum, Racing Forums and Reddit, approx. August 2024 to August 2025. Last checked December 13, 2026."
@@ -466,7 +476,8 @@ const RACE_PAGE: IndyCarRacePage = {
     },
     {
       question: "Can I camp?",
-      answer: "Camping is only in the RV Club. 2026 prices were US$1,300 or US$1,100."
+      answer:
+        "Camping is only in the RV Club. 2026 prices were US$1,300 or US$1,100."
     }
   ],
   sources: {
@@ -508,19 +519,13 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         publisher: "IndyCar",
         text: [
-          source(
-            "2026 Portland tickets, April 16, 2026",
-            INDYCAR_TICKETS_2026
-          )
+          source("2026 Portland tickets, April 16, 2026", INDYCAR_TICKETS_2026)
         ]
       },
       {
         publisher: "IndyCar",
         text: [
-          source(
-            "Palou wins at Portland, August 9, 2026",
-            INDYCAR_RACE_2026
-          )
+          source("Palou wins at Portland, August 9, 2026", INDYCAR_RACE_2026)
         ]
       }
     ]
@@ -593,7 +598,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
               text: "the Shelton Chicane is at the end of the front straight."
             },
             { lead: "Turn 7:", text: "a hard-braking right-hander." },
-            { lead: "History:", text: "in 1997, Blundell won by 0.027 seconds." },
+            {
+              lead: "History:",
+              text: "in 1997, Blundell won by 0.027 seconds."
+            },
             {
               lead: "Race distance:",
               text: "not announced for 2027. In 2026 it was 110 laps."
@@ -651,7 +659,9 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           ]
         }
       },
-      { paragraphs: ["Distances by road are map figures, not official figures."] }
+      {
+        paragraphs: ["Distances by road are map figures, not official figures."]
+      }
     ]
   },
   gettingAround: {
@@ -715,9 +725,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
   whereToSit: {
     key: "where-to-sit",
     title: "Where to sit",
-    blocks: [
-      { paragraphs: ["Seats and prices are on the race page above."] }
-    ]
+    blocks: [{ paragraphs: ["Seats and prices are on the race page above."] }]
   },
   faq: [
     {
@@ -865,7 +873,7 @@ const TEMPLATE: IndyCarTemplate = {
       price: null,
       blankReason: "not_on_sale",
       summary:
-        '2027 tickets are not on sale yet. The organiser\'s pricing page offers an email sign-up. No date or prices are announced.',
+        "2027 tickets are not on sale yet. The organiser's pricing page offers an email sign-up. No date or prices are announced.",
       includes: []
     }
   ],
@@ -896,7 +904,11 @@ const TEMPLATE: IndyCarTemplate = {
       distanceKm: 3.2,
       note: "The organiser's travel page names an official hotel partner here, the Holiday Inn Portland-Columbia Riverfront, about 2 miles (3 km) from the track."
     },
-    { name: "Downtown Portland", distanceKm: null, note: "About 25 minutes by MAX." }
+    {
+      name: "Downtown Portland",
+      distanceKm: null,
+      note: "About 25 minutes by MAX."
+    }
   ],
   travelModes: [
     travelMode(CIRCUIT_GUIDE.gettingThere, "car", "By road"),
