@@ -28,7 +28,8 @@ import type {
 
 const CHECKED_ON = "2026-12-07"
 
-const ims = (path: string) => `https://www.indianapolismotorspeedway.com${path}`
+const ims = (path: string) =>
+  `https://www.indianapolismotorspeedway.com${path}`
 
 const EVENT_HOME = ims("/events/grandprix")
 const TICKET_PRICES = ims("/events/grandprix/buy-tickets/ticket-prices")
@@ -89,18 +90,17 @@ const reddit = (url: string) => link("r/INDYCAR", url)
 const cells = (row: string) => row.split(" | ")
 
 /** The race title as the race page shows it. */
-export const IMS_ROAD_COURSE_2027_DISPLAY_TITLE =
-  "Indianapolis road course 2027"
+export const IMS_ROAD_COURSE_2027_DISPLAY_TITLE = "Indianapolis road course 2027"
 
 /** The Indianapolis Motor Speedway circuit guide, for the facts it holds. */
-export const IMS_CIRCUIT_GUIDE_PATH =
-  "/circuits/indianapolis-motor-speedway#indycar"
+export const IMS_CIRCUIT_GUIDE_PATH = "/circuits/indianapolis-motor-speedway#indycar"
 /** Its fan reports on the road-course weekend. */
 export const IMS_CIRCUIT_FAN_REPORTS_PATH =
   "/circuits/indianapolis-motor-speedway#indycar-fans-say"
 
 /** Cooler size line, as the speedway's gate rules give it. */
-export const IMS_ROAD_COURSE_COOLER_TEXT = "46 × 38 × 38 cm (18 × 15 × 15 in)"
+export const IMS_ROAD_COURSE_COOLER_TEXT =
+  "46 × 38 × 38 cm (18 × 15 × 15 in)"
 
 const FRIDAY_PROGRAMME =
   "Practice and qualifying. A full-field autograph session is named on the Friday page. Time: Not listed yet."
@@ -563,18 +563,12 @@ const RACE_PAGE: IndyCarRacePage = {
               text: "Graham Rahal was third, Josef Newgarden fourth and Alex Palou fifth."
             },
             { lead: "Pole:", text: "Palou took the pole award." },
-            {
-              lead: "Laps led:",
-              text: "Malukas led 27 laps and Lundgaard 23."
-            },
+            { lead: "Laps led:", text: "Malukas led 27 laps and Lundgaard 23." },
             {
               lead: "Cautions:",
               text: "three full-course cautions, including a chain reaction at the start in Turns 1 and 2."
             },
-            {
-              lead: "Context:",
-              text: "Palou had won the previous three races here."
-            }
+            { lead: "Context:", text: "Palou had won the previous three races here." }
           ]
         }
       }
@@ -583,8 +577,7 @@ const RACE_PAGE: IndyCarRacePage = {
   faq: [
     {
       question: "When is the Indianapolis road-course race?",
-      answer:
-        "The weekend is May 14–15, 2027. Race day is Saturday, May 15, 2027."
+      answer: "The weekend is May 14–15, 2027. Race day is Saturday, May 15, 2027."
     },
     {
       question: "What time does the race start?",
@@ -642,7 +635,10 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         publisher: "Indianapolis Motor Speedway",
         text: [
-          source("2027 tickets on sale, October 28, 2026", ON_SALE_RELEASE)
+          source(
+            "2027 tickets on sale, October 28, 2026",
+            ON_SALE_RELEASE
+          )
         ]
       },
       {
@@ -799,10 +795,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
               lead: "Road closures:",
               text: "the speedway lists closures between 16th Street and Olin Avenue from about 3:00 PM, and no northbound Polco Street from 10th Street. The page still shows 2026 information."
             },
-            {
-              lead: "Rideshare and taxi:",
-              text: "drop-off and pick-up at Lot 3P."
-            },
+            { lead: "Rideshare and taxi:", text: "drop-off and pick-up at Lot 3P." },
             {
               lead: "Bikes:",
               text: "bike parking outside Gates 1, 6 and 9. Bicycles aren't allowed inside the gates."
@@ -922,9 +915,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
   whereToSit: {
     key: "where-to-sit",
     title: "Where to sit",
-    blocks: [
-      { paragraphs: ["Where to sit and ticket prices are on the race page."] }
-    ]
+    blocks: [{ paragraphs: ["Where to sit and ticket prices are on the race page."] }]
   },
   faq: [
     {
@@ -1064,8 +1055,7 @@ const TEMPLATE: IndyCarTemplate = {
       price: tablePrice(RACE_PAGE.tickets, "Friday general admission"),
       from: true,
       unit: "one day, Friday",
-      summary:
-        "The road-course viewing mounds, plus first-come access to select grandstands.",
+      summary: "The road-course viewing mounds, plus first-come access to select grandstands.",
       includes: [{ included: true, text: FRIDAY_PROGRAMME }],
       foot: "In 2026, Friday tickets weren't valid on Saturday. For 2027: Not listed yet."
     },

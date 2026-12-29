@@ -18,9 +18,7 @@ import type {
 export function plainText(text: IndyCarText): string {
   return typeof text === "string"
     ? text
-    : text
-        .map(segment => (typeof segment === "string" ? segment : segment.text))
-        .join("")
+    : text.map(segment => (typeof segment === "string" ? segment : segment.text)).join("")
 }
 
 export function factText(table: IndyCarAtAGlance, label: string): string {
@@ -102,9 +100,7 @@ export function tablePrice(
 /** A paragraph that is only a bold label. */
 function isLabel(paragraph: IndyCarParagraph): boolean {
   return (
-    typeof paragraph !== "string" &&
-    !Array.isArray(paragraph) &&
-    paragraph.text === ""
+    typeof paragraph !== "string" && !Array.isArray(paragraph) && paragraph.text === ""
   )
 }
 
@@ -119,9 +115,7 @@ export function noteParagraphs(
   const first = section.blocks[0]
   const lead =
     skipLead && first && "paragraphs" in first ? first.paragraphs.length : 0
-  return paragraphsOf(section)
-    .slice(lead)
-    .filter(paragraph => !isLabel(paragraph))
+  return paragraphsOf(section).slice(lead).filter(paragraph => !isLabel(paragraph))
 }
 
 /** The lowest and highest figure of a price as written, such as "US$86–112". */

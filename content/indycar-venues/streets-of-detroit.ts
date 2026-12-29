@@ -31,8 +31,7 @@ const HOME = "https://www.detroitgp.com/"
 const TICKETS = "https://www.detroitgp.com/buy-tickets/tickets"
 const GENERAL_FAQS = "https://www.detroitgp.com/buy-tickets/general-faqs"
 const FUTURE_SCHEDULE = "https://www.detroitgp.com/event-info/future-schedule"
-const PRICE_CHART =
-  "https://www.detroitgp.com/-/media/DETROIT/pdf/2027/27pricechart2.pdf"
+const PRICE_CHART = "https://www.detroitgp.com/-/media/DETROIT/pdf/2027/27pricechart2.pdf"
 const VISITOR_INFORMATION =
   "https://www.detroitgp.com/plan-your-visit/visitor-information"
 const GATE_RESTRICTIONS =
@@ -257,9 +256,7 @@ const RACE_PAGE: IndyCarRacePage = {
             "Three days"
           ],
           rows: [
-            cells(
-              "3A rows 1–14, 3B rows 1–21 | US$65 | US$130 | US$140 | US$250 | US$285"
-            ),
+            cells("3A rows 1–14, 3B rows 1–21 | US$65 | US$130 | US$140 | US$250 | US$285"),
             cells(
               "3A rows 15–18, 3B rows 22–27 | US$55 | US$110 | US$120 | US$210 | US$235"
             ),
@@ -272,12 +269,8 @@ const RACE_PAGE: IndyCarRacePage = {
             cells(
               "3D rows 1–11, 4 and 8 rows 1–14 | US$60 | US$110 | US$120 | US$210 | US$240"
             ),
-            cells(
-              "4 and 8 rows 15–18 | US$50 | US$90 | US$100 | US$170 | US$205"
-            ),
-            cells(
-              "4 and 8 rows 19–21 | US$45 | US$80 | US$90 | US$150 | US$180"
-            ),
+            cells("4 and 8 rows 15–18 | US$50 | US$90 | US$100 | US$170 | US$205"),
+            cells("4 and 8 rows 19–21 | US$45 | US$80 | US$90 | US$150 | US$180"),
             cells(
               "8 accessible seating and front-row chairs | US$50 | US$90 | US$100 | US$170 | US$205"
             )
@@ -294,12 +287,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         table: {
-          columns: [
-            "Grandstand and rows",
-            "Saturday",
-            "Sunday",
-            "Two days, Sat–Sun"
-          ],
+          columns: ["Grandstand and rows", "Saturday", "Sunday", "Two days, Sat–Sun"],
           rows: [
             cells(
               "9 (Sections A and B) and 1, rows 1–14 | US$75 | US$85 | US$140"
@@ -316,9 +304,7 @@ const RACE_PAGE: IndyCarRacePage = {
             cells("9 (Sections C to E), rows 1–14 | US$80 | US$90 | US$150"),
             cells("9 (Sections C to E), rows 15–18 | US$70 | US$80 | US$130"),
             cells("9 (Sections C to E), rows 19–21 | US$90 | US$100 | US$170"),
-            cells(
-              "9 (Sections C to E), front-row chairs | US$90 | US$100 | US$170"
-            )
+            cells("9 (Sections C to E), front-row chairs | US$90 | US$100 | US$170")
           ]
         }
       },
@@ -497,9 +483,7 @@ const RACE_PAGE: IndyCarRacePage = {
           },
           {
             label: "Fan report · May 2024",
-            links: [
-              link("TrackForum", `${TRACKFORUM_2024}?p=7190774#post7190774`)
-            ]
+            links: [link("TrackForum", `${TRACKFORUM_2024}?p=7190774#post7190774`)]
           }
         ]
       },
@@ -509,9 +493,7 @@ const RACE_PAGE: IndyCarRacePage = {
         reports: [
           {
             label: "Fan report · May 2024",
-            links: [
-              link("TrackForum", `${TRACKFORUM_2024}?p=7190763#post7190763`)
-            ]
+            links: [link("TrackForum", `${TRACKFORUM_2024}?p=7190763#post7190763`)]
           }
         ]
       },
@@ -593,8 +575,7 @@ const RACE_PAGE: IndyCarRacePage = {
   faq: [
     {
       question: "When is the Detroit Grand Prix?",
-      answer:
-        "The weekend is June 4–6, 2027. The IndyCar race is on Sunday, June 6."
+      answer: "The weekend is June 4–6, 2027. The IndyCar race is on Sunday, June 6."
     },
     {
       question: "What time does the race start?",
@@ -783,9 +764,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           ]
         }
       },
-      {
-        paragraphs: ["Distances by road are map figures, not official figures."]
-      }
+      { paragraphs: ["Distances by road are map figures, not official figures."] }
     ]
   },
   gettingAround: {
@@ -894,9 +873,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
   whereToSit: {
     key: "where-to-sit",
     title: "Where to sit",
-    blocks: [
-      { paragraphs: ["Where to sit and ticket prices are on the race page."] }
-    ]
+    blocks: [{ paragraphs: ["Where to sit and ticket prices are on the race page."] }]
   },
   faq: [
     {
@@ -1139,11 +1116,7 @@ const TEMPLATE: IndyCarTemplate = {
       distanceKm: 1.5,
       note: "The circuit is here. About 1 minute by car, by the map figure."
     },
-    {
-      name: "Midtown and New Center",
-      distanceKm: 5.5,
-      note: "About 8 minutes by car."
-    }
+    { name: "Midtown and New Center", distanceKm: 5.5, note: "About 8 minutes by car." }
   ],
   travelModes: [
     {
