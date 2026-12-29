@@ -17,6 +17,7 @@ import {
   presentedClerkCredentials,
   shouldSkipClerkHandshake
 } from "@/lib/clerk-public-document"
+import { isBlockedPreviewCrawler } from "@/lib/preview-crawler-block"
 import { withCountryCookie } from "@/lib/units/country-cookie"
 
 // Routes that require an authenticated session. Server actions and route handlers
@@ -149,6 +150,9 @@ function route(req: NextRequest, event: NextFetchEvent) {
 }
 
 export default function middleware(req: NextRequest, event: NextFetchEvent) {
+  if (isBlockedPreviewCrawler(req.headers.get("user-agent"))) {
+    return new NextResponse("Forbidden", { status: 403 })
+  }
   const result = route(req, event)
   return result instanceof Promise
     ? result.then(res => withCountryCookie(req, res))
