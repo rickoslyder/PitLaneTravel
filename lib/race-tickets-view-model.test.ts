@@ -765,6 +765,9 @@ describe("adult fares set the headline price", () => {
     const austria = RACE_TICKET_STATUS["austrian-grand-prix-2027-f1-2027"]
     const lines = austria?.prices?.lines ?? []
     expect(lines.map(line => line.label)).toEqual([
+      "T10 grandstand, adult, 3 days",
+      "T10 grandstand, reduced (disability badge), 3 days",
+      "T10 grandstand, child under 15, 3 days",
       "T3 grandstand, adult, 3 days",
       "T3 grandstand, reduced (disability badge), 3 days",
       "T3 grandstand, child under 15, 3 days"
@@ -788,8 +791,8 @@ describe("adult fares set the headline price", () => {
     const featured = products.find(
       product => product.id === tickets.featuredProductId
     )
-    expect(featured?.name).toBe("T3 grandstand, adult, 3 days")
-    expect(featured?.priceText).toBe("€660")
+    expect(featured?.name).toBe("T10 grandstand, adult, 3 days")
+    expect(featured?.priceText).toBe("€520")
     expect(products.map(product => product.name)).toEqual(
       expect.arrayContaining([
         "T3 grandstand, reduced (disability badge), 3 days",
@@ -799,7 +802,7 @@ describe("adult fares set the headline price", () => {
     expect(products.filter(product => product.featured)).toHaveLength(1)
 
     const cost = costText(tickets)
-    expect(cost).toContain("T3 grandstand: €1,320 for two.")
+    expect(cost).toContain("T10 grandstand: €1,040 for two.")
     // Child €42 × 2 and reduced €330 × 2 must not set Cost for two.
     expect(cost).not.toContain("€84")
     expect(cost).not.toContain("€660")
@@ -849,6 +852,58 @@ describe("adult fares set the headline price", () => {
       expect(costText(tickets)).toContain(`${forTwo} for two`)
     }
   )
+
+  it("counts the Rocher general admission lines for Monaco 2027: From €240, the Sunday Rocher pass featured", () => {
+    // Sunday, June 6, 2027. The F1 store lists Rocher general admission again
+    // (€60 / €120 / €240): the cheapest race-day admission, below every grandstand.
+    const checked = RACE_TICKET_STATUS["monaco-grand-prix-2027-f1-2027"]
+    expect(checked).toBeDefined()
+    const lines = checked!.prices?.lines ?? []
+    expect(lines.map(line => line.label).slice(0, 3)).toEqual([
+      "Rocher general admission, Friday",
+      "Rocher general admission, Saturday",
+      "Rocher general admission, Sunday"
+    ])
+
+    const tickets = raceTicketsForRace({
+      race: {
+        slug: "monaco-grand-prix-2027-f1-2027",
+        name: "Monaco Grand Prix",
+        date: "2027-06-06T13:00:00.000Z",
+        weekend_start: "2027-06-04T08:00:00.000Z",
+        weekend_end: "2027-06-06T16:00:00.000Z"
+      },
+      rows: [],
+      checked,
+      storeOffer: null,
+      finished: false
+    })
+    const products = tickets.sellers.flatMap(seller => seller.products)
+    expect(products.length).toBe(lines.length)
+    expect(
+      products.find(
+        product => product.name === "Rocher general admission, Friday"
+      )?.admitsRaceDay
+    ).toBe(false)
+    expect(
+      products.find(
+        product => product.name === "Rocher general admission, Sunday"
+      )?.admitsRaceDay
+    ).toBe(true)
+    expect(tickets.from?.text).toBe("€240")
+    expect(costText(tickets)).toContain("€480 for two")
+    const featured = products.find(
+      product => product.id === tickets.featuredProductId
+    )
+    expect(featured?.name).toBe("Rocher general admission, Sunday")
+    expect(products.filter(product => product.featured)).toHaveLength(1)
+    // The hero's two strings, as the Monaco page printed €960 before the lines.
+    expect(tickets.state).toBe("buy_now")
+    expect(heroTicketLine(tickets)).toEqual({
+      long: "Tickets on sale · race-day entry from €240",
+      short: "On sale · entry from €240"
+    })
+  })
 
   it("keeps child and reduced lines in the product list, but never features them", () => {
     const { tickets, name } = featuredName([
@@ -925,8 +980,8 @@ describe("adult fares set the headline price", () => {
       finished: false
     })
     expect(tickets.from).toMatchObject({
-      text: "€660",
-      amount: 660,
+      text: "€520",
+      amount: 520,
       currency: "€"
     })
   })

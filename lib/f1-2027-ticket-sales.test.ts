@@ -63,7 +63,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(guide!.body).not.toContain("buying-f1-tickets-safely")
     expect(guide!.body).toContain("Our only affiliate link here is to Airalo")
     expect(guide!.body).toContain("https://airalo.pxf.io/PzEM6e")
-    expect(guide!.updatedAt).toBe("2026-12-26")
+    expect(guide!.updatedAt).toBe("2026-12-29")
 
     const buckets = {
       Confirmed: 0,
@@ -281,8 +281,8 @@ describe("2027 F1 ticket on-sale guide", () => {
   it("says which F1 store passes are sold out for seven races read ticket type by ticket type", () => {
     const headlines: Record<string, string[]> = {
       "monaco-grand-prix-2027-f1-2027": [
-        "sold out except Grandstand T Low",
-        "from US$304.15"
+        "no Monaco 3-day passes are listed",
+        "from €285"
       ],
       "british-grand-prix-2027-f1-2027": [
         "9 of 16 3-day grandstand products are sold out",
@@ -290,8 +290,8 @@ describe("2027 F1 ticket on-sale guide", () => {
       ],
       "austrian-grand-prix-2027-f1-2027": [
         "Tickets selling fast",
-        "only the three T3 grandstand 3-day passes are left",
-        "51 of 54 products are sold out"
+        "six 3-day grandstand passes are on sale, in T10 from €520",
+        "48 of 54 products are sold out"
       ],
       "belgian-grand-prix-2027-f1-2027": ["30 of 34 ticket types", "€170"],
       "hungarian-grand-prix-2027-f1-2027": [
@@ -308,18 +308,19 @@ describe("2027 F1 ticket on-sale guide", () => {
     for (const [slug, parts] of Object.entries(headlines)) {
       const entry = RACE_TICKET_STATUS[slug]
       expect(entry.status, slug).toBe("on_sale")
-      const austria = slug === "austrian-grand-prix-2027-f1-2027"
       const dec25 =
         slug === "hungarian-grand-prix-2027-f1-2027" ||
         slug === "belgian-grand-prix-2027-f1-2027"
-      const dec26 =
-        slug === "british-grand-prix-2027-f1-2027" ||
-        slug === "italian-grand-prix-2027-f1-2027"
+      const dec26 = slug === "italian-grand-prix-2027-f1-2027"
+      const dec29 =
+        slug === "monaco-grand-prix-2027-f1-2027" ||
+        slug === "austrian-grand-prix-2027-f1-2027" ||
+        slug === "british-grand-prix-2027-f1-2027"
       expect(entry.checkedOn, slug).toBe(
-        dec26
-          ? "2026-12-26"
-          : austria
-            ? "2026-12-24"
+        dec29
+          ? "2026-12-29"
+          : dec26
+            ? "2026-12-26"
             : dec25
               ? "2026-12-25"
               : "2026-12-17"
@@ -333,11 +334,10 @@ describe("2027 F1 ticket on-sale guide", () => {
     }
 
     const rows: Record<string, string> = {
-      Monaco:
-        "every 3-day pass is sold out except Grandstand T Low (US$1,910.27)",
+      Monaco: "no Monaco 3-day passes are listed",
       Britain:
         "9 of 16 3-day grandstand products are sold out, including Abbey A",
-      Austria: "only the three T3 grandstand 3-day passes are left",
+      Austria: "six 3-day grandstand passes are on sale: T10 adult €520",
       Belgium: "The other 30 ticket types are on sale, from €170",
       Hungary: "17 of 19 3-day products are sold out",
       Italy: "11 of 18 3-day grandstands are sold out",
@@ -346,20 +346,21 @@ describe("2027 F1 ticket on-sale guide", () => {
     }
     for (const [race, part] of Object.entries(rows)) {
       const row = f1TicketSales2027.find(r => r.race.startsWith(race))!
-      const austria = race === "Austria"
       const dec25 = race === "Hungary" || race === "Belgium"
-      const dec26 = race === "Britain" || race === "Italy"
-      const storeCheck = dec26
-        ? "December 26"
-        : austria
-          ? "December 24"
+      const dec26 = race === "Italy"
+      const dec29 =
+        race === "Monaco" || race === "Austria" || race === "Britain"
+      const storeCheck = dec29
+        ? "December 29"
+        : dec26
+          ? "December 26"
           : dec25
             ? "December 25"
             : "December 17"
-      const sourceDate = dec26
-        ? "Dec 26"
-        : austria
-          ? "Dec 24"
+      const sourceDate = dec29
+        ? "Dec 29"
+        : dec26
+          ? "Dec 26"
           : dec25
             ? "Dec 25"
             : "Dec 17"
