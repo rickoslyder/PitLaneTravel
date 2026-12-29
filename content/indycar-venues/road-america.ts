@@ -1,3 +1,4 @@
+import { onDay, passFor } from "@/lib/ticket-coverage"
 import { publishedTrackLength } from "./track-length"
 import {
   factText,
@@ -881,6 +882,7 @@ const TEMPLATE: IndyCarTemplate = {
   priceCards: [
     {
       title: "Full event, Thursday to Sunday",
+      covers: passFor("2027-06-24", "2027-06-27"),
       price: tablePrice(RACE_PAGE.tickets, "Full event, Thursday to Sunday"),
       unit: "four days",
       summary: "An advance price. General admission includes gate admission and general parking.",
@@ -890,6 +892,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Friday general admission",
+      covers: onDay("2027-06-25"),
       price: tablePrice(RACE_PAGE.tickets, "Friday"),
       unit: "one day",
       summary: "Gate admission and general parking.",
@@ -897,6 +900,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Saturday general admission",
+      covers: onDay("2027-06-26"),
       price: tablePrice(RACE_PAGE.tickets, "Saturday"),
       unit: "one day",
       summary: "Gate admission and general parking.",
@@ -905,11 +909,13 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Sunday general admission",
+      covers: onDay("2027-06-27"),
       price: tablePrice(RACE_PAGE.tickets, "Sunday"),
       unit: "race day",
       summary: "Gate admission and general parking.",
       includes: [{ included: true, text: "16 and under free with a paying adult." }],
-      foot: "Students with ID get US$10 off at the gate. All sales are final."
+      foot: "Students with ID get US$10 off at the gate. All sales are final.",
+      mentions: [{ price: "US$10", reason: "concession" }]
     }
   ],
   sellerCta: "Buy from Road America",

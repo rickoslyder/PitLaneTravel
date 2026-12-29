@@ -1,3 +1,4 @@
+import { onDay, passFor, unknownCoverage } from "@/lib/ticket-coverage"
 import {
   factText,
   ledItems,
@@ -824,6 +825,7 @@ const TEMPLATE: IndyCarTemplate = {
   priceCards: [
     {
       title: "General admission, Friday or Saturday",
+      covers: unknownCoverage,
       price: LOWEST_PRICE,
       from: true,
       unit: "advance price",
@@ -834,6 +836,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "General admission, Sunday",
+      covers: onDay("2027-07-04"),
       price: tablePrice(RACE_PAGE.tickets, "General admission, Sunday"),
       unit: "advance price",
       summary: "Reserved on Sunday.",
@@ -842,6 +845,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Grandstand, Sunday",
+      covers: onDay("2027-07-04"),
       price: tablePrice(RACE_PAGE.tickets, "Grandstand, Sunday"),
       unit: "advance price",
       summary: GRANDSTAND_SUMMARY,
@@ -850,6 +854,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Grandstand, weekend",
+      covers: passFor("2027-07-02", "2027-07-04"),
       price: tablePrice(RACE_PAGE.tickets, "Grandstand, weekend"),
       unit: "advance price",
       summary: GRANDSTAND_SUMMARY,

@@ -1,3 +1,4 @@
+import { onDay } from "@/lib/ticket-coverage"
 import { publishedTrackLength } from "./track-length"
 import {
   factText,
@@ -1012,6 +1013,7 @@ const TEMPLATE: IndyCarTemplate = {
   priceCards: [
     {
       title: "Reserved grandstand seat",
+      covers: onDay("2027-06-04"),
       price: priceRange(factText(RACE_PAGE.atAGlance, "Tickets")).low,
       from: true,
       unit: "Friday",
@@ -1028,6 +1030,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Rooftop viewing",
+      covers: onDay("2027-06-04"),
       price: priceRange(plainText(ROOFTOP_VIEWING.text)).low,
       from: true,
       unit: "Friday",
@@ -1046,6 +1049,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Franklin Garage",
+      covers: onDay("2027-06-04"),
       price: priceRange(plainText(FRANKLIN_PARKING.text)).low,
       from: true,
       unit: "Friday",
@@ -1055,6 +1059,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Franklin tailgating",
+      covers: onDay("2027-06-05"),
       price: tablePrice(
         RACE_PAGE.tickets,
         "Franklin tailgating (parking and four rooftop tickets)",

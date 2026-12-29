@@ -1,3 +1,4 @@
+import { onDay, passFor } from "@/lib/ticket-coverage"
 import { factText, paragraphsOf, priceRange, travelMode } from "./template-data"
 import type {
   IndyCarCircuitGuide,
@@ -950,6 +951,7 @@ const TEMPLATE: IndyCarTemplate = {
   priceCards: [
     {
       title: "General admission, three-day weekend",
+      covers: passFor("2027-03-19", "2027-03-21"),
       price: 150,
       from: true,
       unit: "three days",
@@ -963,14 +965,20 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "General admission, Sunday",
+      covers: onDay("2027-03-21"),
       price: 100,
       from: true,
       unit: "Sunday",
       includes: [],
-      foot: "Friday US$20. Saturday US$55."
+      foot: "Friday US$20. Saturday US$55.",
+      mentions: [
+        { price: "US$20", reason: "not_race_day" },
+        { price: "US$55", reason: "not_race_day" }
+      ]
     },
     {
       title: "Reserved seat, three-day weekend",
+      covers: passFor("2027-03-19", "2027-03-21"),
       price: 190,
       from: true,
       unit: "three days",
@@ -980,11 +988,16 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Reserved seat, Sunday",
+      covers: onDay("2027-03-21"),
       price: 135,
       from: true,
       unit: "Sunday",
       includes: [],
-      foot: "Friday US$25. Saturday US$60."
+      foot: "Friday US$25. Saturday US$60.",
+      mentions: [
+        { price: "US$25", reason: "not_race_day" },
+        { price: "US$60", reason: "not_race_day" }
+      ]
     }
   ],
   sellerCta: "Buy from the organiser",

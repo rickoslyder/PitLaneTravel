@@ -1,3 +1,4 @@
+import { unknownCoverage } from "@/lib/ticket-coverage"
 import { factText, paragraphsOf, priceRange, travelMode } from "./template-data"
 import type {
   IndyCarCircuitGuide,
@@ -943,6 +944,7 @@ const TEMPLATE: IndyCarTemplate = {
   priceCards: [
     {
       title: "2027 tickets",
+      covers: unknownCoverage,
       price: null,
       blankReason: "not_on_sale",
       summary:
@@ -951,6 +953,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Friday (2026 price)",
+      covers: unknownCoverage,
       price: priceOf(MILWAUKEE_2026_PRICE_LINES.friday),
       from: true,
       unit: "2026 price",
@@ -960,6 +963,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Garage pass (2026 prices)",
+      covers: unknownCoverage,
       price: priceOf(MILWAUKEE_2026_PRICE_LINES.garagePassFriday),
       from: true,
       unit: "2026 prices",

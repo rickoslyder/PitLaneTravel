@@ -1,3 +1,4 @@
+import { onDay } from "@/lib/ticket-coverage"
 import { formatDistanceKm } from "@/lib/format-distance"
 import { factText, paragraphsOf, priceRange, travelMode } from "./template-data"
 import type {
@@ -1389,6 +1390,7 @@ const TEMPLATE: IndyCarTemplate = {
   priceCards: [
     {
       title: "General admission, Race Day",
+      covers: onDay("2027-05-30"),
       price: 55,
       summary: "Infield mounds only, first come, first served.",
       includes: [
@@ -1406,6 +1408,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Reserved seat, Race Day",
+      covers: onDay("2027-05-30"),
       price: 86,
       from: true,
       summary: "Reserved seats come with a guaranteed seat.",
@@ -1424,6 +1427,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       title: "Snake Pit wristband",
+      covers: onDay("2027-05-30"),
       price: 50,
       summary: "Wristband, 18 and over.",
       includes: [{ included: false, text: "Not valid for gate admission." }],
