@@ -20,7 +20,7 @@ const AUSTRALIAN_GP_2027_PRICES: RaceTicketPrices = {
 
 const MONACO_GP_2027_PRICES: RaceTicketPrices = {
   headline:
-    "On the F1 store no Monaco 3-day passes are listed, and the Automobile Club de Monaco ticketing site says no more 3-day or 2-day packages are available; single-day seats are on sale in 11 grandstands, from €285 for a Friday seat in Grandstand T Low",
+    "On the F1 store no Monaco 3-day passes are listed, and the Automobile Club de Monaco ticketing site says no more 3-day or 2-day packages are available; Rocher general admission is €240 for race day (Sunday June 6), and single-day seats are on sale in 11 grandstands, from €285 for a Friday seat in Grandstand T Low",
   lines: [
     {
       label: "Rocher general admission, Friday",
@@ -141,7 +141,7 @@ const AUSTRIAN_GP_2027_PRICES: RaceTicketPrices = {
 
 const BELGIAN_GP_2027_PRICES: RaceTicketPrices = {
   headline:
-    "On the F1 store 30 of 34 ticket types are on sale, from €170 for Bronze general admission on Friday and Saturday",
+    "On the F1 store 30 of 34 ticket types are on sale; Bronze general admission is €215 for race day (Sunday), €170 for Friday and Saturday or €245 for the three days",
   lines: [
     {
       label: "Bronze general admission, Friday and Saturday",
