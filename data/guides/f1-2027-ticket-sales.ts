@@ -59,10 +59,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Monaco (Jun 4–6, sprint)",
-    "onSaleDate": "ACM members Thu, Sep 17, 2026. General public Thu, Oct 1, 2026. On the F1 store (checked December 17, 2026) every 3-day pass is sold out except Grandstand T Low (US$1,910.27), and so is general admission; single-day seats remain in 7 grandstands, from US$304.15",
+    "onSaleDate": "ACM members Thu, Sep 17, 2026. General public Thu, Oct 1, 2026. On the F1 store (checked December 29, 2026) no Monaco 3-day passes are listed, and the Automobile Club de Monaco ticketing site says no more 3-day or 2-day packages are available; single-day seats are on sale in 11 grandstands, from €285 for a Friday seat in Grandstand T Low, and Rocher general admission is on sale again, from €60 on Friday",
     "seller": "Automobile Club de Monaco (website, app, 44 rue Grimaldi)",
     "status": "**Confirmed**",
-    "source": "[monaco-grandprix.com](https://monaco-grandprix.com/en/edition/formula-1-grand-prix-de-monaco-2027/event/presentation/) · Nov 2; [F1 store Monaco listing](https://ticketing.formula1.com/tickets/en/monaco/general-admission-f1-monte-carlo) · Dec 17"
+    "source": "[monaco-grandprix.com](https://monaco-grandprix.com/en/edition/formula-1-grand-prix-de-monaco-2027/event/presentation/) · Nov 2; [F1 store Monaco listing](https://ticketing.formula1.com/tickets/en/monaco/general-admission-f1-monte-carlo) · Dec 29"
   },
   {
     "race": "Portugal (Jun 18–20)",
@@ -73,17 +73,17 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Britain (Jul 2–4, sprint)",
-    "onSaleDate": "General sale Sep 24, 2026. Presales: SRC members Sep 16–17, Amex Sep 21, camping bookers Sep 23. Hospitality from Sep 8 (Amex), then Sep 10. On the F1 store (checked December 26, 2026) 9 of 16 3-day grandstand products are sold out, including Abbey A; the other 7 are on sale, from £635 (Stirling A). One general admission ticket (£490), marked last tickets, is still listed",
+    "onSaleDate": "General sale Sep 24, 2026. Presales: SRC members Sep 16–17, Amex Sep 21, camping bookers Sep 23. Hospitality from Sep 8 (Amex), then Sep 10. On the F1 store (checked December 29, 2026) 9 of 16 3-day grandstand products are sold out, including Abbey A; the other 7 are on sale, from £635 (Stirling A). General admission (£490) is sold out on the F1 store",
     "seller": "Silverstone",
     "status": "**Confirmed**",
-    "source": "[silverstone.co.uk](https://www.silverstone.co.uk/news/how-unlock-f1-presale-ticket-access-2027-british-grand-prix) · Nov 2; [F1 store Britain listing](https://ticketing.formula1.com/tickets/en/great-britain/general-admission-f1-silverstone) · Dec 26"
+    "source": "[silverstone.co.uk](https://www.silverstone.co.uk/news/how-unlock-f1-presale-ticket-access-2027-british-grand-prix) · Nov 2; [F1 store Britain listing](https://ticketing.formula1.com/tickets/en/great-britain/general-admission-f1-silverstone) · Dec 29"
   },
   {
     "race": "Austria (Jul 9–11)",
-    "onSaleDate": "On sale since at least Jun 29, 2026. On the F1 store (checked December 24, 2026), which marks the race \"Tickets selling fast\", 51 of 54 products are sold out; all general admission 3-day passes are sold out, and only the three T3 grandstand 3-day passes are left (adult €660, reduced €330, child €42, with 10 left of each). Every other grandstand is sold out",
+    "onSaleDate": "On sale since at least Jun 29, 2026. On the F1 store (checked December 29, 2026), which marks the race \"Tickets selling fast\", 48 of 54 products are sold out; all general admission 3-day passes are sold out, and six 3-day grandstand passes are on sale: T10 adult €520, reduced €260 and child €42, and T3 adult €680, reduced €340 and child €42. Every other grandstand is sold out",
     "seller": "Red Bull Ring",
     "status": "**Confirmed**",
-    "source": "[redbullring.com news, Jun 29](https://www.redbullring.com/en/news/formula-1-groser-preis-von-osterreich-get-your-ticket-now/); [ticket shop](https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html) · Nov 2; [F1 store Austria listing](https://ticketing.formula1.com/tickets/en/austria/general-admission-f1-red-bull-ring) · Dec 24"
+    "source": "[redbullring.com news, Jun 29](https://www.redbullring.com/en/news/formula-1-groser-preis-von-osterreich-get-your-ticket-now/); [ticket shop](https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html) · Nov 2; [F1 store Austria listing](https://ticketing.formula1.com/tickets/en/austria/general-admission-f1-red-bull-ring) · Dec 29"
   },
   {
     "race": "Belgium (Jul 23–25)",
