@@ -897,6 +897,12 @@ describe("adult fares set the headline price", () => {
     )
     expect(featured?.name).toBe("Rocher general admission, Sunday")
     expect(products.filter(product => product.featured)).toHaveLength(1)
+    // The hero's two strings, as the Monaco page printed €960 before the lines.
+    expect(tickets.state).toBe("buy_now")
+    expect(heroTicketLine(tickets)).toEqual({
+      long: "Tickets on sale · race-day entry from €240",
+      short: "On sale · entry from €240"
+    })
   })
 
   it("keeps child and reduced lines in the product list, but never features them", () => {
