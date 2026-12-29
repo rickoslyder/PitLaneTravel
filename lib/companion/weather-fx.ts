@@ -647,7 +647,7 @@ function pairId(from: string, to: string): string {
 }
 
 /** Every stored pair the reader might need for one answer. */
-function candidateIds(base: string, target: string): string[] {
+export function candidateRateIds(base: string, target: string): string[] {
   const ids = new Set([pairId(base, target), pairId(target, base)])
   for (const pivot of FX_PIVOT_CURRENCIES) {
     if (pivot === base || pivot === target) continue
@@ -723,7 +723,7 @@ function formatRate(rate: number): string {
   return rate.toPrecision(4)
 }
 
-async function loadDefaultFxStore(): Promise<FxStore> {
+export async function loadDefaultFxStore(): Promise<FxStore> {
   const { cachedFxStore } = await import("@/lib/companion/live-feeds")
   return cachedFxStore
 }
@@ -762,7 +762,7 @@ export async function getCompanionExchangeRate(
       resolved = { rate: 1, derivation: "direct", via: null, fetchedAt: now }
     } else {
       const store = input.store ?? (await loadDefaultFxStore())
-      const rows = await store.readRates(candidateIds(base, target))
+      const rows = await store.readRates(candidateRateIds(base, target))
       resolved = resolveRate(base, target, rows)
     }
 

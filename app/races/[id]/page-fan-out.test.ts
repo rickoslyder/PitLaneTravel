@@ -17,13 +17,14 @@ const calls = (name: string) =>
   [...source.matchAll(new RegExp(`\\b${name}\\(`, "g"))].length
 
 describe("race page read fan-out", () => {
-  it("asks whether the race has ticket listings through one request-level read", () => {
-    // One call inside the cache wrapper; the page uses the wrapper.
+  it("answers the ticket listing question from the loaded ticket rows first", () => {
+    // One lookup, reached only when the race has no ticket row.
     expect(calls("raceHasTicketListingsAction")).toBe(1)
     expect(source).toMatch(
-      /getTicketListingsOnce = cache\(\(raceId: string\) =>\s*raceHasTicketListingsAction\(raceId\)/
+      /const tickets = await getRaceTicketsOnce\(raceId\)\s*if \(tickets\.isSuccess && tickets\.data\.length > 0\) return true\s*return raceHasTicketListingsAction\(raceId\)/
     )
-    expect(calls("getTicketListingsOnce")).toBe(2)
+    // Declared once, started once.
+    expect(calls("raceHasTicketListings")).toBe(2)
   })
 
   it("reads the hub circuit list through one request-level read", () => {

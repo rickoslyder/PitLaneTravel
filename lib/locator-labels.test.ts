@@ -295,6 +295,42 @@ describe("AirportLocatorMap markup", () => {
   })
 })
 
+describe("AirportLocatorMap without a basemap", () => {
+  const html = renderToStaticMarkup(
+    createElement(AirportLocatorMap, {
+      circuitName: "A circuit without a basemap file",
+      latitude: 29.1852,
+      longitude: -81.0705,
+      airports: [{ name: "Orlando", code: "MCO" }] as never
+    })
+  )
+
+  it("refers to the static world outline instead of carrying it", () => {
+    expect(html).toContain('href="/maps/world-outline.svg#land"')
+    expect(html).toContain('href="/maps/world-outline.svg#borders"')
+    // The inline outline was about 200 KB for each of five layouts.
+    expect(html.length).toBeLessThan(40_000)
+  })
+
+  it("places the borders with the same projection as the circuit", () => {
+    const matrix = html
+      .match(/<use href="[^"]*#borders" transform="matrix\(([^)]*)\)"/)![1]!
+      .split(" ")
+      .map(Number)
+    const [a, , , d, e, f] = matrix as [
+      number,
+      number,
+      number,
+      number,
+      number,
+      number
+    ]
+    // The circuit's own point lands on the origin of the drawing.
+    expect(a * -81.0705 + e).toBeCloseTo(0, 6)
+    expect(d * -29.1852 + f).toBeCloseTo(0, 6)
+  })
+})
+
 describe("placeLocatorLabels", () => {
   const options = { width: 240, height: 150, fontSize: 10 }
   const pin = (id: string, x: number, y: number): LocatorLabelPin => ({

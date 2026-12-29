@@ -184,6 +184,42 @@ describe("loadRaceCompanion", () => {
     expect(COMPANION_RATE_BASES).toContain("GBP")
   })
 
+  it("reads every rate it needs with one query per page", async () => {
+    const asked: string[][] = []
+    const rows = [rate("GBP-HUF", "480"), rate("USD-HUF", "360")]
+    const data = await load({
+      raceSlug: "hungarian-grand-prix-2027-f1-2027",
+      raceDate: "2027-08-01",
+      country: "Hungary",
+      circuitName: "Hungaroring",
+      fxStore: {
+        readRates: async ids => {
+          asked.push(ids)
+          return rows.filter(row => ids.includes(row.id))
+        }
+      }
+    })
+    expect(asked).toHaveLength(1)
+    expect(new Set(asked[0]).size).toBe(asked[0]!.length)
+    for (const base of COMPANION_RATE_BASES) {
+      expect(asked[0]).toContain(`${base}-HUF`)
+    }
+    expect(data.rates.map(r => r.base_currency).sort()).toEqual(["GBP", "USD"])
+  })
+
+  it("reads the rates again for the next page", async () => {
+    let reads = 0
+    const store: FxStore = {
+      readRates: async () => {
+        reads += 1
+        return []
+      }
+    }
+    await load({ fxStore: store })
+    await load({ fxStore: store })
+    expect(reads).toBe(2)
+  })
+
   it("serves a race that is not on the calendar with the country facts only", async () => {
     const data = await load({
       raceSlug: "some-2026-race",

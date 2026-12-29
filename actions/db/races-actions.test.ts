@@ -27,7 +27,8 @@ function createSelectChain(result: unknown[] | Error): SelectChain {
   }
   joined.leftJoin.mockReturnValue(joined)
   const leftJoin = joined.leftJoin
-  const from = vi.fn(() => ({ leftJoin }))
+  // The supporting series read runs beside the race read and joins nothing.
+  const from = vi.fn(() => ({ leftJoin, where: vi.fn(async () => []) }))
   const select = vi.fn(() => ({ from }))
   return { select, from, leftJoin: joined.leftJoin, where, limit }
 }
@@ -107,7 +108,8 @@ describe("getRaceByIdAction UUID fail-fast", () => {
     expect(postgres).toHaveBeenCalledTimes(1)
     expect(postgres.mock.calls[0]?.[0]).toBe(DATABASE_URL)
     expect(drizzle).toHaveBeenCalledTimes(1)
-    expect(chain.select).toHaveBeenCalled()
+    // The race and its supporting series, asked for together.
+    expect(chain.select).toHaveBeenCalledTimes(2)
     expect(log.mock.calls.flat().join(" ")).toContain("[Races] Getting race by ID:")
     expect(log.mock.calls.flat().join(" ")).toContain(VALID_RACE_ID)
   })

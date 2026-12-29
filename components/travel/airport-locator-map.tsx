@@ -14,7 +14,6 @@
  * the theme still colours it. See data/travel-hub-maps/README.md.
  */
 import basemapData from "@/data/travel-hub-maps/locator-basemaps.json"
-import borderData from "@/data/travel-hub-maps/borders.json"
 import { airportCoordinates } from "@/lib/airport-coordinates"
 import { curatedAirportMeta } from "@/lib/airport-transfer"
 import {
@@ -22,7 +21,6 @@ import {
   LOCATOR_VARIANTS,
   kmPerDegreeLongitude,
   layoutLocator,
-  projectLocatorKm,
   type LocatorAirport,
   type LocatorCropView,
   type LocatorInput,
@@ -31,9 +29,13 @@ import {
   type LocatorPin
 } from "@/lib/locator-crop"
 import { slugify } from "@/lib/series"
-import { WORLD_MAP } from "@/lib/travel-hub-maps"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
 import { cn } from "@/lib/utils"
+import {
+  WORLD_MAP_FRAME,
+  WORLD_OUTLINE_BORDERS_HREF,
+  WORLD_OUTLINE_LAND_HREF
+} from "@/lib/world-map-frame"
 
 export type LocatorAirportInput = {
   name: string
@@ -53,7 +55,6 @@ export type LocatorBasemap = LocatorOrigin & {
 }
 
 const BASEMAPS = basemapData as Record<string, LocatorBasemap>
-const BORDER_RINGS = (borderData as { rings: [number, number][][] }).rings
 /**
  * Codes still on stored airport rows that the generated coordinate list now
  * files under a newer one. Palm Beach International went from PBI to DJT.
@@ -137,14 +138,16 @@ const VARIANT_CSS = [
 
 /**
  * The 50m world outline, for a circuit that has no basemap file yet or whose
- * airports reach beyond it.
+ * airports reach beyond it. Drawn from a static file like the basemaps: the
+ * outline is about 200 KB, and written into the page it was repeated once per
+ * layout variant.
  */
 function FallbackLand({ origin }: { origin: LocatorOrigin }) {
-  const [west, east, , north] = WORLD_MAP.bbox
-  const unitsPerDegree = WORLD_MAP.w / (east - west)
+  const [west, east, , north] = WORLD_MAP_FRAME.bbox
+  const unitsPerDegree = WORLD_MAP_FRAME.w / (east - west)
   const perLongitude = kmPerDegreeLongitude(origin.latitude) * UNITS_PER_KM
   const perLatitude = EARTH_KM_PER_DEG * UNITS_PER_KM
-  const matrix = [
+  const land = [
     perLongitude / unitsPerDegree,
     0,
     0,
@@ -152,29 +155,28 @@ function FallbackLand({ origin }: { origin: LocatorOrigin }) {
     (west - origin.longitude) * perLongitude,
     (origin.latitude - north) * perLatitude
   ]
-  const borders = BORDER_RINGS.map(ring =>
-    ring
-      .map(([longitude, latitude], index) => {
-        const point = projectLocatorKm(origin, longitude, latitude)
-        return `${index ? "L" : "M"}${Math.round(point.x * UNITS_PER_KM)} ${Math.round(point.y * UNITS_PER_KM)}`
-      })
-      .join("")
-  ).join("")
+  // The border file is in degrees, so its matrix is the projection itself.
+  const borders = [
+    perLongitude,
+    0,
+    0,
+    perLatitude,
+    -origin.longitude * perLongitude,
+    origin.latitude * perLatitude
+  ]
   return (
     <>
-      <path
-        d={WORLD_MAP.d}
-        transform={`matrix(${matrix.join(" ")})`}
+      <use
+        href={WORLD_OUTLINE_LAND_HREF}
+        transform={`matrix(${land.join(" ")})`}
         className={LAND_CLASS}
         strokeWidth={1}
-        vectorEffect="non-scaling-stroke"
       />
-      <path
-        d={borders}
-        fill="none"
+      <use
+        href={WORLD_OUTLINE_BORDERS_HREF}
+        transform={`matrix(${borders.join(" ")})`}
         className={BORDER_CLASS}
         strokeWidth={0.75}
-        vectorEffect="non-scaling-stroke"
       />
     </>
   )
