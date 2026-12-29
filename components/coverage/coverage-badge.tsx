@@ -2,13 +2,13 @@ import React from "react"
 import {
   coverageDepthLabel,
   offerAvailabilityLabel,
-  type PublicCoverageSummary
+  type SettledCoverageSummary
 } from "@/lib/public-coverage"
 import { cn } from "@/lib/utils"
 
 /** True when the badge has a positive fact to show on a detail page. */
 export function coverageBadgeHasPositive(
-  summary: PublicCoverageSummary
+  summary: SettledCoverageSummary
 ): boolean {
   return summary.tier != null || summary.liveOfferState === "current"
 }
@@ -18,7 +18,7 @@ export function CoverageBadge({
   compact = false,
   positiveOnly = false
 }: {
-  summary: PublicCoverageSummary
+  summary: SettledCoverageSummary
   compact?: boolean
   /** Show only a real coverage tier or current offers, never an empty state. */
   positiveOnly?: boolean

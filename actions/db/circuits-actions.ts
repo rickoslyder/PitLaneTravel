@@ -37,7 +37,11 @@ import {
   revalidatePublicPaths,
   revalidatePublicTags
 } from "@/lib/public-cache"
-import { loaderFailure, loaderFailureInBuild } from "@/lib/data-loader-error"
+import {
+  loaderFailure,
+  loaderFailureInBuild,
+  requireLoaded
+} from "@/lib/data-loader-error"
 
 function revalidateCircuitCaches() {
   revalidatePublicTags(
@@ -438,37 +442,38 @@ export async function getCircuitWithDetailsAction(
   try {
     // The circuit is read directly rather than through getCircuitAction, so a
     // failed read is told apart from a circuit that does not exist.
-    const circuit = await loadCachedCircuit(id)
-    if (!circuit) {
-      return { isSuccess: false, message: "Circuit not found" }
-    }
-
-    const [detailsRow, airportRows, locationsResult, attractions, transportInfo] =
+    // Every read is keyed by the same id, so none waits for another.
+    const [circuit, detailsRow, locationsResult, attractions, transportInfo] =
       await Promise.all([
+        loadCachedCircuit(id),
         loadCachedCircuitDetails(id),
-        loadCachedCircuitAirports(id),
         getCircuitLocationsAction(id),
         loadCachedCircuitAttractions(id),
         loadCachedCircuitTransport(id)
       ])
+    if (!circuit) {
+      return { isSuccess: false, message: "Circuit not found" }
+    }
+
+    const locations = requireLoaded("getCircuitLocationsAction", locationsResult)
 
     // A circuit without a details row is normal; a failed read already threw.
     const details = detailsRow ?? undefined
-    const airports = airportRows.map(location => ({
-      id: location.id,
-      circuitId: location.circuitId,
-      code: location.placeId || "",
-      name: location.name,
-      distance: location.distanceFromCircuit?.toString() || "0",
-      transferTime: location.transferTime || "Unknown",
-      latitude: location.latitude.toString(),
-      longitude: location.longitude.toString(),
-      createdAt: location.createdAt,
-      updatedAt: location.updatedAt
-    }))
-    const locations = locationsResult.isSuccess
-      ? locationsResult.data
-      : undefined
+    // The airports are rows of the location read above.
+    const airports = locations
+      .filter(location => location.type === "airport")
+      .map(location => ({
+        id: location.id,
+        circuitId: location.circuitId,
+        code: location.placeId || "",
+        name: location.name,
+        distance: location.distanceFromCircuit?.toString() || "0",
+        transferTime: location.transferTime || "Unknown",
+        latitude: location.latitude.toString(),
+        longitude: location.longitude.toString(),
+        createdAt: location.createdAt,
+        updatedAt: location.updatedAt
+      }))
 
     return {
       isSuccess: true,

@@ -73,4 +73,13 @@ circuit's coordinates or airports, or changing the locator layout;
 
 A circuit without a basemap, or whose live airports reach beyond one, falls
 back to the 50m world outline with the borders in `borders.json` (simplified
-from Natural Earth 110m admin 0 countries).
+from Natural Earth 110m admin 0 countries). Race pages reference both from
+`public/maps/world-land.svg` and `public/maps/world-outline.svg` instead of
+carrying the outline in the page. After changing `world.json` or
+`borders.json`, write those files again:
+
+```bash
+npx tsx scripts/generate-world-outline.ts
+```
+
+`lib/world-outline-files.test.ts` fails when they no longer match.
