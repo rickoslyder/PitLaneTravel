@@ -148,7 +148,7 @@ const SPAIN_MOTOGP_2027_PRICES: RaceTicketPrices = {
 
 const ITALY_MOTOGP_2027_PRICES: RaceTicketPrices = {
   headline:
-    "General admission is €188.01 for the three days and three-day grandstand seats start at €279.32 (Materassi Laterale)",
+    "General admission is €107.43 for race day (Sunday only) or €188.01 for the three days, and three-day grandstand seats start at €279.32 (Materassi Laterale)",
   lines: [
     {
       label: "General admission, Friday to Sunday",

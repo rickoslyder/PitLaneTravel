@@ -73,7 +73,7 @@ const SPA_WEC_2027_PRICES: RaceTicketPrices = {
 
 const IMOLA_WEC_2027_PRICES: RaceTicketPrices = {
   headline:
-    "Weekend general admission is €55 until December 31, 2026, then €60 from January 1, 2027 and €65 from April 5, 2027",
+    "Race-day general admission (Sunday) is from €45, and weekend general admission is €55 until December 31, 2026, then €60 from January 1, 2027 and €65 from April 5, 2027",
   lines: [
     {
       label: "Weekend general admission, three days, early-bird phase 1",
@@ -131,7 +131,7 @@ const IMOLA_WEC_2027_PRICES: RaceTicketPrices = {
 
 const LE_MANS_2027_PRICES: RaceTicketPrices = {
   headline:
-    "Entry tickets are €126 for the full week, €112 for the Saturday and Sunday of the race, or from €47 for a practice day",
+    "Entry tickets are €77 for race day (Sunday June 13), €112 for the Saturday and Sunday of the race, €126 for the full week, or from €47 for a practice day",
   lines: [
     {
       label: "Full week entry, June 6–13, 2027",
