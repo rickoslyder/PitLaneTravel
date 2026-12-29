@@ -287,6 +287,12 @@ export default async function RacePage({ params }: RacePageProps) {
   const raceRow = data.race
   const asOf = new Date()
   const reads = startRaceReads(raceRow, asOf)
+  // The stored page is written only once the details section is done, so
+  // waiting for every read here costs a visitor nothing. It keeps the order of
+  // the output the same on each rebuild: when the section races the hero, the
+  // same content can come out in a different order and is stored again. A
+  // failed read is raised where it is used below.
+  await Promise.allSettled(Object.values(reads))
   const [hasTicketListings, finishedRaceFollowOn, heroTicketsResult] =
     await Promise.all([
       reads.hasTicketListings,
