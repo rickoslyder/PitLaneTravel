@@ -36,6 +36,21 @@ describe("affiliatePartnerForUrl", () => {
       "https://www.booking.com/searchresults.html?ss=Monza&aid=123",
       "booking_com"
     ],
+    [
+      "https://www.kqzyfj.com/click-101965125-15734916?url=https%3A%2F%2Frvshare.com%2Frv-rental%2Fdaytona-beach%2Ffl",
+      "rvshare"
+    ],
+    ["https://kqzyfj.com/click-101965125-15734916", "rvshare"],
+    // Other CJ links and look-alike hosts are not this partner.
+    ["https://www.kqzyfj.com/click-101965125-15734917", null],
+    ["https://www.kqzyfj.com/click-101965126-15734916", null],
+    ["https://www.kqzyfj.com/click-101965125-157349160", null],
+    ["https://www.kqzyfj.com/click-101965125-15734916/extra", null],
+    ["https://www.anrdoezrs.net/click-101965125-15734916", null],
+    ["https://evilkqzyfj.com/click-101965125-15734916", null],
+    ["https://kqzyfj.com.evil.example/click-101965125-15734916", null],
+    ["https://sub.kqzyfj.com/click-101965125-15734916", null],
+    ["https://rvshare.com/rv-rental/daytona-beach/fl", null],
     // Not affiliate: no aid, no tracked host.
     ["https://www.booking.com/content/terms.html", null],
     ["https://www.campspot.com/search", null],

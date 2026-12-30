@@ -85,6 +85,7 @@ export const ANALYTICS_PARTNERS = [
   "omio",
   "f1_store",
   "campspot",
+  "rvshare",
   "booking_com",
   "p1_travel",
   "impact",
