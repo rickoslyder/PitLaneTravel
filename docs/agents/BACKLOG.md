@@ -2345,6 +2345,7 @@ Evidence: `/workspace/state/review/pitlane-lead/2026-12-15/hub-gap-audit/hub-gap
 - **Evidence:** `/home/agent/.local/state/pitlane-lead/review/2026-12-30/run-1013/pr-470/expanded/status-board-measure.json`, `guide-row-austria-1440.png`, `guide-row-hungary-1440.png`, `guide-row-austria-390.png`.
 - **Status:** `blocked-on-Richard` (design: the shared guide table stylesheet, so the change is the owner's; the lead changed nothing).
 - **Exact question for Richard:** **(A)** on desktop give the on-sale column most of the width (for example a two-thirds share, keeping the 12rem floor on the two columns that hold domains), a short change in `styles/guide-tracker.css` the lead can open as a PR for you to merge; **(B)** leave it as it is; **(C)** cap each on-sale cell at two or three lines and move the ticket-type detail into the change log and the race pages.
+- **Home:** `bl-129` accepted as open at 10:39:20 UTC on December 30 from `92469a31`, this item's question line (1 accepted, 0 unchanged); read back from the list at 83 questions, 30 open, 53 resolved.
 - **Owner thread:** the lead (Aegis, `445b5846`) for the reading.
 
 - **Owner thread:** not a thread in the lead project / the lead (Aegis, `041f1ab9`) for the reading.
