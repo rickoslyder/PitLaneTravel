@@ -1,6 +1,6 @@
 import { ExternalLink } from "lucide-react"
 import { AffiliateAdTag, AffiliateAdWrap } from "@/components/affiliate-ad-tag"
-import { AffiliateDisclosure } from "@/components/partners/affiliate-disclosure"
+import { CampingDisclosure, RvRentalLink } from "@/components/nascar/rv-rental"
 import {
   buildCampspotAffiliateUrl,
   CAMSPOT_AFFILIATE_REL,
@@ -13,9 +13,11 @@ export function campspotPartners(extra: readonly string[] = []): string[] {
 
 export function CampspotCampingBlock({
   trackName,
+  venueSlug,
   partners = []
 }: {
   trackName: string
+  venueSlug: string
   partners?: readonly string[]
 }) {
   return (
@@ -47,7 +49,11 @@ export function CampspotCampingBlock({
           <AffiliateAdTag />
         </AffiliateAdWrap>
       </p>
-      <AffiliateDisclosure partners={campspotPartners(partners)} />
+      <RvRentalLink venueSlug={venueSlug} trackName={trackName} />
+      <CampingDisclosure
+        venueSlug={venueSlug}
+        partners={campspotPartners(partners)}
+      />
     </aside>
   )
 }

@@ -1,6 +1,6 @@
 import { createElement, type ComponentType } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
-import { beforeAll, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest"
 import {
   NascarWeekendGuide,
   type NascarGuidePart
@@ -8,10 +8,12 @@ import {
 import { RaceHero } from "@/components/races/hero/RaceHero"
 import { RaceDetailsPage } from "@/components/races/RaceDetailsPage"
 import { loadRacePageContent } from "@/lib/load-race-page-content"
+import { nascarShowsCampspot } from "@/lib/campspot-affiliate"
 import { nascarHasAreas, nascarHeroForRaceRow } from "@/lib/nascar/race-page"
 import { nascarRepoRace } from "@/lib/nascar/repo-race"
 import { nascarWeekends } from "@/lib/nascar/weekends"
 import type { NascarWeekend } from "@/lib/nascar/types"
+import { rvshareUrlForVenue } from "@/lib/rvshare-affiliate"
 
 /** The lazy sections of the race page, loaded before the first render. */
 const lazy = vi.hoisted(() => {
@@ -21,6 +23,26 @@ const lazy = vi.hoisted(() => {
   return [] as Promise<unknown>[]
 })
 
+/**
+ * Static rendering always reads the server snapshot. With `mounted` set, the
+ * country store alone reads the browser one, as it does after mount.
+ */
+const client = vi.hoisted(() => ({ mounted: false }))
+
+vi.mock("react", async importOriginal => {
+  const react = await importOriginal<typeof import("react")>()
+  return {
+    ...react,
+    useSyncExternalStore: <T>(
+      subscribe: (onChange: () => void) => () => void,
+      getSnapshot: () => T,
+      getServerSnapshot?: () => T
+    ) =>
+      client.mounted && getSnapshot.name === "readUsVisitor"
+        ? getSnapshot()
+        : react.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
+  }
+})
 vi.mock("server-only", () => ({}))
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() }),
@@ -215,5 +237,101 @@ describe("NASCAR race page", () => {
       packages: [{ id: "p1", name: "Weekend package" }]
     })
     expect(section(out, "glance")).not.toContain("Tickets are sold by")
+  })
+})
+
+describe("NASCAR RV rental link", () => {
+  afterEach(() => {
+    client.mounted = false
+    vi.unstubAllGlobals()
+  })
+
+  /** The page as a browser holding these cookies shows it after mount. */
+  function mountedPage(weekend: NascarWeekend, cookie: string) {
+    client.mounted = true
+    vi.stubGlobal("document", { cookie })
+    return page(weekend)
+  }
+
+  const count = (markup: string, pattern: RegExp) =>
+    (markup.match(pattern) ?? []).length
+
+  const disclosure = (markup: string) =>
+    text(
+      markup.match(
+        /<aside aria-label="Affiliate disclosure"[\s\S]*?<\/aside>/
+      )?.[0] ?? ""
+    )
+
+  it("is absent from the server HTML of every weekend, name included", () => {
+    for (const weekend of nascarWeekends()) {
+      expect(page(weekend), weekend.slug).not.toMatch(/rvshare|kqzyfj/i)
+    }
+  })
+
+  it("shows a US visitor one link, its Ad tag and one disclosure", () => {
+    for (const weekend of nascarWeekends()) {
+      const server = page(weekend)
+      const out = mountedPage(weekend, "plt_units=metric; plt_country=US")
+      client.mounted = false
+      if (!nascarShowsCampspot(weekend)) {
+        expect(out, weekend.slug).toBe(server)
+        expect(out, weekend.slug).not.toMatch(/rvshare|kqzyfj/i)
+        continue
+      }
+      const links = out.match(/<a [^>]*data-rvshare-link[^>]*>/g) ?? []
+      expect(links, weekend.slug).toHaveLength(1)
+      expect(links[0]).toContain(
+        `href="${rvshareUrlForVenue(weekend.venue.slug)}"`
+      )
+      expect(links[0]).toContain('target="_blank"')
+      expect(links[0]).toContain('rel="sponsored nofollow noopener noreferrer"')
+      expect(links[0]).toContain("min-h-11")
+      expect(count(out, /data-campspot-link=""/g), weekend.slug).toBe(1)
+      expect(count(out, /data-affiliate-ad=""/g), weekend.slug).toBe(
+        count(server, /data-affiliate-ad=""/g) + 1
+      )
+      expect(
+        count(out, /aria-label="Affiliate disclosure"/g),
+        weekend.slug
+      ).toBe(1)
+      expect(disclosure(out)).toMatch(/Campspot.*RVshare/)
+      // Headings and structured data never name the partner.
+      expect(headings(out).join(" ")).not.toContain("RVshare")
+    }
+  })
+
+  it("names the rental partner alongside ticket partners", () => {
+    client.mounted = true
+    vi.stubGlobal("document", { cookie: "plt_country=US" })
+    const out = renderToStaticMarkup(
+      createElement(NascarWeekendGuide, {
+        weekendSlug: "cracker-barrel-400-nascar-2027",
+        part: "seats",
+        affiliatePartners: ["P1 Travel"]
+      })
+    )
+    expect(text(out)).toContain(
+      "Links to Campspot, P1 Travel and RVshare are affiliate links."
+    )
+  })
+
+  it.each([
+    ["a UK visitor", "plt_country=GB"],
+    ["a missing cookie", ""],
+    ["US units without a country", "plt_units=imperial; plt_currency=USD"],
+    ["a lower-case value", "plt_country=us"],
+    ["a longer value", "plt_country=USA"],
+    ["an empty value", "plt_country="],
+    ["a doubled value", "plt_country=US=GB"],
+    ["a look-alike name", "xplt_country=US"]
+  ])("keeps the server page for %s", (_label, cookie) => {
+    for (const weekend of nascarWeekends()) {
+      const server = page(weekend)
+      const out = mountedPage(weekend, cookie)
+      client.mounted = false
+      expect(out, weekend.slug).toBe(server)
+      expect(out, weekend.slug).not.toMatch(/rvshare|kqzyfj/i)
+    }
   })
 })
