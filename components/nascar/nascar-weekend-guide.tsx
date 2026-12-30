@@ -281,6 +281,7 @@ export function NascarWeekendGuide({
         {showCampspot ? (
           <CampspotCampingBlock
             trackName={track.name}
+            venueSlug={venue.slug}
             partners={affiliatePartners}
           />
         ) : null}
@@ -333,6 +334,7 @@ export function NascarWeekendGuide({
             seatingAreas.length === 0 ? (
               <CampspotCampingBlock
                 trackName={track.name}
+                venueSlug={venue.slug}
                 partners={affiliatePartners}
               />
             ) : null}
@@ -366,6 +368,7 @@ export function NascarWeekendGuide({
             seatingAreas.length === 0 ? (
               <CampspotCampingBlock
                 trackName={track.name}
+                venueSlug={venue.slug}
                 partners={affiliatePartners}
               />
             ) : null}

@@ -1,5 +1,6 @@
 import { CAMSPOT_AWIN_MERCHANT_ID } from "@/lib/campspot-affiliate"
 import { isImpactAffiliateHref } from "@/lib/guide-links"
+import { RVSHARE_CJ_CLICK_PATH } from "@/lib/rvshare-affiliate"
 import { affiliatePartnerFromUrl } from "@/lib/ticket-affiliate"
 import {
   ANALYTICS_PLACEMENTS,
@@ -59,8 +60,9 @@ function isAwinHost(host: string): boolean {
  * The affiliate partner behind an external URL, or null when the URL is not a
  * known affiliate link. Reuses the repo's own detectors so there is one
  * definition of "affiliate": Impact hosts (guide-links), Partnerize / P1 Travel
- * (ticket-affiliate), Campspot through Awin (campspot-affiliate), and
- * Booking.com links that carry an affiliate id.
+ * (ticket-affiliate), Campspot through Awin (campspot-affiliate), RVshare
+ * through its own CJ link (rvshare-affiliate), and Booking.com links that carry
+ * an affiliate id.
  */
 export function affiliatePartnerForUrl(url: URL): AnalyticsPartner | null {
   const host = normalizeHost(url.hostname)
@@ -76,6 +78,11 @@ export function affiliatePartnerForUrl(url: URL): AnalyticsPartner | null {
     return url.searchParams.get("awinmid") === CAMSPOT_AWIN_MERCHANT_ID
       ? "campspot"
       : "awin"
+  }
+
+  // Other CJ links stay unclassified.
+  if (bare === "kqzyfj.com" && url.pathname === RVSHARE_CJ_CLICK_PATH) {
+    return "rvshare"
   }
 
   if (
