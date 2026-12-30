@@ -20,7 +20,7 @@ const AUSTRALIAN_GP_2027_PRICES: RaceTicketPrices = {
 
 const MONACO_GP_2027_PRICES: RaceTicketPrices = {
   headline:
-    "On the F1 store no Monaco 3-day passes are listed, and the Automobile Club de Monaco ticketing site says no more 3-day or 2-day packages are available; Rocher general admission is €240 for race day (Sunday June 6), and single-day seats are on sale in 11 grandstands, from €285 for a Friday seat in Grandstand T Low",
+    "On the F1 store no Monaco 3-day passes are listed, and the Automobile Club de Monaco ticketing site says no more 3-day or 2-day packages are available; Rocher general admission is €240 for race day (Sunday June 6), and single-day seats are on sale in 12 grandstands, from €285 for a Friday seat in Grandstand T Low",
   lines: [
     {
       label: "Rocher general admission, Friday",
@@ -39,7 +39,7 @@ const MONACO_GP_2027_PRICES: RaceTicketPrices = {
     },
     {
       label:
-        "Friday pass, Grandstands B, K3-K6, N, O High, P, L, T High and T Low",
+        "Friday pass, Grandstands B, K3-K6, N, O High, P, L, T High, T Low and V Gold",
       price: "from €285",
       covers: onDay("2027-06-04")
     },
@@ -54,7 +54,7 @@ const MONACO_GP_2027_PRICES: RaceTicketPrices = {
       covers: onDay("2027-06-06")
     }
   ],
-  note: "General admission on the Rocher is on sale again on the F1 store: €60 on Friday (marked last tickets), €120 on Saturday and €240 on Sunday. Zone Z general admission is sold out. On the F1 store, Grandstand A and Grandstand K Gold have no seats left on any day, and Grandstand L Gold has no seats left on Sunday."
+  note: "General admission on the Rocher is on sale again on the F1 store: €60 on Friday, €120 on Saturday and €240 on Sunday, and the F1 store marks all three Rocher days as last tickets. Zone Z general admission is sold out. The F1 store has Friday seats in Grandstand V Gold at €360. On the F1 store, Grandstand A and Grandstand K Gold have no seats left on any day, and Grandstand L Gold has no seats left on Sunday."
 }
 
 const BRITISH_GP_2027_PRICES: RaceTicketPrices = {
@@ -103,7 +103,7 @@ const BRITISH_GP_2027_PRICES: RaceTicketPrices = {
 
 const AUSTRIAN_GP_2027_PRICES: RaceTicketPrices = {
   headline:
-    'On the F1 store, which marks the race "Tickets selling fast", 48 of 54 products are sold out; all general admission 3-day passes are sold out, and six 3-day grandstand passes are on sale, in T10 from €520 and in T3 from €680 for an adult',
+    'On the F1 store, which marks the race "Tickets selling fast", 48 of 57 products are sold out; all general admission 3-day passes are sold out, and nine 3-day grandstand passes are on sale, in T10 at €520, in T9 at €600 and in T3 at €680 for an adult',
   lines: [
     {
       label: "T10 grandstand, adult, 3 days",
@@ -117,6 +117,21 @@ const AUSTRIAN_GP_2027_PRICES: RaceTicketPrices = {
     },
     {
       label: "T10 grandstand, child under 15, 3 days",
+      price: "€42",
+      covers: passFor("2027-07-09", "2027-07-11")
+    },
+    {
+      label: "T9 grandstand, adult, 3 days",
+      price: "€600",
+      covers: passFor("2027-07-09", "2027-07-11")
+    },
+    {
+      label: "T9 grandstand, reduced (disability badge), 3 days",
+      price: "€300",
+      covers: passFor("2027-07-09", "2027-07-11")
+    },
+    {
+      label: "T9 grandstand, child under 15, 3 days",
       price: "€42",
       covers: passFor("2027-07-09", "2027-07-11")
     },
@@ -136,12 +151,12 @@ const AUSTRIAN_GP_2027_PRICES: RaceTicketPrices = {
       covers: passFor("2027-07-09", "2027-07-11")
     }
   ],
-  note: "The F1 store shows 10 tickets left for each of the six T10 and T3 grandstand passes, and marks the T3 child pass as last tickets. General admission is sold out, and so is every other grandstand, including the Start-Ziel, Steiermark and Red Bull stands and the 3 Corner passes."
+  note: "On the F1 store, the T3 grandstand child pass is marked last tickets, with 9 left, and each of the other eight T10, T9 and T3 grandstand passes has 10 left. General admission is sold out, and so is every other grandstand, including the Start-Ziel, Steiermark and Red Bull stands and the 3 Corner passes."
 }
 
 const BELGIAN_GP_2027_PRICES: RaceTicketPrices = {
   headline:
-    "On the F1 store 30 of 34 ticket types are on sale; Bronze general admission is €215 for race day (Sunday), €170 for Friday and Saturday or €245 for the three days",
+    "On the F1 store 29 of 34 ticket types are on sale; Bronze general admission is €215 for race day (Sunday), €170 for Friday and Saturday or €245 for the three days",
   lines: [
     {
       label: "Bronze general admission, Friday and Saturday",
@@ -169,16 +184,21 @@ const BELGIAN_GP_2027_PRICES: RaceTicketPrices = {
       covers: passFor("2027-07-23", "2027-07-25")
     }
   ],
-  note: "Four products are sold out: the covered Gold 6 grandstand (3 days), the Silver 6 grandstand 4-day pass with the Thursday pit lane walk, the 17-27 grandstand (3 days, €295) and the Combes 1 grandstand (3 days, €475)."
+  note: "Five products are sold out: the covered Gold 6 grandstand (3 days), the Silver 6 grandstand 4-day pass with the Thursday pit lane walk, the 17-27 grandstand (3 days, €295), the Combes 1 grandstand (3 days, €475) and the Silver 1 grandstand (3 days, €585)."
 }
 
 const HUNGARIAN_GP_2027_PRICES: RaceTicketPrices = {
   headline:
-    "On the F1 store only 2 of 19 3-day products are still on sale: general admission at HUF 81,400 and the main-straight Hungaroring grandstand at HUF 311,100",
+    "On the F1 store 3 of 19 3-day products are still on sale: general admission at HUF 81,400, Grid 3 grandstand at HUF 198,600 and the main-straight Hungaroring grandstand at HUF 311,100",
   lines: [
     {
       label: "General admission, 3 days",
       price: "HUF 81,400",
+      covers: passFor("2027-07-30", "2027-08-01")
+    },
+    {
+      label: "Grid 3 grandstand, 3 days",
+      price: "HUF 198,600",
       covers: passFor("2027-07-30", "2027-08-01")
     },
     {
@@ -187,12 +207,12 @@ const HUNGARIAN_GP_2027_PRICES: RaceTicketPrices = {
       covers: passFor("2027-07-30", "2027-08-01")
     }
   ],
-  note: "The other 17 three-day products are sold out, including the Chicane 3 grandstand (HUF 148,400), which has sold out since the December 17 check. The rest are the Platinum, T1, Pit Exit 1 and 2, Chicane 1, 2 and 4, Apex 1 and 2, Fan 1, Grid 1 to 3, Grand Prix 1 and 2, and Podium grandstands. The F1 store shows 10 tickets left for general admission and 10 for the Hungaroring grandstand."
+  note: "The other 16 three-day products are sold out, including the Chicane 3 grandstand (HUF 148,400), which has sold out since the December 17 check. The rest are the Platinum, T1, Pit Exit 1 and 2, Chicane 1, 2 and 4, Apex 1 and 2, Fan 1, Grid 1 and 2, Grand Prix 1 and 2, and Podium grandstands. The F1 store shows 10 tickets left for each of general admission, Grid 3 and the Hungaroring grandstand, and marks general admission and the Hungaroring grandstand as last tickets."
 }
 
 const ITALIAN_GP_2027_PRICES: RaceTicketPrices = {
   headline:
-    "On the F1 store 7 of 18 3-day grandstands are on sale, from €899 for the Laterale Parabolica A and B stands",
+    "On the F1 store 8 of 19 3-day grandstands are on sale, from €899 for the Laterale Parabolica A and B stands; Biassono (7) costs €1,019",
   lines: [
     {
       label: "Laterale Parabolica A and B grandstand (21A and 21B), 3 days",
@@ -201,7 +221,7 @@ const ITALIAN_GP_2027_PRICES: RaceTicketPrices = {
     },
     {
       label:
-        "Seconda Variante 2 (33B) and Lesmo 1 Esterna (34) and Ascari (16) grandstand, 3 days",
+        "Seconda Variante 2 (33B); Lesmo 1 Esterna (34); Ascari (16) and Biassono (7) grandstand, 3 days",
       price: "€1,019",
       covers: passFor("2027-09-03", "2027-09-05")
     },
@@ -489,7 +509,7 @@ export const F1_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "monaco-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: "2026-12-29",
+    checkedOn: "2026-12-30",
     sellerUrl: "https://ticketing.formula1.com/monaco/",
     sellerName: "Official F1 ticket store",
     prices: MONACO_GP_2027_PRICES
@@ -513,28 +533,28 @@ export const F1_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "austrian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: "2026-12-29",
+    checkedOn: "2026-12-30",
     sellerUrl: "https://ticketing.formula1.com/austria/",
     sellerName: "Official F1 ticket store",
     prices: AUSTRIAN_GP_2027_PRICES
   },
   "belgian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: "2026-12-25",
+    checkedOn: "2026-12-30",
     sellerUrl: "https://ticketing.formula1.com/belgium/",
     sellerName: "Official F1 ticket store",
     prices: BELGIAN_GP_2027_PRICES
   },
   "hungarian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: "2026-12-25",
+    checkedOn: "2026-12-30",
     sellerUrl: "https://ticketing.formula1.com/hungary/",
     sellerName: "Official F1 ticket store",
     prices: HUNGARIAN_GP_2027_PRICES
   },
   "italian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: "2026-12-26",
+    checkedOn: "2026-12-30",
     sellerUrl: "https://ticketing.formula1.com/italy/",
     sellerName: "Official F1 ticket store",
     prices: ITALIAN_GP_2027_PRICES
