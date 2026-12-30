@@ -104,6 +104,7 @@ for (const viewport of VIEWPORTS) {
           const buttons = page.locator(
             "[data-photo-attribution] > button:visible"
           )
+          await expect(buttons.first()).toBeVisible()
           const count = await buttons.count()
           expect(count).toBeGreaterThan(0)
 
