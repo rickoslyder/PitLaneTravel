@@ -28,7 +28,7 @@ import {
   coverageBadgeHasPositive
 } from "@/components/coverage/coverage-badge"
 import { FreshnessNote } from "@/components/coverage/freshness-note"
-import type { PublicCoverageSummary } from "@/lib/public-coverage"
+import type { SettledCoverageSummary } from "@/lib/public-coverage"
 import { guideSlugForRace } from "@/lib/race-guide-links"
 import { raceHasFinished } from "@/lib/finished-race"
 import { formatDayFirstDatesInText } from "@/lib/format-date"
@@ -138,7 +138,7 @@ interface RaceDetailsPageProps {
   /** The race's history data */
   history?: SelectRaceHistory
   /** Safe public coverage summary for this race */
-  coverage?: PublicCoverageSummary | null
+  coverage?: SettledCoverageSummary | null
   /** Server-known ticket or package rows. Unknown stays "listed" so Find tickets is not hidden by a failed lookup. */
   ticketListings?: TicketListingState
   /** Circuit grandstand guide. Omitted when that circuit has no stand notes. */

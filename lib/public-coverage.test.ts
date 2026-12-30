@@ -11,6 +11,7 @@ import {
   formatCoverageUtc,
   hasCurrentChainFreshness,
   offerAvailabilityLabel,
+  settleCoverageSummary,
   toPublicCoverageSummary,
   type PublicCoverageSummary
 } from "./public-coverage"
@@ -78,7 +79,9 @@ function chain(raceId: string, kinds: readonly CoverageEvidenceKind[]) {
 function assertSafeProjection(value: unknown) {
   const serialized = JSON.stringify(value)
   expect(serialized).not.toMatch(/https:\/\//)
-  expect(serialized).not.toMatch(/sourceUrl|source_url|sourceLabel|source_label/)
+  expect(serialized).not.toMatch(
+    /sourceUrl|source_url|sourceLabel|source_label/
+  )
   expect(serialized).not.toMatch(/super-secret|token=/)
   expect(serialized).not.toMatch(/officialSource|inventoryAvailable|taggedLink/)
   expect(serialized).not.toMatch(/reviewState|revokedAt|attributes/)
@@ -87,7 +90,11 @@ function assertSafeProjection(value: unknown) {
 
 describe("public coverage summary contract", () => {
   it("projects only raceId, derived tier, live-offer diagnostic, and freshUntil ISO", () => {
-    const summary = toPublicCoverageSummary(RACE_A, chain(RACE_A, ["calendar"]), AS_OF)
+    const summary = toPublicCoverageSummary(
+      RACE_A,
+      chain(RACE_A, ["calendar"]),
+      AS_OF
+    )
 
     expect(summary).toEqual({
       raceId: RACE_A,
@@ -104,7 +111,11 @@ describe("public coverage summary contract", () => {
 
   it("derives every tier from evidence via deriveCoverage, never a stored integer", () => {
     const none = toPublicCoverageSummary(RACE_A, [], AS_OF)
-    const t0 = toPublicCoverageSummary(RACE_A, chain(RACE_A, ["calendar"]), AS_OF)
+    const t0 = toPublicCoverageSummary(
+      RACE_A,
+      chain(RACE_A, ["calendar"]),
+      AS_OF
+    )
     const t1 = toPublicCoverageSummary(
       RACE_A,
       chain(RACE_A, ["calendar", "logistics"]),
@@ -142,36 +153,34 @@ describe("public coverage summary contract", () => {
 
   it("maps every live_offer diagnostic and never treats expired evidence as current", () => {
     const base = ["calendar", "logistics", "decision_guide"] as const
-    const cases: Array<[string, Record<string, unknown> | undefined, string]> = [
-      ["current", undefined, "current"],
-      ["expired", { expiresAt: OFFER_EXPIRED_AT }, "expired"],
-      ["missing", undefined, "missing"],
+    const cases: Array<[string, Record<string, unknown> | undefined, string]> =
       [
-        "incomplete",
-        { attributes: { inventoryAvailable: true, taggedLink: true } },
-        "incomplete"
-      ],
-      ["unverified", { reviewState: "pending" }, "unverified"],
-      [
-        "not_yet_valid",
-        { verifiedAt: new Date("2026-08-30T00:00:00.000Z") },
-        "not_yet_valid"
-      ],
-      [
-        "revoked",
-        { revokedAt: new Date("2026-08-10T00:00:00.000Z") },
-        "revoked"
+        ["current", undefined, "current"],
+        ["expired", { expiresAt: OFFER_EXPIRED_AT }, "expired"],
+        ["missing", undefined, "missing"],
+        [
+          "incomplete",
+          { attributes: { inventoryAvailable: true, taggedLink: true } },
+          "incomplete"
+        ],
+        ["unverified", { reviewState: "pending" }, "unverified"],
+        [
+          "not_yet_valid",
+          { verifiedAt: new Date("2026-08-30T00:00:00.000Z") },
+          "not_yet_valid"
+        ],
+        [
+          "revoked",
+          { revokedAt: new Date("2026-08-10T00:00:00.000Z") },
+          "revoked"
+        ]
       ]
-    ]
 
     for (const [name, overrides, expected] of cases) {
       const rows =
         name === "missing"
           ? chain(RACE_A, base)
-          : [
-              ...chain(RACE_A, base),
-              evidence(RACE_A, "live_offer", overrides)
-            ]
+          : [...chain(RACE_A, base), evidence(RACE_A, "live_offer", overrides)]
       const summary = toPublicCoverageSummary(RACE_A, rows, AS_OF)
       expect(summary.liveOfferState, name).toBe(expected)
       if (expected === "current") {
@@ -259,10 +268,7 @@ describe("public coverage summary contract", () => {
 
     const wallClockAfterFreshUntil = "2026-10-01T00:00:00.000Z"
     expect(
-      hasCurrentChainFreshness(
-        EXPIRES_AT.toISOString(),
-        AS_OF.toISOString()
-      )
+      hasCurrentChainFreshness(EXPIRES_AT.toISOString(), AS_OF.toISOString())
     ).toBe(true)
     expect(
       hasCurrentChainFreshness(
@@ -286,5 +292,34 @@ describe("public coverage summary contract", () => {
     )
     expect(summary.derivedAt).toBe(AS_OF.toISOString())
     expect(summary.derivedAt).not.toMatch(/[+-]\d{2}:\d{2}$/)
+  })
+
+  it("settles a summary so the time of the read never reaches a cached page", () => {
+    const summary = {
+      raceId: "race-1",
+      tier: null,
+      liveOfferState: "missing" as const,
+      freshUntil: "2026-12-30T00:00:00.000Z",
+      derivedAt: "2026-12-29T10:00:00.000Z"
+    }
+    const settled = settleCoverageSummary(summary)
+    expect(settled).not.toHaveProperty("derivedAt")
+    expect(settled.freshUntil).toBe(summary.freshUntil)
+    // A rebuild ten minutes later gives the same bytes.
+    expect(
+      JSON.stringify(
+        settleCoverageSummary({
+          ...summary,
+          derivedAt: "2026-12-29T10:10:00.000Z"
+        })
+      )
+    ).toBe(JSON.stringify(settled))
+    // Once the freshness has run out, the page changes and says nothing.
+    expect(
+      settleCoverageSummary({
+        ...summary,
+        derivedAt: "2026-12-31T00:00:00.000Z"
+      }).freshUntil
+    ).toBeNull()
   })
 })

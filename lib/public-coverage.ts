@@ -20,6 +20,28 @@ export type PublicCoverageSummary = {
   derivedAt: string
 }
 
+/**
+ * A summary whose freshness question is already answered, for a page that is
+ * cached and rebuilt: `freshUntil` is kept only while it is current, and the
+ * instant it was checked is left out.
+ *
+ * `derivedAt` is the time of the read, so passing it to the browser changed
+ * the stored page on every rebuild even when nothing on it had changed.
+ */
+export type SettledCoverageSummary = Omit<PublicCoverageSummary, "derivedAt">
+
+export function settleCoverageSummary(
+  summary: PublicCoverageSummary
+): SettledCoverageSummary {
+  const { derivedAt, ...rest } = summary
+  return {
+    ...rest,
+    freshUntil: hasCurrentChainFreshness(summary.freshUntil, derivedAt)
+      ? summary.freshUntil
+      : null
+  }
+}
+
 function toIso(value: Date | null): string | null {
   if (value == null) return null
   if (!(value instanceof Date) || !Number.isFinite(value.getTime())) return null
@@ -98,9 +120,7 @@ export function coverageDepthLabel(tier: CoverageTier | null): string {
   }
 }
 
-export function offerAvailabilityLabel(
-  state: CoverageKindDiagnostic
-): string {
+export function offerAvailabilityLabel(state: CoverageKindDiagnostic): string {
   return state === "current" ? "Current offers" : "No current offers"
 }
 

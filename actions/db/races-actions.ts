@@ -4,7 +4,7 @@ import { db } from "@/db/db"
 import { circuitLocationsTable, circuitsTable, racesTable, seriesTable, supportingSeriesTable } from "@/db/schema"
 import { ActionState } from "@/types"
 import { RaceWithCircuitAndSeries } from "@/types/database"
-import { and, eq, gte, lte, ne, sql } from "drizzle-orm"
+import { and, eq, gte, inArray, lte, ne, sql } from "drizzle-orm"
 import { InsertRace, SelectRace } from "@/db/schema/races-schema"
 import { AuthError, requireAdmin } from "@/lib/auth"
 import type { CircuitRaceCandidate } from "@/lib/circuit-race-links"
@@ -160,7 +160,7 @@ export async function getRaceByIdAction(id: string): Promise<ActionState<RaceWit
 
 const loadCachedRaceById = cachedPublicRead(
   async (id: string): Promise<RaceWithCircuitAndSeries | null> => {
-    const races = await db
+    const raceRead = db
       .select({
         id: racesTable.id,
         circuit_id: racesTable.circuitId,
@@ -214,16 +214,21 @@ const loadCachedRaceById = cachedPublicRead(
       .where(eq(racesTable.id, id))
       .limit(1)
 
+    // Both reads need only the id, so they run together. A query builder
+    // starts when it is awaited.
+    const [races, supportingSeries] = await Promise.all([
+      raceRead,
+      db
+        .select()
+        .from(supportingSeriesTable)
+        .where(eq(supportingSeriesTable.raceId, id))
+    ])
+
     if (!races || races.length === 0) {
       return null
     }
 
     const race = races[0]
-
-    const supportingSeries = await db
-      .select()
-      .from(supportingSeriesTable)
-      .where(eq(supportingSeriesTable.raceId, race.id))
 
     console.log("[Races] Race found successfully")
     const now = new Date()
@@ -519,15 +524,25 @@ async function queryRaces(
     .orderBy(racesTable.date)
 
   const circuitIds = races.filter(r => r.circuit).map(r => r.circuit!.id)
-  const locations =
+  const raceIds = races.map(r => r.id)
+  const [locations, supportingSeries] = await Promise.all([
     circuitIds.length === 0
-      ? []
-      : await db
+      ? ([] as (typeof circuitLocationsTable.$inferSelect)[])
+      : db
           .select()
           .from(circuitLocationsTable)
           .where(
             sql`${circuitLocationsTable.circuitId} IN (${sql.join(circuitIds, sql`, `)})`
+          ),
+    raceIds.length === 0
+      ? ([] as (typeof supportingSeriesTable.$inferSelect)[])
+      : db
+          .select()
+          .from(supportingSeriesTable)
+          .where(
+            sql`${supportingSeriesTable.raceId} IN (${sql.join(raceIds, sql`, `)})`
           )
+  ])
 
   const locationsByCircuitId = locations.reduce((acc, location) => {
     if (!acc[location.circuitId]) {
@@ -536,17 +551,6 @@ async function queryRaces(
     acc[location.circuitId].push(location)
     return acc
   }, {} as Record<string, typeof locations>)
-
-  const raceIds = races.map(r => r.id)
-  const supportingSeries =
-    raceIds.length === 0
-      ? []
-      : await db
-          .select()
-          .from(supportingSeriesTable)
-          .where(
-            sql`${supportingSeriesTable.raceId} IN (${sql.join(raceIds, sql`, `)})`
-          )
 
   const seriesByRaceId = supportingSeries.reduce((acc, item) => {
     if (!acc[item.raceId]) {
@@ -650,7 +654,7 @@ const loadCachedRaces = cachedPublicRead(
 
 const loadCachedRaceBySlug = cachedPublicRead(
   async (slug: string): Promise<RaceWithCircuitAndSeries | null> => {
-    const races = await db
+    const raceRead = db
       .select({
         id: racesTable.id,
         circuit_id: racesTable.circuitId,
@@ -704,16 +708,29 @@ const loadCachedRaceBySlug = cachedPublicRead(
       .where(eq(racesTable.slug, slug))
       .limit(1)
 
+    // Both reads need only the slug, so they run together. A query builder
+    // starts when it is awaited.
+    const [races, supportingSeries] = await Promise.all([
+      raceRead,
+      db
+        .select()
+        .from(supportingSeriesTable)
+        .where(
+          inArray(
+            supportingSeriesTable.raceId,
+            db
+              .select({ id: racesTable.id })
+              .from(racesTable)
+              .where(eq(racesTable.slug, slug))
+          )
+        )
+    ])
+
     if (!races || races.length === 0) {
       return null
     }
 
     const race = races[0]
-
-    const supportingSeries = await db
-      .select()
-      .from(supportingSeriesTable)
-      .where(eq(supportingSeriesTable.raceId, race.id))
 
     console.log("[Races] Race found successfully")
     const now = new Date()

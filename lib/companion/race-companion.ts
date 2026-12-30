@@ -14,9 +14,12 @@ import type {
   PracticalityNote
 } from "@/lib/companion/schemas"
 import {
+  candidateRateIds,
   getCompanionExchangeRate,
   getCompanionRaceWeather,
+  loadDefaultFxStore,
   type CompanionWeather,
+  type FxRateRow,
   type FxStore,
   type WeatherStore
 } from "@/lib/companion/weather-fx"
@@ -102,18 +105,42 @@ export function notesFor(
   return result
 }
 
+/**
+ * A store that answers several rate questions from one read. The first
+ * question reads every id the group needs; the rest wait for the same rows.
+ * It lives for one call, so nothing is shared between requests.
+ */
+function sharedFxStore(ids: string[], store: FxStore | undefined): FxStore {
+  let rows: Promise<FxRateRow[]> | undefined
+  return {
+    readRates: async wanted => {
+      rows ??= (async () =>
+        (store ?? (await loadDefaultFxStore())).readRates(ids))()
+      const keep = new Set(wanted)
+      return (await rows).filter(row => keep.has(row.id))
+    }
+  }
+}
+
 async function ratesInto(
   currency: string,
   now: Date,
   store: FxStore | undefined
 ): Promise<CompanionRate[]> {
+  const bases = COMPANION_RATE_BASES.filter(base => base !== currency)
+  // The reader asks for rates by the trimmed upper-case code.
+  const target = currency.trim().toUpperCase()
+  const shared = sharedFxStore(
+    [...new Set(bases.flatMap(base => candidateRateIds(base, target)))],
+    store
+  )
   const readings = await Promise.all(
-    COMPANION_RATE_BASES.filter(base => base !== currency).map(base =>
+    bases.map(base =>
       getCompanionExchangeRate({
         baseCurrency: base,
         targetCurrency: currency,
         now,
-        store
+        store: shared
       })
     )
   )

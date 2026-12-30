@@ -1,7 +1,10 @@
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import type { PublicCoverageSummary } from "@/lib/public-coverage"
+import {
+  settleCoverageSummary,
+  type PublicCoverageSummary
+} from "@/lib/public-coverage"
 import { FreshnessNote } from "./freshness-note"
 
 const AS_OF = new Date("2026-08-25T12:00:00.000Z")
@@ -104,7 +107,22 @@ describe("FreshnessNote", () => {
       })
     )
 
-    expect(stillCurrent).toContain("Coverage current until 2026-09-01 00:00 UTC")
+    expect(stillCurrent).toContain(
+      "Coverage current until 2026-09-01 00:00 UTC"
+    )
     expect(alreadyStaleAtDerivation).toBe("")
+  })
+
+  it("says the same for a settled summary as for the summary it came from", () => {
+    const render = (value: Parameters<typeof FreshnessNote>[0]["summary"]) =>
+      renderToStaticMarkup(createElement(FreshnessNote, { summary: value }))
+    for (const freshUntil of [
+      "2026-09-01T00:00:00.000Z",
+      "2026-08-20T00:00:00.000Z",
+      null
+    ]) {
+      const full = summary({ freshUntil })
+      expect(render(settleCoverageSummary(full))).toBe(render(full))
+    }
   })
 })
