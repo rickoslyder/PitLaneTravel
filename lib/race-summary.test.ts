@@ -56,7 +56,7 @@ const RACE: RaceWithCircuitAndSeries = {
 describe("buildRaceSummary", () => {
   it("names the race, series, circuit, place, dates and checked ticket status", () => {
     expect(buildRaceSummary(RACE, NOW)).toBe(
-      "Belgian Grand Prix 2027 is an F1 race at Circuit de Spa-Francorchamps, Stavelot, Belgium, on July 23–25, 2027. Tickets: On sale (checked December 25, 2026) at Official F1 ticket store."
+      "Belgian Grand Prix 2027 is an F1 race at Circuit de Spa-Francorchamps, Stavelot, Belgium, on July 23–25, 2027. Tickets: On sale (checked December 30, 2026) at Official F1 ticket store."
     )
   })
 

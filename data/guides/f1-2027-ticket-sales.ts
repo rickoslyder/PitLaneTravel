@@ -59,10 +59,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Monaco (Jun 4–6, sprint)",
-    "onSaleDate": "ACM members Thu, Sep 17, 2026. General public Thu, Oct 1, 2026. On the F1 store (checked December 29, 2026) no Monaco 3-day passes are listed, and the Automobile Club de Monaco ticketing site says no more 3-day or 2-day packages are available; single-day seats are on sale in 11 grandstands, from €285 for a Friday seat in Grandstand T Low, and Rocher general admission is on sale again, from €60 on Friday",
+    "onSaleDate": "ACM members Thu, Sep 17, 2026. General public Thu, Oct 1, 2026. On the F1 store (checked December 30, 2026) no Monaco 3-day passes are listed, and the Automobile Club de Monaco ticketing site says no more 3-day or 2-day packages are available; single-day seats are on sale in 12 grandstands, from €285 for a Friday seat in Grandstand T Low, and Rocher general admission is on sale again, from €60 on Friday",
     "seller": "Automobile Club de Monaco (website, app, 44 rue Grimaldi)",
     "status": "**Confirmed**",
-    "source": "[monaco-grandprix.com](https://monaco-grandprix.com/en/edition/formula-1-grand-prix-de-monaco-2027/event/presentation/) · Nov 2; [F1 store Monaco listing](https://ticketing.formula1.com/tickets/en/monaco/general-admission-f1-monte-carlo) · Dec 29"
+    "source": "[monaco-grandprix.com](https://monaco-grandprix.com/en/edition/formula-1-grand-prix-de-monaco-2027/event/presentation/) · Nov 2; [F1 store Monaco listing](https://ticketing.formula1.com/tickets/en/monaco/general-admission-f1-monte-carlo) · Dec 30"
   },
   {
     "race": "Portugal (Jun 18–20)",
@@ -80,31 +80,31 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Austria (Jul 9–11)",
-    "onSaleDate": "On sale since at least Jun 29, 2026. On the F1 store (checked December 29, 2026), which marks the race \"Tickets selling fast\", 48 of 54 products are sold out; all general admission 3-day passes are sold out, and six 3-day grandstand passes are on sale: T10 adult €520, reduced €260 and child €42, and T3 adult €680, reduced €340 and child €42. Every other grandstand is sold out",
+    "onSaleDate": "On sale since at least Jun 29, 2026. On the F1 store (checked December 30, 2026), which marks the race \"Tickets selling fast\", 48 of 57 products are sold out; all general admission 3-day passes are sold out, and nine 3-day grandstand passes are on sale: T10 adult €520, reduced €260 and child €42; T9 adult €600, reduced €300 and child €42; and T3 adult €680, reduced €340 and child €42. Every other grandstand is sold out",
     "seller": "Red Bull Ring",
     "status": "**Confirmed**",
-    "source": "[redbullring.com news, Jun 29](https://www.redbullring.com/en/news/formula-1-groser-preis-von-osterreich-get-your-ticket-now/); [ticket shop](https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html) · Nov 2; [F1 store Austria listing](https://ticketing.formula1.com/tickets/en/austria/general-admission-f1-red-bull-ring) · Dec 29"
+    "source": "[redbullring.com news, Jun 29](https://www.redbullring.com/en/news/formula-1-groser-preis-von-osterreich-get-your-ticket-now/); [ticket shop](https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html) · Nov 2; [F1 store Austria listing](https://ticketing.formula1.com/tickets/en/austria/general-admission-f1-red-bull-ring) · Dec 30"
   },
   {
     "race": "Belgium (Jul 23–25)",
-    "onSaleDate": "On sale. No opening date published. On the F1 store (checked December 25, 2026) 4 of 34 ticket types are sold out: the covered Gold 6 3-day grandstand, the Silver 6 4-day pass with the Thursday pit lane walk, the 17-27 grandstand (€295) and the Combes 1 grandstand (€475). The other 30 ticket types are on sale, from €170 for Bronze general admission (Friday and Saturday)",
+    "onSaleDate": "On sale. No opening date published. On the F1 store (checked December 30, 2026) 5 of 34 ticket types are sold out: the covered Gold 6 3-day grandstand, the Silver 6 4-day pass with the Thursday pit lane walk, the 17-27 grandstand (€295), the Combes 1 grandstand (€475) and the Silver 1 grandstand (3 days, €585). The other 29 ticket types are on sale, from €170 for Bronze general admission (Friday and Saturday)",
     "seller": "Spa-Francorchamps",
     "status": "On sale: **Confirmed**. Date: not stated",
-    "source": "[spagrandprix.com](https://www.spagrandprix.com/en/ticketing); F1 store \"Shop now\" · Nov 2; [F1 store Belgium listing](https://ticketing.formula1.com/tickets/en/belgium/general-admission-f1-spa-francorchamps) · Dec 25"
+    "source": "[spagrandprix.com](https://www.spagrandprix.com/en/ticketing); F1 store \"Shop now\" · Nov 2; [F1 store Belgium listing](https://ticketing.formula1.com/tickets/en/belgium/general-admission-f1-spa-francorchamps) · Dec 30"
   },
   {
     "race": "Hungary (Jul 30–Aug 1)",
-    "onSaleDate": "On sale, with some lines marked \"Sold out\" and some \"Last tickets\" (checked Dec 13, 2026). Opening date: Not listed yet. On the F1 store (checked December 25, 2026) 17 of 19 3-day products are sold out, including Chicane 3; only the Hungaroring grandstand (HUF 311,100) and general admission (HUF 81,400) remain, with 10 left of each",
+    "onSaleDate": "On sale, with some lines marked \"Sold out\" and some \"Last tickets\" (checked Dec 13, 2026). Opening date: Not listed yet. On the F1 store (checked December 30, 2026) 16 of 19 3-day products are sold out, including Chicane 3. Three are on sale: general admission at HUF 81,400, Grid 3 grandstand at HUF 198,600 and the Hungaroring grandstand at HUF 311,100. General admission and the Hungaroring grandstand are marked last tickets",
     "seller": "Hungaroring (official ticket shop, linked from the circuit site)",
     "status": "On sale: **Confirmed**. Opening date: Not listed yet",
-    "source": "[gpticketshop.hu](https://gpticketshop.hu) · Dec 13; [F1 store Hungary listing](https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring) · Dec 25"
+    "source": "[gpticketshop.hu](https://gpticketshop.hu) · Dec 13; [F1 store Hungary listing](https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring) · Dec 30"
   },
   {
     "race": "Italy (Sep 3–5, sprint)",
-    "onSaleDate": "Amex presale Sep 17, 2026, 11:00 CEST / 10:00 UK, until Sep 24. General sale Thu, Sep 24, 2026, 12:00 CEST / 11:00 UK. On the F1 store (checked December 26, 2026) 11 of 18 3-day grandstands are sold out, including Prima Variante Esterna B (8B); the other 7 are on sale, from €899 for the Laterale Parabolica A and B stands",
+    "onSaleDate": "Amex presale Sep 17, 2026, 11:00 CEST / 10:00 UK, until Sep 24. General sale Thu, Sep 24, 2026, 12:00 CEST / 11:00 UK. On the F1 store (checked December 30, 2026) 11 of 19 3-day grandstands are sold out, including Prima Variante Esterna B (8B); the other 8 are on sale, from €899 for the Laterale Parabolica A and B stands; Biassono (7) costs €1,019",
     "seller": "Autodromo Nazionale Monza (TicketOne)",
     "status": "**Confirmed**",
-    "source": "[monzanet.it tickets](https://www.monzanet.it/en/tickets/); [Amex page](https://www.monzanet.it/en/monzagp-amex-2027/) · Nov 2; [F1 store Italy listing](https://ticketing.formula1.com/tickets/en/italy/general-admission-f1-monza) · Dec 26"
+    "source": "[monzanet.it tickets](https://www.monzanet.it/en/tickets/); [Amex page](https://www.monzanet.it/en/monzagp-amex-2027/) · Nov 2; [F1 store Italy listing](https://ticketing.formula1.com/tickets/en/italy/general-admission-f1-monza) · Dec 30"
   },
   {
     "race": "Spain, Madrid (Sep 10–12)",

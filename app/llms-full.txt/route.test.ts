@@ -177,7 +177,7 @@ describe("GET /llms-full.txt", () => {
 
     // Ticket status with its checked date.
     expect(text).toContain("Ticket status: On sale")
-    expect(text).toContain("checked December 25, 2026")
+    expect(text).toContain("checked December 30, 2026")
     expect(text).toContain("Official F1 ticket store")
 
     // Country practicalities.

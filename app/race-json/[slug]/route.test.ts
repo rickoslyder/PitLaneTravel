@@ -172,7 +172,7 @@ describe("GET /races/<slug>.json", () => {
     })
     expect(body.ticket_status).toMatchObject({
       status: "on_sale",
-      checked_on: "2026-12-25",
+      checked_on: "2026-12-30",
       seller: {
         name: "Official F1 ticket store",
         url: "https://ticketing.formula1.com/belgium/"
@@ -192,7 +192,7 @@ describe("GET /races/<slug>.json", () => {
       fetched_at: new Date(NOW.getTime() - 6 * HOUR).toISOString()
     })
     expect(body.checked_on.country).toBe("2026-12-24")
-    expect(body.checked_on.ticket_status).toBe("2026-12-25")
+    expect(body.checked_on.ticket_status).toBe("2026-12-30")
     expect(body.checked_on.plugs).toBe("2026-12-24")
     expect(body.checked_on.packing).toBe("2026-12-24")
     expect(body.checked_on.bag_policy).toBe("2026-12-24")

@@ -784,6 +784,9 @@ describe("adult fares set the headline price", () => {
       "T10 grandstand, adult, 3 days",
       "T10 grandstand, reduced (disability badge), 3 days",
       "T10 grandstand, child under 15, 3 days",
+      "T9 grandstand, adult, 3 days",
+      "T9 grandstand, reduced (disability badge), 3 days",
+      "T9 grandstand, child under 15, 3 days",
       "T3 grandstand, adult, 3 days",
       "T3 grandstand, reduced (disability badge), 3 days",
       "T3 grandstand, child under 15, 3 days"
