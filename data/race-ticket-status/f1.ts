@@ -151,7 +151,7 @@ const AUSTRIAN_GP_2027_PRICES: RaceTicketPrices = {
       covers: passFor("2027-07-09", "2027-07-11")
     }
   ],
-  note: "On the F1 store, the T3 grandstand child pass is marked last tickets, with 9 left, and each of the other eight T10, T9 and T3 grandstand passes has 10 left. General admission is sold out, and so is every other grandstand, including the Start-Ziel, Steiermark and Red Bull stands and the 3 Corner passes."
+  note: "The F1 store marks the T3 grandstand child pass (€42) as last tickets, so check the store before you plan around it for your family. The other T10, T9 and T3 grandstand passes are on sale too. General admission is sold out, and so is every other grandstand, including the Start-Ziel, Steiermark and Red Bull stands and the 3 Corner passes."
 }
 
 const BELGIAN_GP_2027_PRICES: RaceTicketPrices = {
@@ -269,35 +269,35 @@ const AZERBAIJAN_GP_2027_PRICES: RaceTicketPrices = {
 
 const BAHRAIN_GP_2027_PRICES: RaceTicketPrices = {
   headline:
-    "On the F1 store all 5 three-day grandstand passes are on sale at 15% off, from US$157.22 (Victory grandstand) to US$437.96 (Main Grandstand)",
+    "On the F1 store all 5 three-day grandstand passes are on sale at 10% off, from US$167.12 (Victory grandstand) to US$465.55 (Main Grandstand)",
   lines: [
     {
       label: "Victory Grandstand, 3 days",
-      price: "US$157.22",
+      price: "US$167.12",
       covers: passFor("2027-03-12", "2027-03-14")
     },
     {
       label: "University Grandstand, 3 days",
-      price: "US$168.45",
+      price: "US$179.06",
       covers: passFor("2027-03-12", "2027-03-14")
     },
     {
       label: "Beyon Grandstand, 3 days",
-      price: "US$291.98",
+      price: "US$310.37",
       covers: passFor("2027-03-12", "2027-03-14")
     },
     {
       label: "Turn 1 Grandstand, 3 days",
-      price: "US$314.44",
+      price: "US$334.24",
       covers: passFor("2027-03-12", "2027-03-14")
     },
     {
       label: "Main Grandstand, 3 days",
-      price: "US$437.96",
+      price: "US$465.55",
       covers: passFor("2027-03-12", "2027-03-14")
     }
   ],
-  note: "Nothing is sold out on the F1 store's listing, which sells grandstands only. The 15% discount is taken off US$184.96 to US$515.25."
+  note: "Nothing is sold out on the F1 store's listing, which sells grandstands only. The Early Bird price is 10% off the usual US$185.69 to US$517.28."
 }
 
 const SAUDI_ARABIAN_GP_2027_PRICES: RaceTicketPrices = {
@@ -457,7 +457,7 @@ const MEXICO_CITY_GP_2027_PRICES: RaceTicketPrices = {
 export const F1_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   "bahrain-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON_F1_STORE,
+    checkedOn: "2026-12-31",
     sellerUrl: "https://ticketing.formula1.com/bahrain/",
     sellerName: "Official F1 ticket store",
     prices: BAHRAIN_GP_2027_PRICES
@@ -533,7 +533,7 @@ export const F1_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "austrian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: "2026-12-30",
+    checkedOn: "2026-12-31",
     sellerUrl: "https://ticketing.formula1.com/austria/",
     sellerName: "Official F1 ticket store",
     prices: AUSTRIAN_GP_2027_PRICES

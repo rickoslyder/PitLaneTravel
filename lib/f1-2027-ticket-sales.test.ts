@@ -63,7 +63,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(guide!.body).not.toContain("buying-f1-tickets-safely")
     expect(guide!.body).toContain("Our only affiliate link here is to Airalo")
     expect(guide!.body).toContain("https://airalo.pxf.io/PzEM6e")
-    expect(guide!.updatedAt).toBe("2026-12-30")
+    expect(guide!.updatedAt).toBe("2026-12-31")
 
     const buckets = {
       Confirmed: 0,
@@ -309,14 +309,20 @@ describe("2027 F1 ticket on-sale guide", () => {
       const entry = RACE_TICKET_STATUS[slug]
       expect(entry.status, slug).toBe("on_sale")
       const dec29 = slug === "british-grand-prix-2027-f1-2027"
+      const dec31 = slug === "austrian-grand-prix-2027-f1-2027"
       const dec30 =
         slug === "monaco-grand-prix-2027-f1-2027" ||
-        slug === "austrian-grand-prix-2027-f1-2027" ||
         slug === "hungarian-grand-prix-2027-f1-2027" ||
         slug === "belgian-grand-prix-2027-f1-2027" ||
         slug === "italian-grand-prix-2027-f1-2027"
       expect(entry.checkedOn, slug).toBe(
-        dec30 ? "2026-12-30" : dec29 ? "2026-12-29" : "2026-12-17"
+        dec31
+          ? "2026-12-31"
+          : dec30
+            ? "2026-12-30"
+            : dec29
+              ? "2026-12-29"
+              : "2026-12-17"
       )
       expect(entry.prices?.lines.length ?? 0, slug).toBeGreaterThan(0)
       for (const part of parts) {
@@ -374,8 +380,8 @@ describe("2027 F1 ticket on-sale guide", () => {
     const headlines: Record<string, string[]> = {
       "bahrain-grand-prix-2027-f1-2027": [
         "all 5 three-day grandstand passes",
-        "15% off",
-        "US$157.22"
+        "10% off",
+        "US$167.12"
       ],
       "saudi-arabian-grand-prix-2027-f1-2027": [
         "all 4 three-day products",
@@ -407,7 +413,10 @@ describe("2027 F1 ticket on-sale guide", () => {
       const entry = RACE_TICKET_STATUS[slug]
       expect(entry.status, slug).toBe("on_sale")
       const japan = slug === "japanese-grand-prix-2027-f1-2027"
-      expect(entry.checkedOn, slug).toBe(japan ? "2026-12-21" : "2026-12-17")
+      const bahrain = slug === "bahrain-grand-prix-2027-f1-2027"
+      expect(entry.checkedOn, slug).toBe(
+        bahrain ? "2026-12-31" : japan ? "2026-12-21" : "2026-12-17"
+      )
       expect(entry.prices?.lines.length ?? 0, slug).toBeGreaterThan(0)
       for (const part of parts) {
         expect(entry.prices?.headline, `${slug}: ${part}`).toContain(part)
@@ -440,7 +449,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     }
 
     const rows: Record<string, string> = {
-      Bahrain: "all 5 three-day grandstand passes are on sale at 15% off",
+      Bahrain: "all 5 three-day grandstand passes are on sale at 10% off",
       "Saudi Arabia": "all 4 three-day products are on sale",
       Japan: "41 of 42 four-day passes are sold out",
       Miami: "the Turn 1 grandstand is sold out",
@@ -451,18 +460,23 @@ describe("2027 F1 ticket on-sale guide", () => {
     for (const [race, part] of Object.entries(rows)) {
       const row = f1TicketSales2027.find(r => r.race.startsWith(race))!
       const japan = race === "Japan"
+      const bahrain = race === "Bahrain"
       expect(row.status, race).toContain("**Confirmed**")
       expect(row.onSaleDate, race).toContain(
-        japan
-          ? "On the F1 store (checked December 21, 2026)"
-          : "On the F1 store (checked December 17, 2026)"
+        bahrain
+          ? "On the F1 store (checked December 31, 2026)"
+          : japan
+            ? "On the F1 store (checked December 21, 2026)"
+            : "On the F1 store (checked December 17, 2026)"
       )
       expect(row.onSaleDate, race).toContain(part)
       expect(row.onSaleDate.length, race).toBeLessThanOrEqual(560)
       expect(row.source, race).toContain(
         "https://ticketing.formula1.com/tickets/en/"
       )
-      expect(row.source, race).toContain(japan ? "Dec 21" : "Dec 17")
+      expect(row.source, race).toContain(
+        bahrain ? "Dec 31" : japan ? "Dec 21" : "Dec 17"
+      )
     }
 
     const guide = getGuide("f1-2027-ticket-on-sale-dates")

@@ -10,10 +10,10 @@ export type F1TicketSaleRow = {
 export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   {
     "race": "Bahrain (Mar 12–14, sprint)",
-    "onSaleDate": "On sale since Sep 20, 2026, with Early Bird discounts of up to 20%. On the F1 store (checked December 17, 2026) all 5 three-day grandstand passes are on sale at 15% off, from US$157.22 (Victory grandstand) to US$437.96 (Main Grandstand)",
+    "onSaleDate": "On sale since Sep 20, 2026, with Early Bird discounts of up to 20%. On the F1 store (checked December 31, 2026) all 5 three-day grandstand passes are on sale at 10% off, from US$167.12 (Victory grandstand) to US$465.55 (Main Grandstand)",
     "seller": "Bahrain International Circuit",
     "status": "**Confirmed**",
-    "source": "[bahraingp.com release](https://www.bahraingp.com/blog/news/bic-launches-ticket-sales-for-formula-1-gulf-air-bahrain-grand-prix-2027/) · Nov 2; [F1 store Bahrain listing](https://ticketing.formula1.com/tickets/en/bahrain/general-admission-f1-sakhir) · Dec 17"
+    "source": "[bahraingp.com release](https://www.bahraingp.com/blog/news/bic-launches-ticket-sales-for-formula-1-gulf-air-bahrain-grand-prix-2027/) · Nov 2; [F1 store Bahrain listing](https://ticketing.formula1.com/tickets/en/bahrain/general-admission-f1-sakhir) · Dec 31"
   },
   {
     "race": "Saudi Arabia (Mar 19–21)",

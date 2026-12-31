@@ -81,15 +81,15 @@ describe("raceKeyFacts ticket status", () => {
     const { prices, ...ticket } = facts.ticket!
     expect(ticket).toEqual({
       label: "On sale",
-      checkedOnLabel: "checked December 17, 2026",
+      checkedOnLabel: "checked December 31, 2026",
       sellerUrl: "https://ticketing.formula1.com/bahrain/",
       sellerName: "Official F1 ticket store"
     })
-    // The store's listing was read ticket type by ticket type on December 17.
+    // The store's listing was read ticket type by ticket type on December 31.
     expect(prices?.headline).toContain("all 5 three-day grandstand passes")
     expect(prices?.lines[0]).toEqual({
       label: "Victory Grandstand, 3 days",
-      price: "US$157.22",
+      price: "US$167.12",
       covers: passFor("2027-03-12", "2027-03-14")
     })
     expect(facts.circuit).toBe("Bahrain International Circuit")
