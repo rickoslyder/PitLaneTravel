@@ -63,7 +63,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(guide!.body).not.toContain("buying-f1-tickets-safely")
     expect(guide!.body).toContain("Our only affiliate link here is to Airalo")
     expect(guide!.body).toContain("https://airalo.pxf.io/PzEM6e")
-    expect(guide!.updatedAt).toBe("2026-12-31")
+    expect(guide!.updatedAt).toBe("2027-01-01")
 
     const buckets = {
       Confirmed: 0,
@@ -285,7 +285,7 @@ describe("2027 F1 ticket on-sale guide", () => {
         "from €285"
       ],
       "british-grand-prix-2027-f1-2027": [
-        "9 of 16 3-day grandstand products are sold out",
+        "10 of 16 3-day grandstand products are sold out",
         "from £635"
       ],
       "austrian-grand-prix-2027-f1-2027": [
@@ -295,8 +295,8 @@ describe("2027 F1 ticket on-sale guide", () => {
       ],
       "belgian-grand-prix-2027-f1-2027": ["29 of 34 ticket types", "€170"],
       "hungarian-grand-prix-2027-f1-2027": [
-        "3 of 19 3-day products",
-        "HUF 81,400",
+        "2 of 19 3-day products",
+        "HUF 198,600",
         "HUF 311,100"
       ],
       "italian-grand-prix-2027-f1-2027": ["8 of 19 3-day grandstands", "€899"],
@@ -308,20 +308,21 @@ describe("2027 F1 ticket on-sale guide", () => {
     for (const [slug, parts] of Object.entries(headlines)) {
       const entry = RACE_TICKET_STATUS[slug]
       expect(entry.status, slug).toBe("on_sale")
-      const dec29 = slug === "british-grand-prix-2027-f1-2027"
+      const jan1 =
+        slug === "british-grand-prix-2027-f1-2027" ||
+        slug === "hungarian-grand-prix-2027-f1-2027"
       const dec31 = slug === "austrian-grand-prix-2027-f1-2027"
       const dec30 =
         slug === "monaco-grand-prix-2027-f1-2027" ||
-        slug === "hungarian-grand-prix-2027-f1-2027" ||
         slug === "belgian-grand-prix-2027-f1-2027" ||
         slug === "italian-grand-prix-2027-f1-2027"
       expect(entry.checkedOn, slug).toBe(
-        dec31
-          ? "2026-12-31"
-          : dec30
-            ? "2026-12-30"
-            : dec29
-              ? "2026-12-29"
+        jan1
+          ? "2027-01-01"
+          : dec31
+            ? "2026-12-31"
+            : dec30
+              ? "2026-12-30"
               : "2026-12-17"
       )
       expect(entry.prices?.lines.length ?? 0, slug).toBeGreaterThan(0)
@@ -335,31 +336,30 @@ describe("2027 F1 ticket on-sale guide", () => {
     const rows: Record<string, string> = {
       Monaco: "no Monaco 3-day passes are listed",
       Britain:
-        "9 of 16 3-day grandstand products are sold out, including Abbey A",
+        "10 of 16 3-day grandstand products are sold out, including Abbey A and Woodcote B",
       Austria: "nine 3-day grandstand passes are on sale: T10 adult €520",
       Belgium: "The other 29 ticket types are on sale, from €170",
-      Hungary: "16 of 19 3-day products are sold out",
+      Hungary: "17 of 19 3-day products are sold out",
       Italy: "11 of 19 3-day grandstands are sold out",
       Azerbaijan:
         "16 of 18 4-day grandstand products are on sale, from US$504.12"
     }
     for (const [race, part] of Object.entries(rows)) {
       const row = f1TicketSales2027.find(r => r.race.startsWith(race))!
-      const dec29 = race === "Britain"
+      const jan1 = race === "Britain" || race === "Hungary"
       const dec30 =
         race === "Monaco" ||
         race === "Austria" ||
-        race === "Hungary" ||
         race === "Belgium" ||
         race === "Italy"
-      const storeCheck = dec30
-        ? "December 30"
-        : dec29
-          ? "December 29"
-          : "December 17"
-      const sourceDate = dec30 ? "Dec 30" : dec29 ? "Dec 29" : "Dec 17"
+      const storeCheck = jan1
+        ? "January 1, 2027"
+        : dec30
+          ? "December 30, 2026"
+          : "December 17, 2026"
+      const sourceDate = jan1 ? "Jan 1" : dec30 ? "Dec 30" : "Dec 17"
       expect(row.onSaleDate, race).toContain(
-        `On the F1 store (checked ${storeCheck}, 2026)`
+        `On the F1 store (checked ${storeCheck})`
       )
       expect(row.onSaleDate, race).toContain(part)
       expect(row.onSaleDate.length, race).toBeLessThanOrEqual(560)

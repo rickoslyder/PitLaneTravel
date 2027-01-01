@@ -346,7 +346,9 @@ describe("IndyCar 2027 guides", () => {
           ? "2026-12-07"
           : slug === "indycar-2027-ticket-on-sale-dates"
             ? "2026-12-22"
-            : "2026-12-21"
+            : slug === "indycar-race-trip-cost-2027"
+              ? "2027-01-01"
+              : "2026-12-21"
       )
       expect(guide!.author).toBe("PitLane Travel")
       expect(guide!.readingMinutes).toBeGreaterThan(5)
@@ -377,7 +379,9 @@ describe("IndyCar 2027 guides", () => {
           ? "2026-12-07"
           : slug === "indycar-2027-ticket-on-sale-dates"
             ? "2026-12-22"
-            : "2026-12-21"
+            : slug === "indycar-race-trip-cost-2027"
+              ? "2027-01-01"
+              : "2026-12-21"
       )
       expect(article.mainEntityOfPage["@id"]).toBe(canonical)
       expect(

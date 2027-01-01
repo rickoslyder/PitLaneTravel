@@ -26,16 +26,16 @@ export const barberIndycar2027Presentation: GuidePresentation = {
     {
       label: "General admission",
       value: "From US$34",
-      note: "Friday US$34, Saturday US$62.33, Sunday US$73.67, including fees",
+      note: "Friday US$34, Saturday US$62.33, Sunday US$78.20, including fees",
       sources: [
-        "General admission costs US$34 for Friday, US$62.33 for Saturday and US$73.67 for Sunday"
+        "General admission costs US$34 for Friday, US$62.33 for Saturday and US$78.20 for Sunday"
       ]
     },
     {
-      label: "Holiday Package",
-      value: "US$136",
-      note: "All three days, including fees; prices increase on January 1",
-      sources: ["or US$136 for all three days with the Holiday Package"]
+      label: "All three days",
+      value: "US$174.53",
+      note: "Three day tickets, including fees",
+      sources: ["Buying Friday, Saturday and Sunday general admission costs US$174.53 per person, including fees"]
     },
     {
       label: "Children",
@@ -62,7 +62,7 @@ export const barberIndycar2027Presentation: GuidePresentation = {
         type: "callout",
         tone: "answer",
         title: "Quick answer",
-        text: "Going all three days? The Holiday Package at US$136 costs less than three single days at US$170. Buying before January 1, 2027 avoids the announced price rise."
+        text: "Going all three days? Buy Friday, Saturday and Sunday general admission for US$174.53 in total, including fees. The Holiday Package sale is over."
       }
     ],
     "which-day-to-go": [

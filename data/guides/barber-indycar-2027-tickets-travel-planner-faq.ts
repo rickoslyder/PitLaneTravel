@@ -15,7 +15,7 @@ export const barberIndycar2027Faq = {
       name: "How much are Barber IndyCar 2027 tickets?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "General admission costs US$34 for Friday, US$62.33 for Saturday and US$73.67 for Sunday, including fees. The Holiday Package covers Saturday and Sunday with Friday included free, for US$136 including fees. The official ticket store says prices increase on January 1. Checked December 28, 2026."
+        text: "General admission costs US$34 for Friday, US$62.33 for Saturday and US$78.20 for Sunday, including fees. The Holiday Package sale is over. All three days cost US$174.53, including fees. Checked January 1, 2027."
       }
     },
     {

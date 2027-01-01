@@ -73,10 +73,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Britain (Jul 2–4, sprint)",
-    "onSaleDate": "General sale Sep 24, 2026. Presales: SRC members Sep 16–17, Amex Sep 21, camping bookers Sep 23. Hospitality from Sep 8 (Amex), then Sep 10. On the F1 store (checked December 29, 2026) 9 of 16 3-day grandstand products are sold out, including Abbey A; the other 7 are on sale, from £635 (Stirling A). General admission (£490) is sold out on the F1 store",
+    "onSaleDate": "General sale Sep 24, 2026. Presales: SRC members Sep 16–17, Amex Sep 21, camping bookers Sep 23. Hospitality from Sep 8 (Amex), then Sep 10. On the F1 store (checked January 1, 2027) 10 of 16 3-day grandstand products are sold out, including Abbey A and Woodcote B (£790); the other 6 are on sale, from £635 (Stirling A). General admission (£490) is sold out on the F1 store. National Pits Straight (£651) and Copse B (£782) are marked last tickets",
     "seller": "Silverstone",
     "status": "**Confirmed**",
-    "source": "[silverstone.co.uk](https://www.silverstone.co.uk/news/how-unlock-f1-presale-ticket-access-2027-british-grand-prix) · Nov 2; [F1 store Britain listing](https://ticketing.formula1.com/tickets/en/great-britain/general-admission-f1-silverstone) · Dec 29"
+    "source": "[silverstone.co.uk](https://www.silverstone.co.uk/news/how-unlock-f1-presale-ticket-access-2027-british-grand-prix) · Nov 2; [F1 store Britain listing](https://ticketing.formula1.com/tickets/en/great-britain/general-admission-f1-silverstone) · Jan 1"
   },
   {
     "race": "Austria (Jul 9–11)",
@@ -94,10 +94,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Hungary (Jul 30–Aug 1)",
-    "onSaleDate": "On sale, with some lines marked \"Sold out\" and some \"Last tickets\" (checked Dec 13, 2026). Opening date: Not listed yet. On the F1 store (checked December 30, 2026) 16 of 19 3-day products are sold out, including Chicane 3. Three are on sale: general admission at HUF 81,400, Grid 3 grandstand at HUF 198,600 and the Hungaroring grandstand at HUF 311,100. General admission and the Hungaroring grandstand are marked last tickets",
+    "onSaleDate": "On sale, with some lines marked \"Sold out\" and some \"Last tickets\" (checked Dec 13, 2026). Opening date: Not listed yet. On the F1 store (checked January 1, 2027) 17 of 19 3-day products are sold out, including general admission (HUF 81,400). Two are on sale: Grid 3 grandstand at HUF 198,600 and the Hungaroring grandstand at HUF 311,100, which is marked last tickets",
     "seller": "Hungaroring (official ticket shop, linked from the circuit site)",
     "status": "On sale: **Confirmed**. Opening date: Not listed yet",
-    "source": "[gpticketshop.hu](https://gpticketshop.hu) · Dec 13; [F1 store Hungary listing](https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring) · Dec 30"
+    "source": "[gpticketshop.hu](https://gpticketshop.hu) · Dec 13; [F1 store Hungary listing](https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring) · Jan 1"
   },
   {
     "race": "Italy (Sep 3–5, sprint)",

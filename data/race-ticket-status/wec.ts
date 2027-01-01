@@ -73,51 +73,41 @@ const SPA_WEC_2027_PRICES: RaceTicketPrices = {
 
 const IMOLA_WEC_2027_PRICES: RaceTicketPrices = {
   headline:
-    "Race-day general admission (Sunday) is from €45, and weekend general admission is €55 until December 31, 2026, then €60 from January 1, 2027 and €65 from April 5, 2027",
+    "Race-day general admission (Sunday) is from €50, and weekend general admission is €60 until April 4, 2027, then €65 from April 5, 2027",
   lines: [
-    {
-      label: "Weekend general admission, three days, early-bird phase 1",
-      price: "€55",
-      covers: passFor("2027-04-09", "2027-04-11")
-    },
     {
       label: "Weekend general admission, three days, early-bird phase 2",
       price: "€60",
       covers: passFor("2027-04-09", "2027-04-11")
     },
     {
-      label: "Weekend general admission, three days, event week",
-      price: "€65",
-      covers: passFor("2027-04-09", "2027-04-11")
-    },
-    {
       label: "Friday general admission",
-      price: "From €22",
+      price: "From €27.50",
       covers: onDay("2027-04-09")
     },
     {
       label: "Saturday general admission",
-      price: "From €33",
+      price: "From €40",
       covers: onDay("2027-04-10")
     },
     {
       label: "Sunday general admission (race day)",
-      price: "From €45",
+      price: "From €50",
       covers: onDay("2027-04-11")
     },
     {
       label: "Weekend general admission with paddock",
-      price: "From €125",
+      price: "From €130",
       covers: passFor("2027-04-09", "2027-04-11")
     },
     {
       label: "Weekend general admission with paddock and pit walk",
-      price: "From €140",
+      price: "From €145",
       covers: passFor("2027-04-09", "2027-04-11")
     },
     {
       label: "Weekend general admission, ages 13 to 24 and over 65",
-      price: "From €35",
+      price: "From €40",
       covers: passFor("2027-04-09", "2027-04-11")
     },
     {
@@ -126,7 +116,7 @@ const IMOLA_WEC_2027_PRICES: RaceTicketPrices = {
       covers: unknownCoverage
     }
   ],
-  note: "Prices are in euros including VAT, from the circuit's 2027 price list. Early-bird phase 1 runs to December 31, 2026 and phase 2 from January 1, 2027 to the week of the event. Tickets are not personalized, seating in the open grandstands is unreserved, and paddock and pit walk access is sold as an add-on. Children pay for paddock and pit walk access."
+  note: "Prices are in euros including VAT, from the circuit's 2027 price list. The first early-bird phase ended December 31, 2026. Second-phase prices apply from January 1, 2027 through April 4, 2027, and prices rise on April 5, 2027. Tickets are not personalized, seating in the open grandstands is unreserved, and paddock and pit walk access is sold as an add-on. Children pay for paddock and pit walk access."
 }
 
 const LE_MANS_2027_PRICES: RaceTicketPrices = {
@@ -398,7 +388,7 @@ export const WEC_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "6-hours-of-imola-2027-wec-2027": {
     status: "on_sale",
-    checkedOn: "2026-12-15",
+    checkedOn: "2027-01-01",
     sellerUrl: "https://www.autodromoimola.it/en/wec/tickets-wec/",
     sellerName: "Autodromo Imola",
     onSaleDate: "2026-06-16",
