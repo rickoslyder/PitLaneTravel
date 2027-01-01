@@ -52,7 +52,7 @@ const ROUNDS = [
     sellerName: "Autodromo Imola",
     sellerUrl: "https://www.autodromoimola.it/en/wec/tickets-wec/",
     label: "On sale since June 16, 2026",
-    price: "€55"
+    price: "€60"
   }
 ] as const
 
@@ -109,15 +109,18 @@ function renderHub(round: (typeof ROUNDS)[number]) {
 describe("2027 WEC ticket status for Fuji, Le Mans and Imola", () => {
   it.each(ROUNDS)("records $name as on sale at its official seller", round => {
     const entry = RACE_TICKET_STATUS[round.slug]
+    const imola = round.slug === "6-hours-of-imola-2027-wec-2027"
     expect(entry).toMatchObject({
       status: "on_sale",
-      checkedOn: "2026-12-15",
+      checkedOn: imola ? "2027-01-01" : "2026-12-15",
       sellerName: round.sellerName,
       sellerUrl: round.sellerUrl
     })
     expect(ticketKeyFact(round.slug)).toMatchObject({
       label: round.label,
-      checkedOnLabel: "checked December 15, 2026",
+      checkedOnLabel: imola
+        ? "checked January 1, 2027"
+        : "checked December 15, 2026",
       sellerUrl: round.sellerUrl
     })
     const prices = entry.prices!
@@ -137,13 +140,18 @@ describe("2027 WEC ticket status for Fuji, Le Mans and Imola", () => {
       sellerName: round.sellerName
     })
     expect(html).toMatch(/<h2 id="tickets"/)
-    expect(html).toContain(`${round.label} (checked December 15, 2026)`)
+    expect(html).toContain(
+      `${round.label} (checked ${round.slug === "6-hours-of-imola-2027-wec-2027" ? "January 1, 2027" : "December 15, 2026"})`
+    )
     expect(html).toContain(`href="${round.sellerUrl}"`)
     expect(html).toContain(`href="/races/${round.slug}"`)
     expect(hub.sources).toContainEqual({
       label: `${round.sellerName}: ${round.name}`,
       url: round.sellerUrl,
-      checkedOn: "December 15, 2026"
+      checkedOn:
+        round.slug === "6-hours-of-imola-2027-wec-2027"
+          ? "January 1, 2027"
+          : "December 15, 2026"
     })
     expect(hub.faqs.map(faq => faq.sectionId)).toContain("tickets")
   })

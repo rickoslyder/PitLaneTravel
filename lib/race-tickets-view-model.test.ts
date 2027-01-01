@@ -1164,15 +1164,15 @@ describe("age-band and concession tiers never set the headline price", () => {
       "2027-04-09T09:00:00.000Z",
       "2027-04-11T15:00:00.000Z"
     )
-    // Not the concession's €35 (or €70 for two).
-    expect(tickets.from?.amount).not.toBe(35)
+    // Not the concession's €40 (or €80 for two).
+    expect(tickets.from?.amount).not.toBe(40)
     expect(featured?.name).not.toMatch(/ages/)
     expect(tickets.from?.productId).toBe(featured?.id)
-    // The cheapest adult race-day line is the Sunday ticket at €45; the adult
-    // weekend general admission (from €55) sets the €110 for two.
-    expect(tickets.from).toMatchObject({ amount: 45, text: "€45" })
-    expect(cost).toContain("Weekend general admission: €110 for two.")
-    expect(cost).not.toContain("€70")
+    // The cheapest adult race-day line is the Sunday ticket at €50; the adult
+    // weekend general admission (€60) sets the €120 for two.
+    expect(tickets.from).toMatchObject({ amount: 50, text: "€50" })
+    expect(cost).toContain("Weekend general admission: €120 for two.")
+    expect(cost).not.toContain("€80")
     expect(products.map(product => product.name)).toContain(
       "Weekend general admission, ages 13 to 24 and over 65"
     )
@@ -1302,13 +1302,13 @@ describe("the price reader reads every stored price form", () => {
       finished: false
     })
 
-  it("British Grand Prix 2027: the seven 3-day grandstands set the price", () => {
+  it("British Grand Prix 2027: the six 3-day grandstands set the price", () => {
     const tickets = live(
       "british-grand-prix-2027-f1-2027",
       "2027-07-04T14:00:00.000Z"
     )
     expect(tickets.from).toMatchObject({ amount: 635, text: "£635" })
-    expect(tickets.offerCount).toBe(7)
+    expect(tickets.offerCount).toBe(6)
     expect(tickets.layout).not.toBe("none")
   })
 
@@ -1403,14 +1403,14 @@ describe("F1 store sell-out copy, December 25, 2026", () => {
       "Hungarian Grand Prix",
       "2027-08-01T13:00:00.000Z"
     )
-    expect(tickets.from?.text).toBe("HUF 81,400")
-    expect(tickets.from?.amount).toBe(81400)
+    expect(tickets.from?.text).toBe("HUF 198,600")
+    expect(tickets.from?.amount).toBe(198600)
     expect(tickets.from?.currency).toBe("HUF")
     const featured = tickets.sellers
       .flatMap(seller => seller.products)
       .find(product => product.id === tickets.featuredProductId)
-    expect(featured?.name).toBe("General admission, 3 days")
-    expect(featured?.priceText).toBe("HUF 81,400")
+    expect(featured?.name).toBe("Grid 3 grandstand, 3 days")
+    expect(featured?.priceText).toBe("HUF 198,600")
     expect(
       tickets.sellers
         .flatMap(seller => seller.products)
@@ -1418,7 +1418,7 @@ describe("F1 store sell-out copy, December 25, 2026", () => {
         ?.priceText
     ).toBe("HUF 311,100")
     expect(cell(tickets, "cost")).toContain(
-      "General admission, 3-day pass: HUF 162,800 for two."
+      "Grid 3 grandstand, 3-day pass: HUF 397,200 for two."
     )
     expect(cell(tickets, "cost")).toContain(
       "Hungaroring grandstand (main straight), 3-day pass: HUF 622,200 for two."

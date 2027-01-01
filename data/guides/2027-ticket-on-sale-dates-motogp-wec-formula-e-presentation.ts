@@ -54,10 +54,10 @@ export const motogpWecFormulaETicketSalesPresentation: GuidePresentation = {
         },
         eyebrow: "WEC",
         title: "Imola",
-        badge: "Early-bird prices",
+        badge: "Second-phase prices",
         rows: [
           { label: "Dates", value: "Apr 9–11" },
-          { label: "Early bird ends", value: "December 31, 2026" }
+          { label: "Prices rise", value: "April 5, 2027" }
         ],
         href: "/circuits/autodromo-enzo-e-dino-ferrari"
       },
@@ -108,9 +108,9 @@ export const motogpWecFormulaETicketSalesPresentation: GuidePresentation = {
     },
     {
       label: "Next deadline",
-      value: "Imola early bird",
-      note: "WEC prices rise after December 31, 2026",
-      sources: ["Imola's WEC early-bird runs to December 31"]
+      value: "Mexico City E-Prix",
+      note: "Formula E prices rise on January 11, 2027",
+      sources: ["Mexico City E-Prix ticket prices rise on January 11, 2027"]
     },
     {
       label: "Monaco E-Prix",
@@ -196,7 +196,7 @@ export const motogpWecFormulaETicketSalesPresentation: GuidePresentation = {
             eyebrow: "Eight rounds",
             rows: [
               { label: "Qatar 1812 km", value: "Mar 25–27" },
-              { label: "Imola, early-bird prices", value: "Apr 9–11" },
+              { label: "Imola, second-phase prices", value: "Apr 9–11" },
               { label: "Silverstone", value: "Apr 23–25" },
               { label: "Spa-Francorchamps", value: "May 13–15" },
               { label: "Le Mans 24 Hours", value: "Jun 6 and 8–13" },
@@ -345,15 +345,19 @@ export const motogpWecFormulaETicketSalesPresentation: GuidePresentation = {
           },
           {
             when: "December 31, 2026",
-            what: "Imola early-bird prices end",
-            detail: "The second phase starts on January 1, 2027",
-            highlight: true
+            what: "Imola's first early-bird prices ended",
+            detail: "The second phase started on January 1, 2027",
+            highlight: false
           },
           {
             when: "January 11, 2027",
             what: "Mexico City E-Prix ticket prices rise",
             detail: "According to Formula E's page",
             highlight: true
+          },
+          {
+            when: "April 5, 2027",
+            what: "Imola WEC prices rise again"
           }
         ]
       }

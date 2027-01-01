@@ -59,7 +59,7 @@ const MONACO_GP_2027_PRICES: RaceTicketPrices = {
 
 const BRITISH_GP_2027_PRICES: RaceTicketPrices = {
   headline:
-    "On the F1 store 9 of 16 3-day grandstand products are sold out, including Abbey A; the other 7 are on sale, from £635",
+    "On the F1 store 10 of 16 3-day grandstand products are sold out, including Abbey A and Woodcote B; the other 6 are on sale, from £635",
   lines: [
     {
       label: "Stirling A grandstand (uncovered), 3 days",
@@ -90,15 +90,10 @@ const BRITISH_GP_2027_PRICES: RaceTicketPrices = {
       label: "Copse B grandstand (covered), 3 days",
       price: "£782",
       covers: passFor("2027-07-02", "2027-07-04")
-    },
-    {
-      label: "Woodcote B grandstand (covered), 3 days",
-      price: "£790",
-      covers: passFor("2027-07-02", "2027-07-04")
     }
   ],
-  note: "Sold out on the F1 store: general admission (£490), Hamilton Straight A and B, Abbey A and B, Club Corner, Village B, Becketts, Chapel and Woodcote A.",
-  otherPrices: [{ price: "£490", reason: "sold_out" }]
+  note: "Sold out on the F1 store: general admission (£490), Hamilton Straight A and B, Abbey A and B, Club Corner, Village B, Becketts, Chapel, Woodcote A and Woodcote B (£790). National Pits Straight (£651) and Copse B (£782) are marked last tickets.",
+  otherPrices: [{ price: "£490", reason: "sold_out" }, { price: "£790", reason: "sold_out" }]
 }
 
 const AUSTRIAN_GP_2027_PRICES: RaceTicketPrices = {
@@ -189,13 +184,8 @@ const BELGIAN_GP_2027_PRICES: RaceTicketPrices = {
 
 const HUNGARIAN_GP_2027_PRICES: RaceTicketPrices = {
   headline:
-    "On the F1 store 3 of 19 3-day products are still on sale: general admission at HUF 81,400, Grid 3 grandstand at HUF 198,600 and the main-straight Hungaroring grandstand at HUF 311,100",
+    "On the F1 store 2 of 19 3-day products are still on sale: Grid 3 grandstand at HUF 198,600 and the main-straight Hungaroring grandstand at HUF 311,100",
   lines: [
-    {
-      label: "General admission, 3 days",
-      price: "HUF 81,400",
-      covers: passFor("2027-07-30", "2027-08-01")
-    },
     {
       label: "Grid 3 grandstand, 3 days",
       price: "HUF 198,600",
@@ -207,7 +197,11 @@ const HUNGARIAN_GP_2027_PRICES: RaceTicketPrices = {
       covers: passFor("2027-07-30", "2027-08-01")
     }
   ],
-  note: "The other 16 three-day products are sold out, including the Chicane 3 grandstand (HUF 148,400), which has sold out since the December 17 check. The rest are the Platinum, T1, Pit Exit 1 and 2, Chicane 1, 2 and 4, Apex 1 and 2, Fan 1, Grid 1 and 2, Grand Prix 1 and 2, and Podium grandstands. The F1 store shows 10 tickets left for each of general admission, Grid 3 and the Hungaroring grandstand, and marks general admission and the Hungaroring grandstand as last tickets."
+  note: "The other 17 three-day products are sold out on the F1 store, including general admission (HUF 81,400) and the Chicane 3 grandstand (HUF 148,400). The rest are the Platinum, T1, Pit Exit 1 and 2, Chicane 1, 2 and 4, Apex 1 and 2, Fan 1, Grid 1 and 2, Grand Prix 1 and 2, and Podium grandstands. The Hungaroring grandstand is marked last tickets. Hungaroring's own ticket shop, gpticketshop.hu, still lists weekend general admission at €170 (checked January 1, 2027).",
+  otherPrices: [
+    { price: "HUF 81,400", reason: "sold_out" },
+    { price: "HUF 148,400", reason: "sold_out" }
+  ]
 }
 
 const ITALIAN_GP_2027_PRICES: RaceTicketPrices = {
@@ -526,7 +520,7 @@ export const F1_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "british-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: "2026-12-29",
+    checkedOn: "2027-01-01",
     sellerUrl: "https://ticketing.formula1.com/great-britain/",
     sellerName: "Official F1 ticket store",
     prices: BRITISH_GP_2027_PRICES
@@ -547,7 +541,7 @@ export const F1_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "hungarian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: "2026-12-30",
+    checkedOn: "2027-01-01",
     sellerUrl: "https://ticketing.formula1.com/hungary/",
     sellerName: "Official F1 ticket store",
     prices: HUNGARIAN_GP_2027_PRICES
