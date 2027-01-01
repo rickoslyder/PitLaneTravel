@@ -4,10 +4,26 @@ export const motogp2027FirstTimerFaq = {
   mainEntity: [
     {
       "@type": "Question",
+      name: "What time does the MotoGP race start in 2027?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "At most rounds the MotoGP Grand Prix starts at 15:00 local time on Sunday, after the Moto3 race at 12:00 and the Moto2 race at 13:20, according to MotoGP's start times announcement of December 11, 2026. Eight rounds differ: Qatar starts at 20:00, the United States, Germany, San Marino and Japan at 14:00, the Netherlands and Czechia at 16:00, and Australia at 16:30. Checked on motogp.com on December 23, 2026."
+      }
+    },
+    {
+      "@type": "Question",
       name: "What is new at a MotoGP weekend in 2027?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "MotoGP's official 2027 calendar announcement lists new 850cc bikes, a new tyre supplier in Pirelli and a new-look weekend with a Friday afternoon qualifying session for the Sprint, creating distinct grids for the Sprint and the Grand Prix at every round. There are 22 rounds, from Thailand on March 7 to Valencia on November 28. Checked on motogp.com on November 28, 2026."
+        text: "MotoGP's official 2027 calendar announcement lists new 850cc bikes, a new tyre supplier in Pirelli and a new-look weekend with a Friday afternoon qualifying session for the Sprint, creating distinct grids for the Sprint and the Grand Prix at every round. There are 22 rounds, from Thailand on March 7 to Valencia on November 28. MotoGP's start times announcement of December 11, 2026 adds that, at most rounds, the Saturday Sprint starts at 16:00 and the Sunday Grand Prix at 15:00 local time, that the Sunday warm-up has been removed, and that the Hero Walk is now part of Saturday's programme. Checked on motogp.com on December 23, 2026."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Will MotoGP have a separate paddock from Moto2 and Moto3 in 2027?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes, at some circuits. Reports of December 14, 2026 say MotoGP's promoter has told Moto2 and Moto3 teams that the MotoGP paddock will be separated from theirs from 2027, starting gradually at circuits where the infrastructure allows, with access to each area depending on passes and accreditation. Which circuits split first in 2027, and whether fan paddock passes or guided tours change, had not been published on December 23, 2026. If paddock access matters to you, check exactly what your ticket or package includes for your round before you buy."
       }
     },
     {
@@ -23,23 +39,7 @@ export const motogp2027FirstTimerFaq = {
       name: "What are MotoGP Premier packages?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "They are official ticket packages that add experiences to a reserved seat or hospitality. MotoGP's own 2027 planning page lists a Rider Package with a guided paddock tour, a Trophy Package with a guided lap on an open-platform truck and a photo with the World Champions Trophy, and a Chicane Package with a paddock tour, a team garage experience and a team event with a rider Q&A. A waitlist exists for rounds not yet on sale. Checked on motogp.com on November 28, 2026."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "How do Silverstone's MotoGP weekend ticket days compare?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "In its refund policy, Silverstone splits a British Grand Prix MotoGP weekend ticket as 15 per cent Friday, 35 per cent Saturday and 50 per cent Sunday. That is how a refund is apportioned if named sessions are cancelled, not a recommendation, but it shows how the circuit weights the days. Checked on Silverstone's refund policy on November 28, 2026."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "Do children go free at MotoGP races?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "It depends on the circuit. For the 2027 Qatar round, Lusail International Circuit says a full-price adult ticket holder can book up to six free tickets for children under 12 if they are registered at purchase, and children aged two and under enter free without a ticket. Check each circuit's own ticket page before you buy. Checked on the circuit's announcement of November 10, 2026."
+        text: "They are official ticket packages that add experiences to a three-day grandstand ticket or hospitality. The official MotoGP Premier ticket packages page lists five packages: Rookie with an exclusive pit lane walk and a guided paddock tour, Rider with a guided track tour, Hero with a team garage experience and a MotoGP rider appearance, Champion with paddock insider access and a photo on the winners' podium, and Legend with a paddock tour, a World Champions Trophy photo opportunity and a day of premium hospitality. A waitlist exists for rounds not yet on sale. Checked on the official MotoGP Premier ticket packages page on December 23, 2026."
       }
     },
     {
