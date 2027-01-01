@@ -68,7 +68,12 @@ export default function ImageUpload({
   const [urlInput, setUrlInput] = useState("")
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [lastUploadedUrl, setLastUploadedUrl] = useState<string | null>(null)
-  const supabase = createClientComponentClient()
+  const supabase = createClientComponentClient({
+    supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
+    supabaseKey:
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  })
 
   const needsMigration = imageUrl && !imageUrl.startsWith(SUPABASE_URL)
 
