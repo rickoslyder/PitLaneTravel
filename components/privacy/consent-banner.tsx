@@ -37,7 +37,7 @@ body {
   position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
-  column-gap: 0.0625rem;
+  column-gap: 0.5rem;
   padding: 0 0.25rem max(0.125rem, env(safe-area-inset-bottom));
 }
 [data-analytics-consent-bar] [data-analytics-consent-copy] {
@@ -66,7 +66,7 @@ body {
   justify-content: center;
   min-width: 2.75rem;
   min-height: 2.75rem;
-  padding-inline: 0;
+  padding-inline: 0.25rem;
   font-size: 0.75rem;
   line-height: 1rem;
 }
@@ -75,9 +75,11 @@ body {
   font-size: 0.75rem;
   line-height: 1rem;
 }
-@media (max-width: 359px) {
+@media (max-width: 767px) {
   [data-analytics-consent-bar] [data-analytics-consent-actions] button {
+    padding-inline: 0.5rem;
     white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 @media (min-width: 768px) {

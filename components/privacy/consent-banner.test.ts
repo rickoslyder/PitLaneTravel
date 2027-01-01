@@ -203,6 +203,14 @@ describe("consent banner markup", () => {
     )
     expect(html).toContain("min-width: 2.75rem")
     expect(html).toContain("min-height: 2.75rem")
+    expect(html).toContain("column-gap: 0.5rem")
+    const mobile = html.slice(
+      html.indexOf("@media (max-width: 767px)"),
+      html.indexOf("@media (min-width: 768px)")
+    )
+    expect(mobile).toContain("padding-inline: 0.5rem")
+    expect(mobile).toContain("white-space: normal")
+    expect(mobile).toContain("overflow-wrap: anywhere")
     expect(html).toContain(
       "padding: 0.25rem 0.625rem max(0.25rem, env(safe-area-inset-bottom))"
     )
