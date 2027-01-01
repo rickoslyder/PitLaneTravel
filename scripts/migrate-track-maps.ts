@@ -5,10 +5,11 @@ import dotenv from "dotenv"
 dotenv.config({ path: ".env.local" })
 
 // Initialize Supabase client
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-)
+const supabaseUrl =
+  process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
+const supabaseServiceKey =
+  process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
+const supabase = createClient(supabaseUrl!, supabaseServiceKey!)
 
 async function downloadImage(url: string): Promise<Buffer> {
   const response = await fetch(url)
@@ -38,11 +39,15 @@ interface Circuit {
 async function migrateTrackMaps() {
   try {
     // Verify environment variables
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
-      throw new Error("NEXT_PUBLIC_SUPABASE_URL is not defined")
+    if (!supabaseUrl) {
+      throw new Error(
+        "SUPABASE_URL or NEXT_PUBLIC_SUPABASE_URL is not defined"
+      )
     }
-    if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
-      throw new Error("SUPABASE_SERVICE_ROLE_KEY is not defined")
+    if (!supabaseServiceKey) {
+      throw new Error(
+        "SUPABASE_SECRET_KEY or SUPABASE_SERVICE_ROLE_KEY is not defined"
+      )
     }
 
     // 1. Fetch all circuits with track map URLs
