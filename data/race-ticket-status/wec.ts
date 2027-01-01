@@ -116,7 +116,7 @@ const IMOLA_WEC_2027_PRICES: RaceTicketPrices = {
       covers: unknownCoverage
     }
   ],
-  note: "Prices are in euros including VAT, from the circuit's 2027 price list. The first early-bird phase ended December 31, 2026. Second-phase prices apply from January 1, 2027 through April 4, 2027, and prices rise on April 5, 2027. Tickets are not personalized, seating in the open grandstands is unreserved, and paddock and pit walk access is sold as an add-on. Children pay for paddock and pit walk access."
+  note: "Prices are in euros including VAT, from the circuit's 2027 price list. The first early-bird phase ended December 31, 2026. Second-phase prices apply from January 1, 2027 through April 4, 2027, and prices rise on April 5, 2027. Tickets are not personalised, seating in the open grandstands is unreserved, and paddock and pit walk access is sold as an add-on. Children pay for paddock and pit walk access."
 }
 
 const LE_MANS_2027_PRICES: RaceTicketPrices = {

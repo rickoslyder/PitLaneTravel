@@ -197,7 +197,7 @@ const HUNGARIAN_GP_2027_PRICES: RaceTicketPrices = {
       covers: passFor("2027-07-30", "2027-08-01")
     }
   ],
-  note: "The other 17 three-day products are sold out on the F1 store, including general admission (HUF 81,400) and the Chicane 3 grandstand (HUF 148,400). The rest are the Platinum, T1, Pit Exit 1 and 2, Chicane 1, 2 and 4, Apex 1 and 2, Fan 1, Grid 1 and 2, Grand Prix 1 and 2, and Podium grandstands. The Hungaroring grandstand is marked last tickets.",
+  note: "The other 17 three-day products are sold out on the F1 store, including general admission (HUF 81,400) and the Chicane 3 grandstand (HUF 148,400). The rest are the Platinum, T1, Pit Exit 1 and 2, Chicane 1, 2 and 4, Apex 1 and 2, Fan 1, Grid 1 and 2, Grand Prix 1 and 2, and Podium grandstands. The Hungaroring grandstand is marked last tickets. Hungaroring's own ticket shop, gpticketshop.hu, still lists weekend general admission at €170 (checked January 1, 2027).",
   otherPrices: [
     { price: "HUF 81,400", reason: "sold_out" },
     { price: "HUF 148,400", reason: "sold_out" }

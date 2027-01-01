@@ -94,10 +94,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Hungary (Jul 30–Aug 1)",
-    "onSaleDate": "On sale, with some lines marked \"Sold out\" and some \"Last tickets\" (checked Dec 13, 2026). Opening date: Not listed yet. On the F1 store (checked January 1, 2027) 17 of 19 3-day products are sold out, including general admission (HUF 81,400). Two are on sale: Grid 3 grandstand at HUF 198,600 and the Hungaroring grandstand at HUF 311,100, which is marked last tickets",
+    "onSaleDate": "On sale, with some lines marked \"Sold out\" and some \"Last tickets\" (checked Dec 13, 2026). Opening date: Not listed yet. On the F1 store (checked January 1, 2027) 17 of 19 3-day products are sold out, including general admission (HUF 81,400). Two are on sale: Grid 3 grandstand at HUF 198,600 and the Hungaroring grandstand at HUF 311,100, which is marked last tickets. Hungaroring's own ticket shop still lists weekend general admission at €170 (checked January 1, 2027)",
     "seller": "Hungaroring (official ticket shop, linked from the circuit site)",
     "status": "On sale: **Confirmed**. Opening date: Not listed yet",
-    "source": "[gpticketshop.hu](https://gpticketshop.hu) · Dec 13; [F1 store Hungary listing](https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring) · Jan 1"
+    "source": "[gpticketshop.hu](https://gpticketshop.hu) · Jan 1; [F1 store Hungary listing](https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring) · Jan 1"
   },
   {
     "race": "Italy (Sep 3–5, sprint)",
