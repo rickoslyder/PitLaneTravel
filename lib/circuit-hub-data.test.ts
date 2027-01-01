@@ -436,6 +436,41 @@ describe("circuit hub races", () => {
       "race-2027"
     ])
   })
+
+  it("keeps the previous season linked when a new calendar year starts", () => {
+    const { hub, html } = render(
+      input({
+        now: new Date("2027-01-01T00:00:00.000Z"),
+        races: [
+          race({
+            id: "past-2026",
+            name: "Earlier Race 2026",
+            slug: "earlier-race-2026",
+            season: 2026,
+            date: "2026-03-01T00:00:00.000Z",
+            weekend_start: null,
+            weekend_end: null,
+            status: "completed"
+          }),
+          race({
+            id: "past-2025",
+            name: "Much Earlier Race 2025",
+            slug: "much-earlier-race-2025",
+            season: 2025,
+            date: "2025-03-01T00:00:00.000Z",
+            weekend_start: null,
+            weekend_end: null,
+            status: "completed"
+          })
+        ]
+      })
+    )
+
+    expect(hub.finishedRaces.map(entry => entry.id)).toEqual(["past-2026"])
+    expect(hub.sections.map(section => section.id)).toContain("races")
+    expect(html).toContain('href="/races/earlier-race-2026"')
+    expect(html).not.toContain('href="/races/much-earlier-race-2025"')
+  })
 })
 
 /** A circuit with no licensed photograph in the repository. */

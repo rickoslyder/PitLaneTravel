@@ -6,8 +6,10 @@ import { describe, expect, it, vi } from "vitest"
 import { RaceCalendarControls } from "@/components/races/race-calendar-controls"
 import {
   ListingCardView,
+  raceListingListStyles,
   type ListingCardModel
 } from "@/components/races/race-listing-card-view"
+import { SkipLink } from "@/components/skip-link"
 import { SeriesBadge } from "@/components/series/series-badge"
 import { racesCriticalCss } from "@/lib/races-critical-css"
 import {
@@ -16,7 +18,8 @@ import {
 } from "@/lib/races-critical-css-build"
 
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: vi.fn() })
+  useRouter: () => ({ push: vi.fn() }),
+  usePathname: () => "/races"
 }))
 
 const root = process.cwd()
@@ -118,6 +121,32 @@ describe("/races card actions", () => {
     )
     expect(html).toContain("background-color:#e10600")
     expect(html).not.toContain("data-series-badge")
+  })
+})
+
+describe("/races inline targets", () => {
+  it("makes seller and locator-credit links at least 44px on this page only", () => {
+    expect(raceListingListStyles).toContain(
+      "[data-races-listing] [data-ticket-note] a{display:inline-flex;align-items:center;min-width:44px;min-height:44px}"
+    )
+    expect(raceListingListStyles).toContain(
+      "[data-races-listing] .race-map-credit a{display:inline-flex;align-items:center;min-width:44px;min-height:44px}"
+    )
+    expect(raceListingListStyles).toContain(
+      "[data-races-listing] .race-map-credit{padding-block:0}"
+    )
+  })
+
+  it("makes the skip and photograph-credit links 44px targets", () => {
+    const skip = renderToStaticMarkup(createElement(SkipLink))
+    expect(skip).toContain("size-11")
+    expect(skip).toContain("sr-only")
+    expect(skip).toContain("focus:not-sr-only")
+
+    const page = read("components/races/RacesPage.tsx")
+    expect(page).toMatch(
+      /href="\/image-credits"[\s\S]*?className="[^"]*min-h-11 min-w-11[^"]*"/
+    )
   })
 })
 

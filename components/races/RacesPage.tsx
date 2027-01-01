@@ -91,7 +91,7 @@ export function RacesPage({
           <p className="text-muted-foreground mt-6 text-center text-sm">
             <Link
               href="/image-credits"
-              className="underline underline-offset-2"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center underline underline-offset-2"
             >
               Photograph credits
             </Link>

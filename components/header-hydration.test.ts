@@ -57,6 +57,9 @@ describe("header hydration", () => {
     const markup = renderToStaticMarkup(createElement(Header))
     const style = /<style>([\s\S]*?)<\/style>/.exec(markup)?.[1] ?? ""
     expect(style).toContain(
+      "[data-site-header]{min-height:var(--site-header-height,4rem)}"
+    )
+    expect(style).toContain(
       "[data-auth-slot-placeholder]{display:block;grid-area:1/1;height:2.75rem;width:4.65625rem}"
     )
     expect(style).toContain(
@@ -66,6 +69,17 @@ describe("header hydration", () => {
       "@media (min-width:1024px){[data-auth-slot-placeholder]{width:11.65rem}"
     )
     expect(style).toContain("@media (max-width:359px){")
+  })
+
+  it("keeps both Sign up buttons on the ink primary style", () => {
+    const source = readFileSync(
+      path.join(process.cwd(), "components/header.tsx"),
+      "utf8"
+    )
+    const buttons = source.match(
+      /<Button className="bg-foreground text-background hover:bg-foreground\/90 hover:text-background/g
+    )
+    expect(buttons).toHaveLength(2)
   })
 
   it("lets the auth block replace the placeholder after mount", () => {

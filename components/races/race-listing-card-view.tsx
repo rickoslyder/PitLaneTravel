@@ -312,6 +312,9 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
 }
 
 export const raceListingListStyles = `
+[data-races-listing] [data-ticket-note] a{display:inline-flex;align-items:center;min-width:44px;min-height:44px}
+[data-races-listing] .race-map-credit{padding-block:0}
+[data-races-listing] .race-map-credit a{display:inline-flex;align-items:center;min-width:44px;min-height:44px}
 [data-race-view="list"] [data-race-card]{display:flex;height:auto;cursor:auto;flex-direction:column}
 [data-race-view="list"] .race-listing-main{display:flex !important;flex-direction:column}
 [data-race-view="list"] .race-listing-photo{aspect-ratio:auto;width:5rem;height:5rem}

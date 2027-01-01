@@ -217,14 +217,15 @@ a.hp-next:focus-visible,
   margin-top: 1.375rem;
 }
 
-/* The one primary action: brand copper. Compare stays outlined. */
+/* The primary action is ink; copper stays on links and map pins. */
 .hp-hero-actions .hp-hero-primary {
-  background: var(--brand);
-  color: var(--brand-foreground);
+  background: var(--rg-ink);
+  color: var(--rg-paper);
 }
 
 .hp-hero-actions .hp-hero-primary:hover {
-  background: var(--brand-hover);
+  background: var(--rg-ink);
+  opacity: 0.9;
 }
 
 @media (max-width: 639px) {
@@ -472,20 +473,18 @@ a.hp-next:focus-visible,
   }
 }
 
-/* Phones: all six series fit in the strip, so nothing scrolls sideways. Tabs
-   share the row and tighten their side padding; if a narrow screen still
-   cannot fit them they wrap to a second row rather than clip. */
+/* Phones keep all seven series on one row. The strip, not the page, scrolls
+   sideways when the tabs are wider than the viewport. */
 @media (max-width: 639px) {
   .hp-tabs,
   .hp-tabs:not([data-end]) {
-    flex-wrap: wrap;
-    overflow: visible;
-    mask-image: none;
+    flex-wrap: nowrap;
+    overflow-x: auto;
   }
 
   .hp-tabs [role="tab"] {
-    flex: 1 1 auto;
-    padding-inline: 0.3125rem;
+    flex: none;
+    padding-inline: 0.75rem;
   }
 }
 

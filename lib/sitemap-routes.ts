@@ -30,8 +30,7 @@ export const SITEMAP_STATIC_PATHS = [
   "/cancellation",
   "/privacy",
   "/terms",
-  "/image-credits",
-  "/llms.txt"
+  "/image-credits"
 ] as const
 
 export type SitemapStaticPath = (typeof SITEMAP_STATIC_PATHS)[number]
@@ -64,8 +63,7 @@ export const SITEMAP_STATIC_ROUTE_META: Record<
   "/cancellation": { changeFrequency: "yearly", priority: 0.3 },
   "/privacy": { changeFrequency: "yearly", priority: 0.3 },
   "/terms": { changeFrequency: "yearly", priority: 0.3 },
-  "/image-credits": { changeFrequency: "yearly", priority: 0.3 },
-  "/llms.txt": { changeFrequency: "weekly", priority: 0.4 }
+  "/image-credits": { changeFrequency: "yearly", priority: 0.3 }
 }
 
 export function staticSitemapUrl(path: SitemapStaticPath): string {
