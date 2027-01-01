@@ -178,4 +178,44 @@ describe("consent banner markup", () => {
     expect(html).not.toMatch(/bg-white/)
     expect(html).not.toMatch(/zinc-/)
   })
+
+  it("paints the compact grid and 44px mobile controls before hydration", () => {
+    const html = render({
+      status: "undecided",
+      settingsOpen: false,
+      onAccept: noop,
+      onReject: noop,
+      onWithdraw: noop,
+      onOpenSettings: noop,
+      onCloseSettings: noop
+    })
+
+    expect(html).toContain('data-analytics-consent-privacy=""')
+    expect(html).toContain('data-analytics-consent-layout=""')
+    expect(html).toContain(
+      "[data-analytics-consent-bar] [data-analytics-consent-layout]"
+    )
+    expect(html).toContain(
+      "grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto"
+    )
+    expect(html).toContain(
+      "padding: 0 0.25rem max(0.125rem, env(safe-area-inset-bottom))"
+    )
+    expect(html).toContain("min-width: 2.75rem")
+    expect(html).toContain("min-height: 2.75rem")
+    expect(html).toContain("column-gap: 0.5rem")
+    const mobile = html.slice(
+      html.indexOf("@media (max-width: 767px)"),
+      html.indexOf("@media (min-width: 768px)")
+    )
+    expect(mobile).toContain("padding-inline: 0.5rem")
+    expect(mobile).toContain("white-space: normal")
+    expect(mobile).toContain("overflow-wrap: anywhere")
+    expect(html).toContain(
+      "padding: 0.25rem 0.625rem max(0.25rem, env(safe-area-inset-bottom))"
+    )
+    expect(html).toContain("row-gap: 0.125rem")
+    expect(html).not.toContain("gap-2.5")
+    expect(html).not.toContain("pt-3")
+  })
 })

@@ -10,7 +10,7 @@ import {
 /* Every consent choice uses this one outlined style, so accepting is never
    more prominent than rejecting. */
 const actionClassName =
-  "inline-flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-md border border-foreground bg-background px-2 py-1 text-[0.8125rem] font-semibold text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-3 sm:text-sm"
+  "inline-flex min-h-11 w-full min-w-0 items-center justify-center whitespace-nowrap rounded-md border border-foreground bg-background px-0 py-1 text-[0.75rem] font-medium text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-3 sm:text-sm"
 
 const settingsClassName =
   "inline-flex min-h-6 items-center rounded-md py-1 text-sm font-medium text-foreground underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
@@ -33,6 +33,55 @@ html {
 body {
   padding-bottom: var(--consent-height, 6rem);
 }
+[data-analytics-consent-bar] [data-analytics-consent-layout] {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+  column-gap: 0.5rem;
+  padding: 0 0.25rem max(0.125rem, env(safe-area-inset-bottom));
+}
+[data-analytics-consent-bar] [data-analytics-consent-copy] {
+  grid-column: 1 / -1;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+[data-analytics-consent-bar] [data-analytics-consent-copy] p {
+  display: inline;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+[data-analytics-consent-bar] [data-analytics-consent-actions] {
+  display: contents;
+}
+[data-analytics-consent-bar] details {
+  min-width: 0;
+}
+[data-analytics-consent-bar] details[open] {
+  grid-column: 1 / -1;
+}
+[data-analytics-consent-bar] summary,
+[data-analytics-consent-bar] [data-analytics-consent-privacy] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+[data-analytics-consent-bar] details p,
+[data-analytics-consent-bar] [data-analytics-consent-actions] button {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+@media (max-width: 767px) {
+  [data-analytics-consent-bar] [data-analytics-consent-actions] button {
+    padding-inline: 0.5rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
 @media (min-width: 768px) {
   [data-analytics-consent-bar] {
     left: 0.75rem;
@@ -42,16 +91,28 @@ body {
     border-right-width: 1px;
     border-radius: 0.5rem 0.5rem 0 0;
   }
-  [data-analytics-consent-bar] [data-analytics-consent-copy],
-  [data-analytics-consent-bar] [data-analytics-consent-copy] p,
-  [data-analytics-consent-bar] [data-analytics-consent-copy] a,
+  [data-analytics-consent-bar] [data-analytics-consent-layout] {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 0.5rem;
+    row-gap: 0.125rem;
+    padding: 0.25rem 0.625rem max(0.25rem, env(safe-area-inset-bottom));
+  }
+  [data-analytics-consent-bar] [data-analytics-consent-copy] {
+    padding-right: 5.5rem;
+  }
   [data-analytics-consent-bar] summary,
-  [data-analytics-consent-bar] details p {
-    font-size: 0.75rem;
-    line-height: 1rem;
+  [data-analytics-consent-bar] [data-analytics-consent-privacy] {
+    padding-inline: 0.25rem;
+  }
+  [data-analytics-consent-bar] [data-analytics-consent-privacy] {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.625rem;
+    min-height: 1rem;
+    height: 1rem;
   }
   [data-analytics-consent-bar] button {
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
   }
 }
 `
@@ -147,41 +208,33 @@ export function ConsentBannerView({
           className="border-brand bg-background text-foreground fixed inset-x-0 bottom-0 z-[60] border-t shadow-[0_-4px_16px_rgba(28,25,22,0.12)] sm:left-auto sm:w-[min(32rem,calc(100%-1rem))] sm:rounded-tl-lg sm:border-l"
         >
           <style>{desktopCardStyle}</style>
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-2.5 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:max-w-none">
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3">
-              <div
-                data-analytics-consent-copy=""
-                className="text-foreground min-w-0 text-[0.75rem] leading-4 sm:text-sm sm:leading-5"
-              >
-                <p id="analytics-consent-heading" className="font-semibold">
-                  Usage analytics
-                </p>
-                <p id="analytics-consent-description">
-                  We use optional analytics.{" "}
-                  <a
-                    href="/privacy"
-                    className={`${linkClassName} max-sm:min-h-0`}
-                  >
-                    Privacy policy
-                  </a>
-                </p>
-              </div>
-              <details className="min-w-0 open:col-span-2">
-                <summary className="text-foreground -mx-1 inline-flex min-h-8 cursor-pointer items-center rounded-md px-1 text-[0.75rem] font-medium underline-offset-2 hover:underline sm:text-sm">
+          <div
+            className="mx-auto w-full max-w-6xl sm:max-w-none"
+            data-analytics-consent-layout=""
+          >
+            <div
+              data-analytics-consent-copy=""
+              className="text-foreground min-w-0"
+            >
+              <p id="analytics-consent-heading" className="font-semibold">
+                Usage analytics
+              </p>
+              <p id="analytics-consent-description">
+                {". We use optional analytics."}
+              </p>
+            </div>
+            <div data-analytics-consent-actions="">
+              <details className="min-w-0">
+                <summary className="text-foreground cursor-pointer rounded-md px-1 font-medium underline-offset-2 hover:underline">
                   Details
                 </summary>
-                <p className="text-foreground mt-1 max-w-xl text-[0.75rem] leading-4 sm:text-sm sm:leading-5">
+                <p className="text-foreground mt-1 max-w-xl">
                   We use optional analytics to improve the site. These are
                   nonessential usage analytics from PostHog, Google, Microsoft
                   Clarity, Vercel Speed Insights, and Meta. Essential features
                   still work if you reject.
                 </p>
               </details>
-            </div>
-            <div
-              data-analytics-consent-actions=""
-              className="grid grid-cols-2 gap-2.5"
-            >
               <button
                 type="button"
                 className={actionClassName}
@@ -196,6 +249,13 @@ export function ConsentBannerView({
               >
                 Reject non-essential
               </button>
+              <a
+                href="/privacy"
+                className={`${linkClassName} rounded-md px-1`}
+                data-analytics-consent-privacy=""
+              >
+                Privacy policy
+              </a>
             </div>
           </div>
         </section>

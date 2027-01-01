@@ -44,6 +44,10 @@ describe("sitemap static paths", () => {
     expect(source).toContain('"/packages"')
   })
 
+  it("keeps the plain-text llms route out of the sitemap", () => {
+    expect(SITEMAP_STATIC_PATHS).not.toContain("/llms.txt")
+  })
+
   it("leaves out the empty compare tool, which is noindexed", () => {
     expect(SITEMAP_STATIC_PATHS).not.toContain("/races/compare")
     const page = readFileSync(

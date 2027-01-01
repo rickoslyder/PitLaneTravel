@@ -40,7 +40,8 @@ const SERIES = [
   ["motogp", "MotoGP"],
   ["formula-e", "Formula E"],
   ["indycar", "IndyCar"],
-  ["wec", "WEC"]
+  ["wec", "WEC"],
+  ["nascar", "NASCAR"]
 ] as const
 
 const shelf: HomeShelf = {
@@ -54,7 +55,7 @@ const shelf: HomeShelf = {
 }
 
 describe("series tabs on phones", () => {
-  it("renders all six tabs, in order, as one tablist", () => {
+  it("renders all seven tabs, in order, as one tablist", () => {
     const markup = renderToStaticMarkup(createElement(RaceShelf, { shelf }))
     expect(markup).toContain('role="tablist"')
     expect(markup).toContain('aria-label="Race series"')
@@ -67,22 +68,35 @@ describe("series tabs on phones", () => {
       "MotoGP",
       "Formula E",
       "IndyCar",
-      "WEC"
+      "WEC",
+      "NASCAR"
     ])
     expect(markup).not.toContain(">FE<")
   })
 
-  it("lets the strip share the row or wrap, and never scroll sideways", () => {
+  it("keeps the strip on one row and scrolls it instead of the page", () => {
     const home = css("home.css")
     const phones = home.slice(
-      home.indexOf("Phones: all six series fit in the strip")
+      home.indexOf("Phones keep all seven series on one row")
     )
     expect(phones).toMatch(/\.hp-tabs:not\(\[data-end\]\)\s*\{/)
-    expect(phones).toContain("flex-wrap: wrap;")
-    expect(phones).toContain("overflow: visible;")
-    expect(phones).toContain("mask-image: none;")
-    // The tab keeps its 48px height and its tab semantics.
-    expect(rule(home, '.hp-tabs [role="tab"]')).toContain("height: 48px;")
+    expect(phones).toContain("flex-wrap: nowrap;")
+    expect(phones).toContain("overflow-x: auto;")
+    expect(phones).toContain("flex: none;")
+    // Each tab remains a full-size target with its tab semantics.
+    const tab = rule(home, '.hp-tabs [role="tab"]')
+    expect(tab).toContain("height: 48px;")
+    expect(tab).toContain("min-width: 44px;")
+  })
+})
+
+describe("home primary action", () => {
+  it("uses ink rather than a copper fill", () => {
+    const home = css("home.css")
+    const primary = rule(home, ".hp-hero-actions .hp-hero-primary")
+    expect(primary).toContain("background: var(--rg-ink);")
+    expect(primary).toContain("color: var(--rg-paper);")
+    expect(primary).not.toContain("var(--brand)")
   })
 })
 

@@ -24,7 +24,8 @@ import { activePrimaryHref, primaryNav } from "@/lib/site-nav"
 import { usePathname } from "next/navigation"
 
 /** Widths are the measured Sign up button, and Log in plus Sign up from 1024px. */
-const AUTH_SLOT_CSS = `
+const HEADER_SHELL_CSS = `
+[data-site-header]{min-height:var(--site-header-height,4rem)}
 [data-auth-slot]{display:grid;align-items:center;justify-items:end;height:2.75rem}
 [data-auth-slot-placeholder]{display:block;grid-area:1/1;height:2.75rem;width:4.65625rem}
 [data-auth-slot-content]{display:flex;align-items:center;gap:.5rem;grid-area:1/1}
@@ -208,7 +209,7 @@ export default function Header() {
               The slot's rules are inline, not utility classes: /races loads
               its full stylesheet after first paint, and the width has to be in
               place before then. */}
-          <style>{AUTH_SLOT_CSS}</style>
+          <style>{HEADER_SHELL_CSS}</style>
           <div data-auth-slot="">
             <span aria-hidden="true" data-auth-slot-placeholder="" />
             {hasMounted && (
@@ -226,7 +227,7 @@ export default function Header() {
                   </div>
 
                   <SignUpButton>
-                    <Button className="h-11 whitespace-nowrap px-3 text-sm max-[359px]:hidden sm:px-4 lg:text-base">
+                    <Button className="bg-foreground text-background hover:bg-foreground/90 hover:text-background h-11 whitespace-nowrap px-3 text-sm max-[359px]:hidden sm:px-4 lg:text-base">
                       Sign up
                     </Button>
                   </SignUpButton>
@@ -301,7 +302,9 @@ export default function Header() {
                 </Button>
               </SignInButton>
               <SignUpButton>
-                <Button className="h-11 flex-1">Sign up</Button>
+                <Button className="bg-foreground text-background hover:bg-foreground/90 hover:text-background h-11 flex-1">
+                  Sign up
+                </Button>
               </SignUpButton>
             </div>
           </SignedOut>

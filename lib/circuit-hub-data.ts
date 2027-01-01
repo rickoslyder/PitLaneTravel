@@ -1290,7 +1290,8 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
       ...datedRaces(
         scheduled.filter(
           race =>
-            raceHasFinished(race, now) && race.season >= now.getUTCFullYear()
+            raceHasFinished(race, now) &&
+            race.season >= now.getUTCFullYear() - 1
         ),
         timeZoneId,
         now
@@ -1298,7 +1299,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
       ...extraRaces.filter(
         item =>
           item.race.state === "finished" &&
-          new Date(item.start).getUTCFullYear() >= now.getUTCFullYear()
+          new Date(item.start).getUTCFullYear() >= now.getUTCFullYear() - 1
       )
     ],
     true
