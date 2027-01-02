@@ -788,8 +788,7 @@ describe("adult fares set the headline price", () => {
       "T9 grandstand, reduced (disability badge), 3 days",
       "T9 grandstand, child under 15, 3 days",
       "T3 grandstand, adult, 3 days",
-      "T3 grandstand, reduced (disability badge), 3 days",
-      "T3 grandstand, child under 15, 3 days"
+      "T3 grandstand, reduced (disability badge), 3 days"
     ])
     expect(isConcessionTicket("T3 grandstand, adult, 3 days")).toBe(false)
     expect(
@@ -815,8 +814,11 @@ describe("adult fares set the headline price", () => {
     expect(products.map(product => product.name)).toEqual(
       expect.arrayContaining([
         "T3 grandstand, reduced (disability badge), 3 days",
-        "T3 grandstand, child under 15, 3 days"
+        "T10 grandstand, child under 15, 3 days"
       ])
+    )
+    expect(products.map(product => product.name)).not.toContain(
+      "T3 grandstand, child under 15, 3 days"
     )
     expect(products.filter(product => product.featured)).toHaveLength(1)
 
@@ -1472,5 +1474,58 @@ describe("children's rule from a sourced guide", () => {
     const cell = kids("qatar-grand-prix-2027-f1-2027")
     expect(cell?.unknown).toBe(true)
     expect(cell?.link).toBeUndefined()
+  })
+})
+
+describe("Austria 2027 F1 fee wording", () => {
+  const build = (slug: string, date: string) =>
+    buildRaceTickets({
+      race: {
+        slug,
+        name: slug,
+        date,
+        weekend_start: date,
+        weekend_end: date
+      },
+      checked: RACE_TICKET_STATUS[slug],
+      rows: [],
+      now: new Date("2027-01-02T07:30:00.000Z")
+    })
+
+  it("shows no booking fees on every Austria 2027 card and in Cost for two", () => {
+    const tickets = build(
+      "austrian-grand-prix-2027-f1-2027",
+      "2027-07-11T13:00:00.000Z"
+    )
+    const products = tickets.sellers.flatMap(seller => seller.products)
+    expect(products).toHaveLength(8)
+    for (const product of products) {
+      expect(product.fee).toBe("No booking fees on the F1 store.")
+    }
+    expect(tickets.gift.find(cell => cell.key === "cost")?.text).toBe(
+      "T10 grandstand, 3-day pass: €1,040 for two. T9 grandstand, 3-day pass: €1,200 for two. T3 grandstand, 3-day pass: €1,360 for two. No booking fees on the F1 store."
+    )
+  })
+
+  it("keeps the existing fee wording for Britain 2027", () => {
+    const tickets = build(
+      "british-grand-prix-2027-f1-2027",
+      "2027-07-04T14:00:00.000Z"
+    )
+    const products = tickets.sellers.flatMap(seller => seller.products)
+    expect(products.length).toBeGreaterThan(0)
+    for (const product of products) {
+      expect(product.fee).toBe("Fees not published.")
+    }
+    expect(tickets.gift.find(cell => cell.key === "cost")?.text).toMatch(
+      / Before fees\.$/
+    )
+  })
+
+  it("sets the fee override only for Austria 2027", () => {
+    const overrides = Object.entries(RACE_TICKET_STATUS)
+      .filter(([, entry]) => entry.prices?.feeOverride !== undefined)
+      .map(([slug]) => slug)
+    expect(overrides).toEqual(["austrian-grand-prix-2027-f1-2027"])
   })
 })
