@@ -673,9 +673,12 @@ function giftBlock(input: {
     .filter(tier => tier.amount !== null)
     .sort((a, b) => (a.amount as number) - (b.amount as number))
   if (priced.length > 0) {
-    const fees = /include/i.test(input.feeNote ?? "")
-      ? "Fees included."
-      : "Before fees."
+    const fees =
+      input.feeNote === "No booking fees on the F1 store."
+        ? input.feeNote
+        : /include/i.test(input.feeNote ?? "")
+          ? "Fees included."
+          : "Before fees."
     const seen = new Set<string>()
     const tiers = priced.filter(tier => {
       const key = shortTierName(tier.name)
@@ -765,7 +768,7 @@ export function buildRaceTickets(input: BuildRaceTicketsInput): RaceTickets {
   const checked = input.checked ?? null
   const checkedAt = checked?.checkedOn ?? null
   const sellers: TicketSeller[] = []
-  const feeNote = feeLine(checked?.prices?.note)
+  const feeNote = checked?.prices?.feeOverride ?? feeLine(checked?.prices?.note)
   const raceDates = raceDatesOf(race.date, checked)
 
   // 1. The checked official seller, with its price lines as products.

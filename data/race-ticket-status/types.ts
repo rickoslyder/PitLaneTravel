@@ -39,6 +39,8 @@ export interface RaceTicketPrices {
   lines: readonly RaceTicketPriceLine[]
   note: string
   otherPrices?: readonly RaceTicketOtherPrice[]
+  /** Optional fee wording for this seller on the pass cards and in Cost for two. */
+  feeOverride?: "No booking fees on the F1 store."
 }
 
 export interface RaceTicketStatusEntry {

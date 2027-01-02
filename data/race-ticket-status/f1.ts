@@ -98,7 +98,7 @@ const BRITISH_GP_2027_PRICES: RaceTicketPrices = {
 
 const AUSTRIAN_GP_2027_PRICES: RaceTicketPrices = {
   headline:
-    'On the F1 store, which marks the race "Tickets selling fast", 48 of 57 products are sold out; all general admission 3-day passes are sold out, and nine 3-day grandstand passes are on sale, in T10 at €520, in T9 at €600 and in T3 at €680 for an adult',
+    'On the F1 store, which marks the race "Tickets selling fast", 49 of 57 products are sold out; all general admission 3-day passes and the T3 grandstand child 3-day pass are sold out, and eight 3-day grandstand passes are on sale, in T10 at €520, in T9 at €600 and in T3 at €680 for an adult',
   lines: [
     {
       label: "T10 grandstand, adult, 3 days",
@@ -140,13 +140,9 @@ const AUSTRIAN_GP_2027_PRICES: RaceTicketPrices = {
       price: "€340",
       covers: passFor("2027-07-09", "2027-07-11")
     },
-    {
-      label: "T3 grandstand, child under 15, 3 days",
-      price: "€42",
-      covers: passFor("2027-07-09", "2027-07-11")
-    }
   ],
-  note: "The F1 store marks the T3 grandstand child pass (€42) as last tickets, so check the store before you plan around it for your family. The other T10, T9 and T3 grandstand passes are on sale too. General admission is sold out, and so is every other grandstand, including the Start-Ziel, Steiermark and Red Bull stands and the 3 Corner passes."
+  note: "The T3 grandstand child 3-day pass (€42) is sold out on the F1 store. Families travelling to Austria can still get child 3-day passes there in T10 and T9 for €42. The T10 and T9 adult, reduced and child passes are on sale, and so are the T3 adult and reduced passes. On the F1 store, general admission is sold out, and so is every other grandstand, including the Start-Ziel, Steiermark and Red Bull stands and the 3 Corner passes. The F1 store charges no booking fees.",
+  feeOverride: "No booking fees on the F1 store."
 }
 
 const BELGIAN_GP_2027_PRICES: RaceTicketPrices = {
@@ -527,7 +523,7 @@ export const F1_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "austrian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: "2026-12-31",
+    checkedOn: "2027-01-02",
     sellerUrl: "https://ticketing.formula1.com/austria/",
     sellerName: "Official F1 ticket store",
     prices: AUSTRIAN_GP_2027_PRICES

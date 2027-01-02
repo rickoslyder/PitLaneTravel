@@ -63,7 +63,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(guide!.body).not.toContain("buying-f1-tickets-safely")
     expect(guide!.body).toContain("Our only affiliate link here is to Airalo")
     expect(guide!.body).toContain("https://airalo.pxf.io/PzEM6e")
-    expect(guide!.updatedAt).toBe("2027-01-01")
+    expect(guide!.updatedAt).toBe("2027-01-02")
 
     const buckets = {
       Confirmed: 0,
@@ -290,8 +290,8 @@ describe("2027 F1 ticket on-sale guide", () => {
       ],
       "austrian-grand-prix-2027-f1-2027": [
         "Tickets selling fast",
-        "nine 3-day grandstand passes are on sale, in T10 at €520",
-        "48 of 57 products are sold out"
+        "eight 3-day grandstand passes are on sale, in T10 at €520",
+        "49 of 57 products are sold out"
       ],
       "belgian-grand-prix-2027-f1-2027": ["29 of 34 ticket types", "€170"],
       "hungarian-grand-prix-2027-f1-2027": [
@@ -311,16 +311,16 @@ describe("2027 F1 ticket on-sale guide", () => {
       const jan1 =
         slug === "british-grand-prix-2027-f1-2027" ||
         slug === "hungarian-grand-prix-2027-f1-2027"
-      const dec31 = slug === "austrian-grand-prix-2027-f1-2027"
+      const jan2 = slug === "austrian-grand-prix-2027-f1-2027"
       const dec30 =
         slug === "monaco-grand-prix-2027-f1-2027" ||
         slug === "belgian-grand-prix-2027-f1-2027" ||
         slug === "italian-grand-prix-2027-f1-2027"
       expect(entry.checkedOn, slug).toBe(
-        jan1
-          ? "2027-01-01"
-          : dec31
-            ? "2026-12-31"
+        jan2
+          ? "2027-01-02"
+          : jan1
+            ? "2027-01-01"
             : dec30
               ? "2026-12-30"
               : "2026-12-17"
@@ -337,7 +337,7 @@ describe("2027 F1 ticket on-sale guide", () => {
       Monaco: "no Monaco 3-day passes are listed",
       Britain:
         "10 of 16 3-day grandstand products are sold out, including Abbey A and Woodcote B",
-      Austria: "nine 3-day grandstand passes are on sale: T10 adult €520",
+      Austria: "eight 3-day grandstand passes are on sale: T10 adult €520",
       Belgium: "The other 29 ticket types are on sale, from €170",
       Hungary: "17 of 19 3-day products are sold out",
       Italy: "11 of 19 3-day grandstands are sold out",
@@ -346,18 +346,23 @@ describe("2027 F1 ticket on-sale guide", () => {
     }
     for (const [race, part] of Object.entries(rows)) {
       const row = f1TicketSales2027.find(r => r.race.startsWith(race))!
+      const jan2 = race === "Austria"
       const jan1 = race === "Britain" || race === "Hungary"
-      const dec30 =
-        race === "Monaco" ||
-        race === "Austria" ||
-        race === "Belgium" ||
-        race === "Italy"
-      const storeCheck = jan1
-        ? "January 1, 2027"
-        : dec30
-          ? "December 30, 2026"
-          : "December 17, 2026"
-      const sourceDate = jan1 ? "Jan 1" : dec30 ? "Dec 30" : "Dec 17"
+      const dec30 = race === "Monaco" || race === "Belgium" || race === "Italy"
+      const storeCheck = jan2
+        ? "January 2, 2027"
+        : jan1
+          ? "January 1, 2027"
+          : dec30
+            ? "December 30, 2026"
+            : "December 17, 2026"
+      const sourceDate = jan2
+        ? "Jan 2"
+        : jan1
+          ? "Jan 1"
+          : dec30
+            ? "Dec 30"
+            : "Dec 17"
       expect(row.onSaleDate, race).toContain(
         `On the F1 store (checked ${storeCheck})`
       )
